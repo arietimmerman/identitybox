@@ -674,3 +674,6 @@ header nav > a, header nav .nav-group > summary { min-height: 46px; display: fle
 #site-directory p { max-width: 72ch; }
 #site-directory .textlink { display: inline; padding: 0; text-decoration: underline; text-underline-offset: .2em; }
 #site-directory li { font-size: 15px; line-height: 1.7; margin-block: 12px; }
+
+header nav .github-nav { display: inline-flex; align-items: center; gap: 8px; }
+.github-nav svg { flex-shrink: 0; }
