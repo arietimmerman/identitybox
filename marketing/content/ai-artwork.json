@@ -1,0 +1,17 @@
+{
+  "tool": "Built-in image_gen",
+  "created": "2026-11-13",
+  "usage": "Original conceptual marketing illustrations; not product screenshots or literal deployment diagrams.",
+  "assets": [
+    {
+      "path": "marketing/public/illustrations/ai-governance.png",
+      "prompt": "Use case: ads-marketing. Create a premium editorial 3D illustration for Limosa Identitybox, an enterprise identity governance website. Palette matches the website: deep navy #08234b, restrained cobalt #245ba5, frosted pale blue, porcelain white. Scene: an elegant floating architectural network on an almost-white background, one luminous translucent intelligence prism in the center coordinating a small constellation of precisely crafted rounded rectangular porcelain modules. Three slender layered blue glass pathways connect modules to central prism, suggesting conversation becoming governed action. One module uses a subtle embossed speech shape, another an abstract people symbol, others simple architectural grid patterns. Strong editorial composition, tactile ceramic and frosted glass, refined soft shadows, subtle depth, spacious and calm, highly art-directed enterprise software campaign, no generic sci-fi. Nearly square 4:3 composition, subject fills central 75 percent with white breathing room; works as right-hand homepage hero beside HTML headline. This is conceptual marketing art, not a user-interface screenshot or a literal technical topology. No words, no letters, no numbers, no brand logos, no robot, no brain, no dark background, no neon, no padlocks, no sparkle glyphs.",
+      "webAsset": "marketing/public/illustrations/ai-governance.webp"
+    },
+    {
+      "path": "marketing/public/illustrations/ai-development.png",
+      "prompt": "Use case: ads-marketing. Generate a premium editorial 3D illustration for the Limosa Identitybox enterprise software website, explaining AI-driven rapid development with deliberate human review. Palette deep navy #08234b, restrained cobalt #245ba5, porcelain white and frosted pale blue. A beautifully crafted continuous oval track made of layered glass and matte ceramic, with four distinct architectural stations arranged around the loop: a small cluster of abstract idea sheets; a translucent luminous blue intelligence prism alongside ordered building blocks; a precise inspection frame with aligned elements; then a refined finished module. A thin cobalt route connects them in a flowing iterative loop. Geometric abstract sculpture, not an actual product UI, no literal text or arrows necessary. Wide landscape 16:9 composition, top-down three-quarter architectural camera, spacious almost-white backdrop, realistic soft studio shadows, warm editorial restraint, tactile quality and elegant balance. Intended as a conceptual marketing picture beside text about AI-led building, testing, review and iteration. No words, numbers, letters, logos, robot, brain, hands, neon, dark backgrounds, speed metrics, or fictional dashboards.",
+      "webAsset": "marketing/public/illustrations/ai-development.webp"
+    }
+  ]
+}

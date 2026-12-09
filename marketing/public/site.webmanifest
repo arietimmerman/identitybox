@@ -1,0 +1,19 @@
+{
+  "name": "Limosa Identitybox",
+  "short_name": "Identitybox",
+  "icons": [
+    {
+      "src": "/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#08234b",
+  "background_color": "#ffffff",
+  "display": "browser"
+}

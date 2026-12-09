@@ -1,0 +1,10 @@
+{
+  "id": "explore-isolated-demos",
+  "date": "2026-11-03",
+  "title": "Explore Identitybox in a separate sandbox",
+  "summary": "Create an isolated tenant copy to try configuration changes away from your original workspace. Public read-only demos offer another way to show people around Identitybox. Sandbox changes stay separate, and copied environments do not inherit working credentials.",
+  "commits": [
+    "de7f617"
+  ],
+  "version": "2026.11.03.1"
+}

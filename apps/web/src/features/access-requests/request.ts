@@ -1,0 +1,41 @@
+export type Approval = {
+  id: string;
+  approverName: string;
+  approverIdentityId?: string;
+  decidedAt?: string | null;
+  status: string;
+  comment: string | null;
+  stepIndex: number;
+};
+export type Item = {
+  workflowSteps?: import('./workflow').WorkflowStep[];
+  currentStep?: number;
+  formResponses?: import('./workflow').FormResponses;
+  skippedSteps?: number[];
+  action: 'grant' | 'remove';
+  fulfillmentNote?: string;
+  fulfillment?: { id: string; fulfillment: string; error: string | null }[];
+  id: string;
+  identityName: string;
+  identityId?: string;
+  identityEmail?: string | null;
+  targetName?: string;
+  targetType: string;
+  targetId: string;
+  status: string;
+  reason: string | null;
+  approvals: Approval[];
+};
+export type RequestRecord = {
+  action: 'grant' | 'remove';
+  id: string;
+  requestId?: string;
+  canDecide?: boolean;
+  status: string;
+  createdAt: string;
+  comment: string | null;
+  requesterName: string;
+  requesterIdentityId?: string;
+  requesterEmail?: string | null;
+  items: Item[];
+};

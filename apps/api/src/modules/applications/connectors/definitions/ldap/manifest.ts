@@ -1,0 +1,77 @@
+import type { ConnectorManifest } from '../types';
+export const manifest = {
+  editor: 'settings',
+  parent: 'basic',
+  id: 'ldap',
+  label: 'LDAP / Active Directory',
+  description:
+    'Import people, groups and direct memberships over LDAPS. Requires a deployment-approved directory endpoint.',
+  documentation: 'https://github.com/ldapts/ldapts',
+  credentialLabel: 'Bind password',
+  fields: [
+    {
+      key: 'url',
+      label: 'LDAPS URL',
+      default: '',
+      placeholder: 'ldaps://directory.example.com:636',
+      immutable: true,
+    },
+    {
+      key: 'bindDn',
+      label: 'Bind DN',
+      default: '',
+      placeholder: '',
+      immutable: false,
+    },
+    {
+      key: 'usersBase',
+      label: 'Users base DN',
+      default: '',
+      placeholder: 'ou=People,dc=example,dc=com',
+      immutable: true,
+    },
+    {
+      key: 'groupsBase',
+      label: 'Groups base DN',
+      default: '',
+      placeholder: 'ou=Groups,dc=example,dc=com',
+      immutable: true,
+    },
+    {
+      key: 'userFilter',
+      label: 'User search filter',
+      default: '(objectClass=inetOrgPerson)',
+      placeholder: '',
+      immutable: true,
+    },
+    {
+      key: 'groupFilter',
+      label: 'Group search filter',
+      default: '(objectClass=groupOfNames)',
+      placeholder: '',
+      immutable: true,
+    },
+    {
+      key: 'idAttribute',
+      label: 'Stable ID attribute',
+      default: 'entryUUID',
+      placeholder: 'objectGUID for Active Directory',
+      immutable: true,
+    },
+    {
+      key: 'usernameAttribute',
+      label: 'Username attribute',
+      default: 'uid',
+      placeholder: 'sAMAccountName for Active Directory',
+      immutable: false,
+    },
+    {
+      key: 'memberAttribute',
+      label: 'Group member attribute',
+      default: 'member',
+      placeholder: '',
+      immutable: false,
+    },
+  ],
+  actions: ['aggregate'],
+} as const satisfies ConnectorManifest;

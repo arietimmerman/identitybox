@@ -1,0 +1,10 @@
+{
+  "id": "steadier-workflow-editor",
+  "date": "2026-11-18",
+  "version": "2026.11.18.2",
+  "title": "Keep your place while editing access workflows",
+  "summary": "On wider screens, the workflow stays beside the settings for the selected step. The two panes scroll independently, so adding form questions or changing approval options keeps the surrounding editor in place. On smaller screens, step settings use the same space as the flow. Back to flow returns to the selected step.",
+  "image": "/screenshots/workflow-configuration.png",
+  "imageAlt": "A five-step access workflow with the second approval step selected and its parallel approval settings beside the flow.",
+  "imageCaption": "An administrator edits a parallel approval step in an example project access workflow. All people and workflow details shown are synthetic."
+}

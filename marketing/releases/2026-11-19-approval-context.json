@@ -1,0 +1,7 @@
+{
+  "id": "approval-context",
+  "date": "2026-11-19",
+  "version": "2026.11.19.3",
+  "title": "Ask about the approval on screen",
+  "summary": "In chat clients that support model-context updates, follow-up questions can refer to the approval you are viewing. Moving to another request updates the selection, and confirming an approval or denial shares the recorded outcome with the client."
+}

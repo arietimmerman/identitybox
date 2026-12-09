@@ -1,0 +1,26 @@
+<dialog class="demo-chooser" id="demo-chooser" aria-labelledby="demo-chooser-title">
+<div class="demo-chooser-heading">
+<h2 id="demo-chooser-title" tabindex="-1" autofocus>How would you like to try Identitybox?</h2>
+<button type="button" class="demo-dismiss" aria-label="Close">×</button>
+</div>
+<p>This hosted environment is for demonstration and testing only. Use synthetic data and isolated test systems. Read the <a href="/terms">demo terms and conditions</a> before continuing.</p>
+<div class="demo-options">
+<section class="demo-assistant">
+<p class="eyebrow">RECOMMENDED</p>
+<h3>Use your own AI assistant</h3>
+<p>Work in the assistant you already know. Add the MCP server below, then sign in to choose or create your workspace.</p>
+<a class="textlink" href="/ai#client-guides">See assistant setup instructions →</a>
+<label for="demo-mcp-url">MCP server URL</label>
+<input id="demo-mcp-url" type="text" value="{{ site.mcpUrl }}" readonly>
+<p class="mcp-copy-status" role="status"></p>
+<button type="button" class="button small" data-copy-mcp="{{ site.mcpUrl }}">Copy URL</button>
+</section>
+<section class="demo-web">
+<p class="eyebrow">NO SIGN-IN NEEDED</p>
+<h3>Explore the web interface</h3>
+<p>Browse sample identities, roles and access reviews in a populated workspace.</p>
+<div class="demo-preview" aria-hidden="true"><img src="/screenshots/identities-detail.png" loading="lazy" alt=""></div>
+<a class="button small" href="{{ site.demoUrl }}">Open the web demo ↗</a>
+</section>
+</div>
+</dialog>

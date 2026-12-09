@@ -1,0 +1,21 @@
+{
+  "base": "57a035a2bd3ee954bae9f6d3029e47eeb142e346",
+  "areas": {
+    "apps/web/src": {
+      "before": 30023,
+      "after": 29463,
+      "formattedBefore": 30023,
+      "formattedAfter": 29463,
+      "filesBefore": 125,
+      "filesAfter": 136
+    },
+    "apps/api/src": {
+      "before": 30547,
+      "after": 30527,
+      "formattedBefore": 30547,
+      "formattedAfter": 30527,
+      "filesBefore": 310,
+      "filesAfter": 311
+    }
+  }
+}

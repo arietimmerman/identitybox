@@ -1,0 +1,7 @@
+FROM node:24-alpine@sha256:06d7adf3e0ef61a13f1d28682726366f97a15aa1888c934d3ecec86c33918b53
+RUN apk add --no-cache docker-cli
+WORKDIR /apps/transform-runner
+COPY apps/transform-runner/server.mjs apps/transform-runner/supervisor.mjs ./
+COPY apps/api/src/platform/transforms/core.ts /apps/api/src/platform/transforms/core.ts
+ENV HOST=0.0.0.0 PORT=4010
+CMD ["node", "server.mjs"]

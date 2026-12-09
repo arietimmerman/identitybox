@@ -1,0 +1,7 @@
+{
+  "id": "clearer-identity-access",
+  "date": "2026-11-17",
+  "version": "2026.11.17.1",
+  "title": "See desired and observed access side by side",
+  "summary": "Identity access now shows a clear Yes or No for desired access alongside observed application memberships. Filter to differences and open an entitlement to see every effective role and direct assignment that requires it, including overlapping grants. Role assignments show underlying entitlement coverage. Observations reflect collected evidence rather than a live application check; provisioning history remains separate. Role validity links open the originating access request or assignment rule. Access details organize assignment reasons, account evidence and provisioning into focused sections. Select roles and directly assigned entitlements to prepare a removal request for that identity. Unbound removal targets use a default workflow without approvals; configured removal workflows take precedence. Automatic rules and independent grants still govern remaining access."
+}

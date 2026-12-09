@@ -1,0 +1,39 @@
+{
+  "stateDir": "/var/lib/identitybox-hosting",
+  "routesFile": "/etc/identitybox-hosting/routes.json",
+  "releasesDir": "/var/lib/identitybox-releases",
+  "runtimeEnvFile": "/etc/identitybox/api.env",
+  "releaseCatalog": "/etc/identitybox-hosting/releases.json",
+  "routingGid": 1001,
+  "portBase": 32000,
+  "sharedDatabaseRoles": [
+    "identitybox_app",
+    "identitybox_worker"
+  ],
+  "stopShared": [
+    [
+      "systemctl",
+      "stop",
+      "identitybox-worker"
+    ],
+    [
+      "systemctl",
+      "stop",
+      "identitybox-api"
+    ]
+  ],
+  "startShared": [
+    [
+      "systemctl",
+      "start",
+      "identitybox-api"
+    ],
+    [
+      "systemctl",
+      "start",
+      "identitybox-worker"
+    ]
+  ],
+  "runtimeMode": "compact",
+  "sharedRelease": "2026.11.1"
+}

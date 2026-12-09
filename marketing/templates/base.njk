@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{ description | escape }}">
+<title>{{ title | escape }} — Limosa Identitybox</title>
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Limosa Identitybox">
+<meta property="og:title" content="{{ title | escape }} — Limosa Identitybox">
+<meta property="og:description" content="{{ description | escape }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ social }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="{{ title | escape }} — Limosa Identitybox">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ title | escape }} — Limosa Identitybox">
+<meta name="twitter:description" content="{{ description | escape }}">
+<meta name="twitter:image" content="{{ social }}">
+<meta name="twitter:image:alt" content="{{ title | escape }} — Limosa Identitybox">
+<meta name="theme-color" content="#08234b">
+<link rel="icon" href="/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/brand/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/brand/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer>
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<aside class="showcase-notice" aria-label="About this site" hidden>
+  <span>This site and tool are nearly 100% AI-generated and show how to build and use identity governance tools with AI. <a href="/statement">Read more</a></span>
+  <button type="button" aria-label="Dismiss showcase notice">Dismiss</button>
+</aside>
+{% include "components/header.njk" %}
+<main id="main">
+{{ content | safe }}
+{% if aiBridge %}{% include "components/ai-bridge.njk" %}{% endif %}
+{% if cta %}{% include "components/cta.njk" %}{% endif %}
+</main>
+{% include "components/footer.njk" %}
+{% include "components/demo-chooser.njk" %}
+</body>
+</html>

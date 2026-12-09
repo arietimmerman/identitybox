@@ -1,0 +1,10 @@
+{
+  "id": "requester-form-preview",
+  "date": "2026-11-13",
+  "version": "2026.11.13.4",
+  "title": "Preview forms as the requester sees them",
+  "summary": "Open a full-page form preview with the workflow editor hidden. Try the same fields and required-answer validation that requesters use, including a safe Submit and continue action. Return to your unchanged draft with Back to editor or Escape. Preview answers are never saved or used to advance a request.",
+  "image": "/screenshots/workflow-form-preview.png",
+  "imageAlt": "Full-page requester form preview with project questions and a Submit and continue button",
+  "imageCaption": "Form preview in an authenticated John Doe example workspace. Questions and project details are synthetic; preview submission changes no access."
+}

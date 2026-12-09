@@ -1,0 +1,7 @@
+{
+  "id": "dedicated-production-hosting",
+  "date": "2026-11-16",
+  "version": "2026.11.16.1",
+  "title": "Choose a stable production release line",
+  "summary": "Tenant administrators can pin a private production workspace to an operator-published release line and request a newer line when ready. Security and maintenance patches within the selected line remain operator-managed. Hosting requires operator setup and scheduled maintenance; tenant IDs and URLs are preserved."
+}

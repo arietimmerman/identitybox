@@ -1,0 +1,7 @@
+{% macro workflow(steps, label="The governance workflow") %}
+<div class="workflow" role="group" aria-label="{{ label }}">
+{% for step in steps %}
+<div class="flow-step"><span class="flow-number">0{{ loop.index }}</span><h3>{{ step[0] }}</h3><p>{{ step[1] }}</p>{% if not loop.last %}<span class="flow-arrow" aria-hidden="true">→</span>{% endif %}</div>
+{% endfor %}
+</div>
+{% endmacro %}

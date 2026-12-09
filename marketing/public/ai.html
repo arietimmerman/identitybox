@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Bring your own AI assistant to Limosa Identitybox. Use the tools and resources your team already knows, with workspace permissions and revocable access through MCP.">
+<title>AI-assisted identity governance — Limosa Identitybox</title>
+<link rel="canonical" href="https://limosa.io/ai">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Limosa Identitybox">
+<meta property="og:title" content="AI-assisted identity governance — Limosa Identitybox">
+<meta property="og:description" content="Bring your own AI assistant to Limosa Identitybox. Use the tools and resources your team already knows, with workspace permissions and revocable access through MCP.">
+<meta property="og:url" content="https://limosa.io/ai">
+<meta property="og:image" content="https://limosa.io/social/ai.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="AI-assisted identity governance — Limosa Identitybox">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI-assisted identity governance — Limosa Identitybox">
+<meta name="twitter:description" content="Bring your own AI assistant to Limosa Identitybox. Use the tools and resources your team already knows, with workspace permissions and revocable access through MCP.">
+<meta name="twitter:image" content="https://limosa.io/social/ai.png">
+<meta name="twitter:image:alt" content="AI-assisted identity governance — Limosa Identitybox">
+<meta name="theme-color" content="#08234b">
+<link rel="icon" href="/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/brand/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/brand/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer>
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<aside class="showcase-notice" aria-label="About this site" hidden>
+  <span>This site and tool are nearly 100% AI-generated and show how to build and use identity governance tools with AI. <a href="/statement">Read more</a></span>
+  <button type="button" aria-label="Dismiss showcase notice">Dismiss</button>
+</aside>
+<header><a class="brand" href="/" aria-label="Limosa Identitybox home"><img src="/brand/limosa-bird.png" width="62" height="48" alt=""><span class="brand-wordmark"><span>Limosa</span><small>Identitybox</small></span></a>
+<nav aria-label="Main navigation">
+<details class="nav-group"><summary>Platform</summary><div class="nav-panel">
+<a href="/platform">Platform overview</a><a href="/features/identity-inventory">Identity inventory</a><a href="/features/joiner-mover-leaver">Joiner–Mover–Leaver</a><a href="/features/access-requests">Access requests</a><a href="/features/access-reviews">Access reviews & certification</a><a href="/features/roles-and-lifecycle">Roles & policy</a><a href="/features/provisioning">Provisioning & fulfillment</a><a href="/features/segregation-of-duties">Segregation of duties</a><a href="/features/reporting">Reporting & audit evidence</a>
+</div></details>
+<a href="/solutions">Solutions</a><a href="/integrations">Integrations</a><a href="/ai">AI</a>
+<details class="nav-group"><summary>Resources</summary><div class="nav-panel">
+<a href="/resources">Resource library</a><a href="/workflows">Product walkthroughs</a><a href="/implementation">Implementation guide</a><a href="/architecture">Architecture</a><a href="/evaluation">Evaluation & pricing</a><a href="/updates">Product releases</a>
+</div></details>
+<a href="/security">Security</a><a class="product-link" href="https://identity.limosa.io/">Open Identitybox ↗</a>
+<a class="button demo-nav" data-demo-entry href="https://identity.limosa.io/9f1f5df3-0fbe-4193-9ead-045c3b5494f8/">Try public demo <span aria-hidden="true">↗</span></a>
+</nav></header>
+
+<main id="main">
+<section class="ai-page-hero">
+<div>
+<p class="eyebrow">BRING YOUR OWN ASSISTANT</p>
+<h1>Add identity governance<br><em>to your own assistant.</em></h1>
+<p class="lede">You choose the AI assistant. Limosa Identitybox connects to it through the Model Context Protocol (MCP) and supplies the access records, review queues and governance actions. There’s no separate Identitybox chatbot to adopt.</p>
+<div class="actions">
+<a class="button" href="#connect-assistant">
+Connect your assistant ↓
+</a>
+<a class="textlink" href="/platform">
+Explore the platform →
+</a>
+</div>
+</div>
+<figure class="assistant-connections">
+<figcaption>What connects to your assistant?</figcaption>
+<div class="connection-pair">
+<div class="connection-node"><b>Your language model</b><span>The LLM available in your chosen client</span></div>
+<div class="connection-node"><b>Your data</b><span>Policies, documents and team knowledge</span></div>
+</div>
+<div class="connection-branch" aria-hidden="true"></div>
+<div class="connection-hub"><b>Your assistant</b><span>One conversation</span></div>
+<div class="connection-branch lower" aria-hidden="true"></div>
+<div class="connection-pair">
+<div class="connection-node"><b>Your applications</b><span>Tickets and project tools you connect</span></div>
+<div class="connection-node limosa-node"><b>Limosa Identitybox</b><span>Access evidence and actions via MCP</span></div>
+</div>
+<p>Each connected source uses its own permissions. You choose which connections to authorize.</p>
+</figure>
+</section>
+<section id="your-assistant" class="tinted">
+<p class="eyebrow">WHY BRING YOUR OWN ASSISTANT?</p>
+<h2>“Maya moved teams. Does she still need ledger access?”</h2>
+<figure class="assistant-case">
+<figcaption>Evidence for Maya’s review <small>Illustrated example · open a source to inspect it</small></figcaption>
+<div class="case-sources">
+<details open><summary>Transfer ticket</summary><p>Maya moved from Finance to Sales Operations on 1 October. Her new duties cover sales forecasting.</p></details>
+<details><summary>Finance policy</summary><p>Ledger Reader is for staff who reconcile the monthly close. An exception requires a finance owner’s approval.</p></details>
+<details><summary>Identitybox access record</summary><p>The latest ledger import still shows Maya as a reader. Her Finance Reporting role includes that entitlement.</p></details>
+</div>
+<div class="case-finding"><strong>Your assistant’s summary</strong><p>Maya still has Ledger Reader, but her new duties no longer include the monthly close. Ask the finance owner whether she needs an exception before deciding her review.</p></div>
+</figure>
+<div class="three-columns">
+<article><h3>Use the context you already connected</h3><p>If your assistant can read the ticket and policy, ask it to compare both with Maya’s access in Identitybox. A reviewer can see the reason for the transfer and the evidence for a decision without copying records between tools.</p></article>
+<article><h3>Choose where the conversation happens</h3><p>Use a compatible assistant your organization has approved, with the account, settings and working practices your team already knows. Your organization chooses which other resources the assistant can consult.</p></article>
+<article><h3>Control the Identitybox connection</h3><p>You authorize a specific workspace and can disconnect the client later. Each system enforces its own permissions. Reading a transfer ticket gives the assistant context; changing Maya’s access requires the appropriate authority in Identitybox.</p></article>
+</div>
+<a class="textlink" href="/security#assistant-data">See how assistant access and data handling work →</a>
+</section>
+<section>
+<div class="section-heading">
+<div>
+<p class="eyebrow">AI ACROSS THE WHOLE WORKFLOW</p>
+<h2>From initial setup<br>to everyday operation.</h2>
+</div>
+<p>Every registered management operation is discoverable and callable by AI. New registered operations become available through the same interface.</p>
+</div>
+<div class="ai-coverage">
+<article>
+<span>
+01
+</span>
+<h3>Applications &amp; accounts</h3>
+<p>Discover connectors, configure connections, test access, preview accounts and run aggregation.</p>
+</article>
+<article>
+<span>
+02
+</span>
+<h3>Identities &amp; mappings</h3>
+<p>Configure identity attributes, source mappings and correlation; explore connected account inventory.</p>
+</article>
+<article>
+<span>
+03
+</span>
+<h3>Roles &amp; policies</h3>
+<p>Manage roles and assignments, configure access workflows and maintain governance settings.</p>
+</article>
+<article>
+<span>
+04
+</span>
+<h3>Requests &amp; decisions</h3>
+<p>Submit requests, inspect assigned approval context and carry out authorized decisions.</p>
+</article>
+<article>
+<span>
+05
+</span>
+<h3>Reviews &amp; fulfillment</h3>
+<p>Configure certification, complete assigned reviews and follow manual fulfillment work.</p>
+</article>
+<article>
+<span>
+06
+</span>
+<h3>Tasks, reports &amp; history</h3>
+<p>Run supported jobs, follow progress, query reports and investigate changes and provisioning outcomes.</p>
+</article>
+</div>
+</section>
+<section class="ai-home-architecture">
+<figure class="ai-architecture">
+<figcaption><span>AI ACCESS ARCHITECTURE</span><strong>A full interface. The same governance.</strong>
+</figcaption>
+<div class="ai-architecture-top">
+<div><span>YOU + YOUR ASSISTANT</span>
+<h3>Describe the work
+</h3>
+<p>A compatible AI assistant discovers available operations and acts on your instructions.
+</p>
+</div>
+<div class="ai-architecture-arrow" aria-hidden="true">→
+</div>
+<div><span>AUTHENTICATED MCP CONNECTION</span>
+<h3>Connect with consent
+</h3>
+<p>Your tenant and current permissions determine what the assistant can do.
+</p>
+</div>
+</div>
+<div class="ai-architecture-arrow vertical" aria-hidden="true">↓
+</div>
+<div class="ai-policy-boundary"><span>SHARED APPLICATION API</span>
+<h3>The same operations as the web workspace
+</h3>
+<div class="ai-policy-checks"><span>Validation</span><span>Permissions</span><span>Tenant isolation</span><span>Audit attribution</span>
+</div>
+</div>
+<div class="ai-architecture-arrow vertical" aria-hidden="true">↓
+</div>
+<div class="ai-architecture-domains">
+<div><b>Configure</b>
+<p>Connections, mappings, roles and workflows
+</p>
+</div>
+<div><b>Operate</b>
+<p>Requests, reviews, tasks and fulfillment
+</p>
+</div>
+<div><b>Investigate</b>
+<p>Inventory, reports and operation history
+</p>
+</div>
+</div>
+<p class="diagram-note">Conceptual architecture. Bulk work runs through background jobs; approvals, execution results and observed access remain separate.
+</p>
+</figure>
+<div class="ai-boundaries">
+<article>
+<h3>Full capability, scoped authority</h3>
+<p>The assistant uses the connected user’s current permissions. Ownership, reviewer eligibility, tenant isolation and configured approval rules still apply.</p>
+</article>
+<article>
+<h3>Connect once, act with context</h3>
+<p>Sign-in and consent remain interactive. External provider setup and credentials are prerequisites; connecting an assistant does not grant rights in those systems.</p>
+</article>
+<article>
+<h3>Follow execution to its outcome</h3>
+<p>Starting a task or approving access does not prove provisioning succeeded. Assistants can follow job progress and inspect the resulting evidence.</p>
+</article>
+</div>
+</section>
+<section>
+<p class="eyebrow">START WITH THE WORK YOU NEED DONE</p>
+<h2>A conversation with purpose.</h2>
+<div class="ai-examples"><article><span>01 / CONFIGURE</span>
+<h3>From intent to configuration.
+</h3>
+<blockquote>“Help me connect our HR source and map worker records to identities.”</blockquote>
+<p>Your assistant can discover the connector, gather settings, validate configuration and test the saved connection before importing.
+</p>
+<a class="textlink" href="/integrations">Explore the connectors →</a></article><article><span>02 / OPERATE</span>
+<h3>Get governance work done.
+</h3>
+<blockquote>“Show my pending access reviews and the context for each decision.”</blockquote>
+<p>Your assistant can retrieve your assigned work and submit permitted decisions through the same governed operations as the workspace.
+</p>
+<a class="textlink" href="/features/access-reviews">Explore access reviews →</a></article><article><span>03 / INVESTIGATE</span>
+<h3>Follow the evidence.
+</h3>
+<blockquote>“Find failed provisioning operations and help me understand what happened.”</blockquote>
+<p>Your assistant can read task progress and operation histories, then help you distinguish an approval from the actual target outcome.
+</p>
+<a class="textlink" href="/architecture">Explore the architecture →</a></article>
+</div>
+<p class="note">Illustrative requests, not a transcript or autonomous execution guarantee. Available actions follow the connected user’s permissions and the application’s configured capabilities.
+</p>
+<p><a href="/chat-examples">See example conversations →</a></p>
+<p><a href="/mcp-apps">How Identitybox uses MCP Apps for reviews, approvals and reports →</a></p>
+</section>
+<section class="mcp-start" id="connect-assistant">
+<div>
+<p class="eyebrow">START WITH YOUR AI ASSISTANT</p>
+<h2>One URL.<br>Your first workspace.</h2>
+<p>Add Identitybox to your assistant, then sign in when prompted. No existing Identitybox account or workspace ID needed.</p>
+<p>Use an email magic link, or Google or GitHub when offered. Create or choose your own workspace and approve the connection. Your assistant can then help you configure the platform.</p>
+<a class="textlink" href="/ai#client-guides">Choose your assistant →</a>
+</div>
+<div class="mcp-connect-card">
+<p class="eyebrow">REMOTE MCP SERVER URL</p>
+<p>For demo and testing only. Use synthetic data and review the <a href="/terms">demo terms</a> before connecting.</p>
+<code>https://identity.limosa.io/mcp</code>
+<button type="button" class="button" data-copy-mcp="https://identity.limosa.io/mcp">Copy MCP URL</button>
+<p class="mcp-copy-status" role="status" aria-live="polite"></p>
+<ol><li><b>Add the URL</b><span>Use a remote MCP connection with OAuth.</span></li><li><b>Sign in & choose a workspace</b><span>New here? Create your workspace during sign-in.</span></li><li><b>Approve & start a conversation</b><span>Try: “Help me set up my first application.”</span></li></ol>
+<p class="note">An account is created through sign-in; data access always requires authentication and your explicit approval. Assistant plans and organization policies may restrict custom connections.</p>
+</div>
+</section>
+<section id="client-guides" class="mcp-guides">
+<p class="eyebrow">CONNECT THE ASSISTANT YOU ALREADY USE</p>
+<h2>A few steps to your first conversation.</h2>
+<p>Add the public URL above using <strong>OAuth</strong> and <strong>Streamable HTTP</strong>. When Identitybox opens, sign in, select or create a workspace, then choose <strong>Approve &amp; connect</strong>. New users can complete these steps without registering beforehand.</p>
+<div class="three-columns">
+<article id="chatgpt">
+<h3>ChatGPT</h3>
+<ol>
+<li>Open <strong>Plugins</strong>, select <strong>+</strong>, then <strong>Add custom MCP server</strong>. In the legacy interface, use <strong>Settings → Apps → Create</strong> instead.</li>
+<li>Name it <strong>Limosa Identitybox</strong>, paste the MCP URL and choose OAuth. Review the connection warning and create the plugin/app.</li>
+<li>Complete Identitybox sign-in and workspace consent, then enable the connection in your conversation.</li>
+</ol>
+<p>Custom MCP availability depends on your account and workspace permissions. Your administrator may need to create or approve the connection.</p>
+<p><a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">OpenAI setup guide</a></p>
+</article>
+<article id="claude">
+<h3>Claude</h3>
+<ol>
+<li>Open <strong>Customize → Connectors → + Add → Add custom connector</strong>. Organization owners can add a connector under <strong>Organization settings → Connectors → Add → Custom → Web</strong>.</li>
+<li>Name it <strong>Limosa Identitybox</strong> and paste the MCP URL. Choose <strong>Sign in now</strong> and <strong>Register automatically</strong> for the OAuth client when those choices appear.</li>
+<li>Complete Identitybox sign-in and workspace consent, then enable the connector for your conversation.</li>
+</ol>
+<p>Identitybox supports automatic client registration; choose that option rather than Claude’s published-identity option. Organization permissions apply.</p>
+<p><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Claude setup guide</a></p>
+</article>
+<article id="copilot">
+<h3>Microsoft 365 Copilot</h3>
+<ol>
+<li>In <strong>Copilot Studio</strong>, open your agent’s <strong>Tools → Add a tool → New tool → Model Context Protocol</strong>.</li>
+<li>Enter <strong>Limosa Identitybox</strong> and the MCP URL. Select <strong>OAuth 2.0 → Dynamic discovery</strong>.</li>
+<li>Create the connection, sign in to Identitybox, choose your workspace and approve access. Add the tool to the agent and test it.</li>
+<li>Publish the agent to Microsoft 365 Copilot through your organization’s supported channel and approval process.</li>
+</ol>
+<p>This is an agent setup path, not a URL pasted into an ordinary Copilot chat. Copilot Studio access, licensing and administrator policies apply.</p>
+<p><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent">Microsoft MCP setup guide</a></p>
+</article>
+</div>
+<p class="note">Client instructions checked November 13, 2026. Menus and availability can change; the linked vendor guides are the source for current client requirements. These are setup instructions, not a claim that every client or plan has been certified.</p>
+</section>
+<section class="tinted">
+<h2>Already working in an organization’s workspace?</h2>
+<p>Open <strong>API &amp; AI connections → AI assistant (MCP)</strong> in that workspace to copy its dedicated URL. It uses that workspace’s sign-in and access policies. The common URL is for creating or connecting workspaces you manage; it does not grant membership in somebody else’s organization.</p>
+<h2>Start with a useful question.</h2>
+<blockquote>
+<p>“Show me my workspace context, then help me configure my first application. Explain the settings I need and test the connection before importing.”</p>
+</blockquote>
+<p>Your assistant can discover supported operations and guide configuration. You provide any external system permissions and credentials that the integration needs. You can revoke access from <strong>API &amp; AI connections</strong> in your workspace.</p>
+</section>
+<section class="ai-development">
+<figure class="ai-art"><img src="/illustrations/ai-development-transparent.webp" width="1672" height="941" loading="lazy" alt="An architectural loop of glass and ceramic stations illustrating ideas, AI-assisted building, inspection and iteration">
+<figcaption>Original AI-generated concept illustration · development and iteration
+</figcaption>
+</figure>
+<div>
+<p class="eyebrow">AI IN HOW WE BUILD
+</p>
+<h2>Built with AI.<br>Improved continuously.
+</h2>
+<p class="ai-development-lede">AI is the main driver behind our fast development cycles.
+</p>
+<p>We use AI to turn product ideas into implementation, tests and improvements. Human direction, review and validation remain part of the process.
+</p>
+<p>The result is a product that can evolve quickly around real governance needs. Follow the release journal to see the concrete capabilities each update brings.
+</p>
+<a class="textlink" href="/updates">See what we’re building →</a>
+</div>
+</section>
+<section class="ai-faq">
+<p class="eyebrow">A FEW PRACTICAL DETAILS</p>
+<h2>What full AI support means.</h2>
+<details open>
+<summary>Can AI configure the platform as well as read it?</summary>
+<p>Yes. The management interface supports reads and writes through MCP, including connector configuration, identity mappings, roles, workflows and governance administration. Each action is subject to the same validation and authorization as the web interface.</p>
+</details>
+<details>
+<summary>Does Identitybox include its own chat assistant?</summary>
+<p>No. You bring the compatible assistant you or your organization chose. Identitybox supplies governance data, tools and interactive views through MCP. Your chosen provider runs the assistant. You can also use the Identitybox web workspace on its own.</p>
+</details>
+<details>
+<summary>Does AI bypass approvals or manage external credentials for me?</summary>
+<p>No. Your current permissions and configured approval policies remain authoritative. Sign-in, consent and external provider authorization still require the appropriate people and credentials.</p>
+</details>
+<details>
+<summary>How does AI influence product development?</summary>
+<p>AI is the main driver behind our fast development cycles, helping turn ideas into implementation, tests and improvements. Human direction, review and validation remain part of the process. The release journal documents concrete changes without promising a fixed delivery cadence.</p>
+</details>
+</section>
+
+
+<section class="cta"><div><p class="eyebrow">YOUR NEXT STEP</p><h2>See governance in practice.</h2><p>Explore the public demo or bring your applications and governance questions to a guided conversation.</p></div><div class="cta-actions"><a class="button light" data-demo-entry href="https://identity.limosa.io/9f1f5df3-0fbe-4193-9ead-045c3b5494f8/">Try public demo ↗</a><a class="textlink" href="/contact?intent=demo">Book a guided demo →</a></div></section>
+
+</main>
+<footer><div class="footer-top"><div><a class="brand" href="/"><img src="/brand/limosa-bird.png" width="62" height="48" alt=""><span class="brand-wordmark"><span>Limosa</span><small>Identitybox</small></span></a><p>Identity governance and administration.<br>Configured and operated with AI.</p></div>
+<div><b>Platform</b><a href="/features/identity-inventory">Identity inventory</a><a href="/features/joiner-mover-leaver">Joiner–Mover–Leaver</a><a href="/features/access-requests">Access requests</a><a href="/features/access-reviews">Access certification</a><a href="/features/roles-and-lifecycle">Roles & policy</a><a href="/features/provisioning">Provisioning & fulfillment</a><a href="/features/segregation-of-duties">Segregation of duties</a><a href="/features/reporting">Reporting & audit evidence</a></div>
+<div><b>Explore</b><a data-demo-entry href="https://identity.limosa.io/9f1f5df3-0fbe-4193-9ead-045c3b5494f8/">Public demo ↗</a><a href="/solutions">Solutions</a><a href="/integrations">Integrations</a><a href="/ai">AI & MCP setup</a><a href="/workflows">Product walkthroughs</a><a href="/resources">Resources</a><a href="/updates">Product releases</a></div>
+<div><b>Evaluate</b><a href="/evaluation">Evaluation & pricing</a><a href="/implementation">Implementation</a><a href="/architecture">Architecture</a><a href="/security">Security & data handling</a><a href="/contact?intent=demo">Book a guided demo</a><a href="/contact?intent=support">Support inquiries</a><a href="/terms">Demo terms and conditions</a><a href="/privacy">Website privacy notice</a></div></div>
+<div class="footer-bottom"><span>© 2026 a11n B.V. · <a href="/contact#company-details">Company details</a></span><a class="product-link" href="https://identity.limosa.io/">Open Identitybox ↗</a></div></footer>
+
+<dialog class="demo-chooser" id="demo-chooser" aria-labelledby="demo-chooser-title">
+<div class="demo-chooser-heading">
+<h2 id="demo-chooser-title" tabindex="-1" autofocus>How would you like to try Identitybox?</h2>
+<button type="button" class="demo-dismiss" aria-label="Close">×</button>
+</div>
+<p>This hosted environment is for demonstration and testing only. Use synthetic data and isolated test systems. Read the <a href="/terms">demo terms and conditions</a> before continuing.</p>
+<div class="demo-options">
+<section class="demo-assistant">
+<p class="eyebrow">RECOMMENDED</p>
+<h3>Use your own AI assistant</h3>
+<p>Work in the assistant you already know. Add the MCP server below, then sign in to choose or create your workspace.</p>
+<a class="textlink" href="/ai#client-guides">See assistant setup instructions →</a>
+<label for="demo-mcp-url">MCP server URL</label>
+<input id="demo-mcp-url" type="text" value="https://identity.limosa.io/mcp" readonly>
+<p class="mcp-copy-status" role="status"></p>
+<button type="button" class="button small" data-copy-mcp="https://identity.limosa.io/mcp">Copy URL</button>
+</section>
+<section class="demo-web">
+<p class="eyebrow">NO SIGN-IN NEEDED</p>
+<h3>Explore the web interface</h3>
+<p>Browse sample identities, roles and access reviews in a populated workspace.</p>
+<div class="demo-preview" aria-hidden="true"><img src="/screenshots/identities-detail.png" loading="lazy" alt=""></div>
+<a class="button small" href="https://identity.limosa.io/9f1f5df3-0fbe-4193-9ead-045c3b5494f8/">Open the web demo ↗</a>
+</section>
+</div>
+</dialog>
+
+</body>
+</html>

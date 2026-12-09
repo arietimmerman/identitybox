@@ -1,0 +1,10 @@
+{
+  "id": "form-answers-as-workflow-variables",
+  "date": "2026-11-13",
+  "version": "2026.11.13.6",
+  "title": "Reuse form answers in later workflow steps",
+  "summary": "Choose an earlier form answer from the new Insert form answer picker to personalize reviewer instructions, notifications and later form text. Conditions continue to use typed answers, and workflow tests show resolved content and available variables before you save. The API exposes each request item\u2019s variables. References are limited to earlier forms; missing optional answers appear as empty text. MCP and OpenAPI definitions include variable rules, typed examples and a guide for configuring and testing workflows.",
+  "image": "/screenshots/workflow-variables.png",
+  "imageAlt": "Visual workflow with a form-answer variable inserted into reviewer instructions",
+  "imageCaption": "An authenticated John Doe example workspace with synthetic project questions and reviewers."
+}

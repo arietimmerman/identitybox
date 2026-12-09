@@ -1,0 +1,132 @@
+:root {
+  font-size: 14px;
+  font-synthesis: none;
+  --bs-body-font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --bs-body-color: #243349;
+  --bs-body-bg: #fff;
+  --bs-tertiary-bg: #f3f5f8;
+}
+/* Allow wide tables and editors to scroll inside the flexible workspace. */
+.workspace-content {
+  min-width: 0;
+}
+/* Bootstrap handles the sidebar visibility and navigation; only its desktop width is specific. */
+@media (min-width: 992px) {
+  .workspace-sidebar {
+    width: 17rem;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+}
+
+/* Shared work queues keep search and actions inside the available content width. */
+.work-queue-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  min-width: 0;
+}
+.work-queue-toolbar form {
+  flex: 1 1 22rem;
+  min-width: 0;
+}
+.work-queue-toolbar input {
+  min-width: 0;
+}
+
+/* Shared presentation for manager and tenant sign-in surfaces. */
+.entry-page {
+  background: linear-gradient(160deg, #f8fafc, #eef2f7);
+}
+.entry-eyebrow {
+  color: #52647c;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.entry-panel {
+  border: 1px solid #dce3ec;
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px rgb(36 51 73 / 5%);
+}
+.entry-panel .form-control,
+.entry-panel .btn {
+  min-height: 2.75rem;
+}
+.entry-login-column {
+  width: 100%;
+  max-width: 460px;
+}
+.entry-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+.entry-divider::before,
+.entry-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #dce3ec;
+}
+
+/* Identitybox navy theme; status/success/danger colours retain their semantic meaning. */
+:root {
+  --bs-primary: #173e74;
+  --bs-primary-rgb: 23, 62, 116;
+  --bs-primary-text-emphasis: #08234b;
+  --bs-primary-bg-subtle: #eaf1fc;
+  --bs-primary-border-subtle: #c7d8f0;
+  --bs-link-color: #245ba5;
+  --bs-link-color-rgb: 36, 91, 165;
+  --bs-link-hover-color: #08234b;
+  --bs-link-hover-color-rgb: 8, 35, 75;
+}
+.btn-primary {
+  --bs-btn-bg: #173e74;
+  --bs-btn-border-color: #173e74;
+  --bs-btn-hover-bg: #08234b;
+  --bs-btn-hover-border-color: #08234b;
+  --bs-btn-active-bg: #08234b;
+  --bs-btn-active-border-color: #08234b;
+  --bs-btn-disabled-bg: #173e74;
+  --bs-btn-disabled-border-color: #173e74;
+  --bs-btn-focus-shadow-rgb: 36, 91, 165;
+}
+.btn-outline-primary {
+  --bs-btn-color: #173e74;
+  --bs-btn-border-color: #173e74;
+  --bs-btn-hover-bg: #173e74;
+  --bs-btn-hover-border-color: #173e74;
+  --bs-btn-active-bg: #08234b;
+  --bs-btn-active-border-color: #08234b;
+  --bs-btn-disabled-color: #173e74;
+  --bs-btn-disabled-border-color: #173e74;
+}
+.nav-pills {
+  --bs-nav-pills-link-active-bg: #173e74;
+}
+.list-group {
+  --bs-list-group-active-bg: #173e74;
+  --bs-list-group-active-border-color: #173e74;
+}
+.pagination {
+  --bs-pagination-active-bg: #173e74;
+  --bs-pagination-active-border-color: #173e74;
+}
+.form-check-input:checked {
+  background-color: #173e74;
+  border-color: #173e74;
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: #7294c4;
+  box-shadow: 0 0 0 0.25rem rgb(36 91 165 / 18%);
+}

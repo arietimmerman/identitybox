@@ -1,0 +1,10 @@
+{
+  "id": "ready-to-explore-demo-workspaces",
+  "date": "2026-10-29",
+  "title": "Start exploring with a populated demo",
+  "summary": "Create a demo tenant directly from the tenant manager. A populated workspace helps you explore Identitybox with example data before configuring your own sources and applications.",
+  "commits": [
+    "ac3238c"
+  ],
+  "version": "2026.10.29.2"
+}

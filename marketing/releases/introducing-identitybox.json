@@ -1,0 +1,10 @@
+{
+  "id": "introducing-identitybox",
+  "date": "2026-11-10",
+  "title": "Meet your access, all in one place",
+  "summary": "Identitybox connects identities, application accounts and access decisions. Request access, involve the right approvers, track fulfillment and review permissions with the context you need.",
+  "image": "/screenshots/identities.png",
+  "imageAlt": "Identitybox identity directory with synthetic demo identities",
+  "imageCaption": "Identity directory in a local example workspace, signed in as John Doe. All records are synthetic.",
+  "version": "2026.11.10.1"
+}

@@ -1,0 +1,15 @@
+[Unit]
+Description=Process one queued Identitybox rehearsed release-line transfer
+After=postgresql.service docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/identitybox/current
+EnvironmentFile=/etc/identitybox-hosting/controller.env
+ExecStart=/usr/bin/node deploy/tenants/lines.mjs move /etc/identitybox-hosting/config.json
+TimeoutStartSec=infinity
+UMask=0077
+# This operator-only service creates databases and controls Docker/systemd.
+# Never grant these privileges to the application service.
+User=root

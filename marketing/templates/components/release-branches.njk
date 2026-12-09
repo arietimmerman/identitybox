@@ -1,0 +1,22 @@
+<figure class="environment-graph">
+<svg viewBox="0 0 360 245" role="img" aria-labelledby="branch-title branch-desc">
+<title id="branch-title">Example Git history for a compatible fix</title>
+<desc id="branch-desc">Main receives a new review screen and then a filter fix. Only the filter fix is backported to the release branch, where it becomes a patch image.</desc>
+<g font-family="monospace" fill="#c5dbff" font-size="16"><text x="12" y="26">main</text><text x="12" y="218" fill="#80e5d1">release/2026.11</text></g>
+<g fill="none" stroke-width="3" stroke-linecap="round">
+  <path stroke="#c5dbff" d="M16 62H346"/>
+  <path stroke="#80e5d1" d="M38 62C78 62 49 181 101 181H346"/>
+  <path stroke="#ffd797" stroke-dasharray="4 6" d="M224 73C224 121 284 116 284 170"/>
+</g>
+<g stroke="#142e50" stroke-width="3">
+  <g fill="#c5dbff"><circle cx="38" cy="62" r="7"/><circle cx="124" cy="62" r="7"/><circle cx="224" cy="62" r="7"/></g>
+  <g fill="#80e5d1"><circle cx="106" cy="181" r="7"/><circle cx="284" cy="181" r="7"/></g>
+</g>
+<g fill="white" font-size="15" text-anchor="middle">
+  <text x="124" y="45">New screen</text><text x="224" y="45">Filter fix</text>
+  <text x="130" y="165">Original build</text><text x="287" y="211">Patch image</text>
+  <text x="290" y="111" fill="#ffd797">Backport</text>
+</g>
+</svg>
+<figcaption>Illustrative Git history. The maintenance branch keeps the original review screen and picks up the compatible fix.</figcaption>
+</figure>

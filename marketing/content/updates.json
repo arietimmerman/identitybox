@@ -1,0 +1,316 @@
+[
+  {
+    "id": "approval-context",
+    "date": "2026-11-19",
+    "version": "2026.11.19.3",
+    "title": "Ask about the approval on screen",
+    "summary": "In chat clients that support model-context updates, follow-up questions can refer to the approval you are viewing. Moving to another request updates the selection, and confirming an approval or denial shares the recorded outcome with the client."
+  },
+  {
+    "id": "mcp-login-options",
+    "date": "2026-11-19",
+    "version": "2026.11.19.2",
+    "title": "Choose how to sign in when connecting an AI assistant",
+    "summary": "API & AI connections shows separate URLs for connecting directly to your workspace or choosing one through the workspace manager. Each option explains its sign-in methods. Administrators can also see how to approve a connection during impersonation.",
+    "image": "/screenshots/mcp-login-options.png",
+    "imageAlt": "API and AI connections dialog showing both MCP server URLs and sign-in instructions",
+    "imageCaption": "The two connection options in a synthetic example workspace."
+  },
+  {
+    "id": "approval-cards",
+    "date": "2026-11-19",
+    "version": "2026.11.19.1",
+    "title": "Review one access request at a time in chat",
+    "summary": "In a chat client that supports interactive Identitybox views, reviewers can see the requested access, recipient and requester together. Move between requests or confirm a decision with an optional comment. Ask for a person or access item in chat to narrow the queue."
+  },
+  {
+    "id": "hosted-demo-terms",
+    "date": "2026-11-18",
+    "version": "2026.11.18.7",
+    "title": "Review the terms before trying the hosted demo",
+    "summary": "Company details, demo terms and the privacy notice are available from the website footer. The hosted workspace links directly to the terms and privacy notice before you sign in."
+  },
+  {
+    "id": "limosa-identitybox-name",
+    "date": "2026-11-18",
+    "version": "2026.11.18.6",
+    "title": "Limosa Identitybox is the full product name",
+    "summary": "Look for Limosa Identitybox on the sign-in screen, in the workspace and on the website. Identitybox is the short name used in navigation, email and assistant connections.",
+    "image": "/screenshots/identities.png",
+    "imageAlt": "Limosa Identitybox wordmark in the header above the identity directory",
+    "imageCaption": "The updated name in a workspace with synthetic example identities."
+  },
+  {
+    "id": "mcp-apps",
+    "date": "2026-11-18",
+    "version": "2026.11.18.5",
+    "title": "Review access and explore reports in your AI assistant",
+    "summary": "In assistants that support MCP Apps, reviewers can inspect an assigned request, approve or deny it, and keep or revoke access during certification. Administrators can open saved report tables and dashboard graphs using their existing workspace permissions."
+  },
+  {
+    "id": "demo-account-activity",
+    "date": "2026-11-18",
+    "version": "2026.11.18.4",
+    "title": "Explore recent changes and unmatched accounts in a new demo",
+    "summary": "New demo tenants include recent hires and a dashboard with simulated changes from the past twelve hours. Explore six uncorrelated accounts across Workspace and Engineering Hub, including a project guest and a retired test runner, and inspect the groups they belong to.",
+    "image": "/screenshots/demo-project-guest.png",
+    "imageAlt": "Workspace guest account with an empty identity link and a Link identity button",
+    "imageCaption": "The fictional Atlas guest account is available for manual correlation in a new demo tenant."
+  },
+  {
+    "id": "consistent-workspace-headings",
+    "date": "2026-11-18",
+    "version": "2026.11.18.3",
+    "title": "Workspace headings follow the navigation",
+    "summary": "Each workspace page now shows a small section label above its title. Identities and Workgroups both show Identity management, matching the sidebar. Titles use the same typography across personal work and administration, with sizing that adjusts on smaller screens.",
+    "image": "/screenshots/workspace-page-heading.png",
+    "imageAlt": "The Identity management label above the Identities title matches the expanded sidebar section.",
+    "imageCaption": "The Identities directory in a workspace populated with synthetic records."
+  },
+  {
+    "id": "steadier-workflow-editor",
+    "date": "2026-11-18",
+    "version": "2026.11.18.2",
+    "title": "Keep your place while editing access workflows",
+    "summary": "On wider screens, the workflow stays beside the settings for the selected step. The two panes scroll independently, so adding form questions or changing approval options keeps the surrounding editor in place. On smaller screens, step settings use the same space as the flow. Back to flow returns to the selected step.",
+    "image": "/screenshots/workflow-configuration.png",
+    "imageAlt": "A five-step access workflow with the second approval step selected and its parallel approval settings beside the flow.",
+    "imageCaption": "An administrator edits a parallel approval step in an example project access workflow. All people and workflow details shown are synthetic."
+  },
+  {
+    "id": "prominent-access-tabs",
+    "date": "2026-11-18",
+    "version": "2026.11.18.1",
+    "title": "Clearer identity and access navigation",
+    "summary": "The identity access view now highlights Entitlements and Roles with larger segmented controls, item counts and a distinct active state, making both views easier to find. Identity history is available through the History tab, with the duplicate header button removed. The identity detail breadcrumb provides navigation back to the directory without a duplicate All identities button. Access filtering now uses one Show selector. Account details avoid repeating the application, and identity profiles use shorter manager guidance."
+  },
+  {
+    "id": "manager-in-profile",
+    "date": "2026-11-17",
+    "version": "2026.11.17.5",
+    "title": "Manage reporting lines from the identity profile",
+    "summary": "Manager selection for person identities now appears in Profile alongside identity attributes. The separate Manager tab has been removed. Non-person identities keep their Ownership tab for accountable owners."
+  },
+  {
+    "id": "account-entitlements",
+    "date": "2026-11-17",
+    "version": "2026.11.17.4",
+    "title": "See the rights on each application account",
+    "summary": "Account details now lists the entitlements observed on that account, with search, pagination, privileged markers and links to entitlement details. Membership evidence stays visible for uncorrelated and inactive accounts and reflects collected observations rather than a live access check. This view is also available in the read-only public demo."
+  },
+  {
+    "id": "tenant-copies-and-versions",
+    "date": "2026-11-17",
+    "version": "2026.11.17.3",
+    "title": "Manage tenant copies and versions together",
+    "summary": "Administrators can open Copies & versions to copy tenant contents or manage production pinning and upgrades. An Update available badge highlights newer published versions for pinned tenants. Pin requests use the tenant name automatically without a separate organization field. Upgrades remain explicit requests requiring operator-managed maintenance."
+  },
+  {
+    "id": "current-version-pinning",
+    "date": "2026-11-17",
+    "version": "2026.11.17.2",
+    "title": "Pin the version your tenant uses today",
+    "summary": "Tenants following the latest production version can request to pin that current release line. Pinned tenants continue receiving compatible security patches and bug fixes and can request an upgrade to a newer published version later. Transfers require operator-managed maintenance."
+  },
+  {
+    "id": "clearer-identity-access",
+    "date": "2026-11-17",
+    "version": "2026.11.17.1",
+    "title": "See desired and observed access side by side",
+    "summary": "Identity access now shows a clear Yes or No for desired access alongside observed application memberships. Filter to differences and open an entitlement to see every effective role and direct assignment that requires it, including overlapping grants. Role assignments show underlying entitlement coverage. Observations reflect collected evidence rather than a live application check; provisioning history remains separate. Role validity links open the originating access request or assignment rule. Access details organize assignment reasons, account evidence and provisioning into focused sections. Select roles and directly assigned entitlements to prepare a removal request for that identity. Unbound removal targets use a default workflow without approvals; configured removal workflows take precedence. Automatic rules and independent grants still govern remaining access."
+  },
+  {
+    "id": "dedicated-production-hosting",
+    "date": "2026-11-16",
+    "version": "2026.11.16.1",
+    "title": "Choose a stable production release line",
+    "summary": "Tenant administrators can pin a private production workspace to an operator-published release line and request a newer line when ready. Security and maintenance patches within the selected line remain operator-managed. Hosting requires operator setup and scheduled maintenance; tenant IDs and URLs are preserved."
+  },
+  {
+    "id": "public-mcp-onboarding",
+    "date": "2026-11-13",
+    "version": "2026.11.13.7",
+    "title": "Start with your AI assistant, even before you have a workspace",
+    "summary": "Add the common Identitybox MCP URL to your compatible AI assistant and sign in when prompted. New users can use an email magic link, or configured Google and GitHub sign-in, then create a workspace and explicitly approve the connection. Existing workspace-specific URLs keep their own sign-in policies. The marketing AI guide includes setup steps for ChatGPT, Claude and Microsoft 365 Copilot through Copilot Studio; client plans and organization policies apply. The new entry point requires the matching server migration and application deployment."
+  },
+  {
+    "id": "form-answers-as-workflow-variables",
+    "date": "2026-11-13",
+    "version": "2026.11.13.6",
+    "title": "Reuse form answers in later workflow steps",
+    "summary": "Choose an earlier form answer from the new Insert form answer picker to personalize reviewer instructions, notifications and later form text. Conditions continue to use typed answers, and workflow tests show resolved content and available variables before you save. The API exposes each request item’s variables. References are limited to earlier forms; missing optional answers appear as empty text. MCP and OpenAPI definitions include variable rules, typed examples and a guide for configuring and testing workflows.",
+    "image": "/screenshots/workflow-variables.png",
+    "imageAlt": "Visual workflow with a form-answer variable inserted into reviewer instructions",
+    "imageCaption": "An authenticated John Doe example workspace with synthetic project questions and reviewers."
+  },
+  {
+    "id": "management-api-openapi",
+    "date": "2026-11-13",
+    "version": "2026.11.13.5",
+    "title": "Explore the management API from your workspace",
+    "summary": "Start an integration with a discoverable specification of the management API. Open API & AI connections in the workspace header, choose API documentation (OpenAPI), and copy or open the specification URL for use in compatible API tools. The document describes registered endpoints, available request fields, authentication requirements and permission guidance, including workflow configuration examples. It is public metadata and contains no tenant records. Calls to the management API still require a bearer access token, a tenant header and the permissions for each operation. Response schemas are not yet fully specified. AI assistant connection instructions remain available in a separate tab, giving developers and administrators a focused starting point for each kind of integration.",
+    "commits": [
+      "36cb29e66a97c168d884e5e8c1f69260f265f9bc"
+    ],
+    "image": "/screenshots/management-api-openapi.png",
+    "imageAlt": "API documentation tab with the OpenAPI specification URL and controls to open or copy it",
+    "imageCaption": "API documentation in the authenticated John Doe example workspace. The local specification URL is shown for demonstration."
+  },
+  {
+    "id": "requester-form-preview",
+    "date": "2026-11-13",
+    "version": "2026.11.13.4",
+    "title": "Preview forms as the requester sees them",
+    "summary": "Open a full-page form preview with the workflow editor hidden. Try the same fields and required-answer validation that requesters use, including a safe Submit and continue action. Return to your unchanged draft with Back to editor or Escape. Preview answers are never saved or used to advance a request.",
+    "image": "/screenshots/workflow-form-preview.png",
+    "imageAlt": "Full-page requester form preview with project questions and a Submit and continue button",
+    "imageCaption": "Form preview in an authenticated John Doe example workspace. Questions and project details are synthetic; preview submission changes no access."
+  },
+  {
+    "id": "missing-account-aggregation-policy",
+    "date": "2026-11-13",
+    "version": "2026.11.13.3",
+    "title": "Handle disappearing accounts without losing their history",
+    "summary": "When an account disappears from a source, keep your inventory useful and your evidence intact. New applications default to removing missing accounts after a successful complete import while retaining account history and former identity links. Administrators can instead keep the previous records for review or mark missing accounts disabled. Set a percentage limit to stop an unexpectedly large disappearance: with a 10% limit, an import that would lose more than one in ten existing accounts fails without changing inventory. The limit is optional and applies to removal and disable policies. Existing application policies are preserved. These settings change local inventory only; they do not delete accounts in the connected application or remove governed identities. Apply the database migrations before using the updated policy.",
+    "commits": [
+      "36cb29e66a97c168d884e5e8c1f69260f265f9bc"
+    ],
+    "image": "/screenshots/missing-account-policy.png",
+    "imageAlt": "Application import policy configured to retain history when removing missing accounts and stop above a ten percent threshold",
+    "imageCaption": "An unsaved import-policy example in the authenticated John Doe workspace. The 10% threshold is illustrative; no source import is run."
+  },
+  {
+    "id": "visual-workflows-and-request-forms",
+    "date": "2026-11-13",
+    "version": "2026.11.13.2",
+    "title": "Ask the right questions before approving access",
+    "summary": "Give reviewers the context they need without taking the request outside the approval process. Build an access workflow on a visual canvas, place requester forms before or between reviews, and combine serial and parallel approvals. A project-access form can ask why access is needed, which team is involved and whether sensitive data is in scope. Use typed answers to decide whether an additional review runs, and insert earlier answers into reviewer instructions or notifications. Preview the requester experience and test example answers before saving. Existing requests retain their original workflow. Forms are completed by the original requester and belong to their workflow; tests simulate approval without granting access. Actual provisioning follows only after the required workflow steps finish.",
+    "image": "/screenshots/workflow-forms.png",
+    "imageAlt": "Visual access workflow with requester information and approval steps in a synthetic project-access example",
+    "imageCaption": "An authenticated John Doe example workspace with synthetic project questions and reviewers. Workflow configuration does not demonstrate completed provisioning.",
+    "commits": [
+      "36cb29e66a97c168d884e5e8c1f69260f265f9bc"
+    ]
+  },
+  {
+    "id": "enterprise-connectors",
+    "date": "2026-11-13",
+    "version": "2026.11.13.1",
+    "title": "Bring ten more business applications into access governance",
+    "summary": "Bring CRM, service management, collaboration and analytics access into the same governance workspace. The application catalog now includes Salesforce, ServiceNow, Box, Dropbox Business, Zendesk, Freshservice, Smartsheet, Cisco Webex, Snowflake and Tableau Cloud. Each has its own setup fields and documented account, entitlement and provisioning scope, so administrators can see what a connection supports before enabling it. Capabilities differ: Salesforce covers public groups rather than permission sets, Dropbox supports suspension, and Webex licenses are read-only. You will need the appropriate provider subscription, administrative permissions and credentials. Validate the connection in your own environment before enabling writes; provider behavior has been tested with simulated responses, not live customer tenants.",
+    "commits": [
+      "36cb29e66a97c168d884e5e8c1f69260f265f9bc"
+    ],
+    "image": "/screenshots/enterprise-connectors.png",
+    "imageAlt": "Salesforce connection setup showing instance URL, API version and credential configuration",
+    "imageCaption": "Salesforce setup in the authenticated John Doe example workspace. Provider details are synthetic; no external service is connected."
+  },
+  {
+    "id": "focused-directories",
+    "date": "2026-11-12",
+    "version": "2026.11.12.3",
+    "title": "Focused directories and one report editor",
+    "summary": "Accounts and Workgroups now focus on finding records, opening details and exporting results. Open in reports carries your current filters to Search & reports for custom columns, summaries and saved reports. Reports use one visual filter editor; existing saved definitions and API expression support remain available. Older advanced directory links open the report editor with their settings preserved."
+  },
+  {
+    "id": "dashboard-menu-alignment",
+    "date": "2026-11-12",
+    "version": "2026.11.12.2",
+    "title": "A tidier administration menu",
+    "summary": "Dashboard now aligns with the top-level administration headings. Indentation guides remain on grouped pages, making the menu hierarchy easier to scan."
+  },
+  {
+    "id": "limosa-identity-brand",
+    "date": "2026-11-12",
+    "version": "2026.11.12.1",
+    "title": "Meet Limosa Identitybox",
+    "summary": "Identitybox is becoming Limosa Identitybox. A flying godwit, clearer wordmark and coordinated navy palette bring a consistent identity to the website, workspace and sign-in screens. Matching browser icons and sharing images make Identitybox easier to recognize. Existing identity and access workflows remain unchanged; this announcement does not establish deployment availability."
+  },
+  {
+    "id": "introducing-identitybox",
+    "date": "2026-11-10",
+    "title": "Meet your access, all in one place",
+    "summary": "Identitybox connects identities, application accounts and access decisions. Request access, involve the right approvers, track fulfillment and review permissions with the context you need.",
+    "image": "/screenshots/identities.png",
+    "imageAlt": "Identitybox identity directory with synthetic demo identities",
+    "imageCaption": "Identity directory in a local example workspace, signed in as John Doe. All records are synthetic.",
+    "version": "2026.11.10.1"
+  },
+  {
+    "id": "simpler-secret-selection",
+    "date": "2026-11-06",
+    "title": "Connect credentials without copying secrets",
+    "summary": "Administrators can link approved credential providers and choose application secrets from guided dropdowns. Configure connections using recognizable aliases without exposing secret values in the editor. Provider availability and cloud access remain controlled by your deployment operator.",
+    "commits": [
+      "7decce5"
+    ],
+    "image": "/screenshots/credential-providers.png",
+    "imageAlt": "Credential providers showing Acme Azure Key Vault and AWS Secrets Manager with example secret aliases",
+    "imageCaption": "Credential providers in a local example workspace, signed in as John Doe. Provider names and secret aliases are synthetic; no cloud vault is connected.",
+    "version": "2026.11.06.2"
+  },
+  {
+    "id": "clearer-identity-responsibility",
+    "date": "2026-11-06",
+    "title": "A clearer picture of who is responsible",
+    "summary": "Keep reporting lines and accountability clear. People can have a manager, while workloads, devices and other non-human identities have an accountable person or workgroup. Directory filters help you find non-human identities without an owner and spot owners who are no longer active.",
+    "commits": [
+      "7decce5"
+    ],
+    "version": "2026.11.06.1"
+  },
+  {
+    "id": "guided-application-onboarding",
+    "date": "2026-11-05",
+    "title": "A more guided way to connect applications",
+    "summary": "Compatible AI assistants connected through MCP can discover connector configuration requirements and preview connections before creating an application. This gives administrators more context while setting up integrations, with guidance driven by the selected connector.",
+    "commits": [
+      "47eaa95"
+    ],
+    "version": "2026.11.05.1"
+  },
+  {
+    "id": "explore-isolated-demos",
+    "date": "2026-11-03",
+    "title": "Explore Identitybox in a separate sandbox",
+    "summary": "Create an isolated tenant copy to try configuration changes away from your original workspace. Public read-only demos offer another way to show people around Identitybox. Sandbox changes stay separate, and copied environments do not inherit working credentials.",
+    "commits": [
+      "de7f617"
+    ],
+    "version": "2026.11.03.1"
+  },
+  {
+    "id": "simpler-application-configuration",
+    "date": "2026-10-29",
+    "title": "Less setup for straightforward applications",
+    "summary": "Applications with a single account type now have simpler configuration screens. Identitybox reduces unnecessary account-type choices across application setup, mappings and provisioning so administrators can focus on the settings that matter.",
+    "commits": [
+      "297fb92"
+    ],
+    "version": "2026.10.29.3"
+  },
+  {
+    "id": "ready-to-explore-demo-workspaces",
+    "date": "2026-10-29",
+    "title": "Start exploring with a populated demo",
+    "summary": "Create a demo tenant directly from the tenant manager. A populated workspace helps you explore Identitybox with example data before configuring your own sources and applications.",
+    "commits": [
+      "ac3238c"
+    ],
+    "version": "2026.10.29.2"
+  },
+  {
+    "id": "clearer-attribute-configuration",
+    "date": "2026-10-29",
+    "title": "Keep identity details flowing to the right places",
+    "summary": "Configure where identity attributes come from and where updates should go with clearer source and target controls. Attribute synchronization is managed separately from provisioning update policies, making it easier to understand how details such as names and contact information are maintained.",
+    "commits": [
+      "78dfe7c",
+      "bf076ad"
+    ],
+    "image": "/screenshots/identity-configuration.png",
+    "imageAlt": "Identity configuration with example attributes and source and target counts",
+    "imageCaption": "Identity attributes with populated source and target mappings in the local example workspace, signed in as John Doe.",
+    "version": "2026.10.29.1"
+  }
+]

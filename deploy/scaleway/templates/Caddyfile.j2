@@ -1,0 +1,31 @@
+{{ domain }} {
+  encode zstd gzip
+  @backend path /_releases/* /.well-known/oauth-* /api /api/* /auth /auth/* /mcp /mcp/* /scim /scim/*
+  handle @backend {
+    reverse_proxy 127.0.0.1:3000
+  }
+  @tenantPage path_regexp tenantPage ^/([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})(/.*)?$
+  handle @tenantPage {
+    rewrite * /tenant-pages/{re.tenantPage.1}
+    reverse_proxy 127.0.0.1:3000
+  }
+  handle {
+    root * /opt/identitybox/current/apps/web/dist
+    try_files {path} /index.html
+    file_server
+  }
+}
+{% if marketing_domain | default('') | length > 0 %}
+{{ marketing_domain }} {
+  encode zstd gzip
+  reverse_proxy 127.0.0.1:3090
+}
+www.{{ marketing_domain }} {
+  redir https://{{ marketing_domain }}{uri} permanent
+}
+{% endif %}
+{% if legacy_domain | default('') | length > 0 %}
+http://{{ legacy_domain }}, https://{{ legacy_domain }} {
+  redir https://{{ domain }}{uri} 308
+}
+{% endif %}

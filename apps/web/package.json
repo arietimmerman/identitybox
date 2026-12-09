@@ -1,0 +1,26 @@
+{
+  "name": "@identitybox/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "format": "prettier --write src test index.html vite.config.ts tsconfig.json package.json .prettierrc.json",
+    "format:check": "prettier --check src test index.html vite.config.ts tsconfig.json package.json .prettierrc.json",
+    "dev": "vite --host 127.0.0.1",
+    "test": "node --test test/*.test.mjs",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "vue": "^3.5.22"
+  },
+  "devDependencies": {
+    "prettier": "3.6.2",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "typescript": "~5.9.2",
+    "vite": "^7.1.7",
+    "vue-tsc": "^3.1.0",
+    "@vue/compiler-sfc": "3.5.44",
+    "esbuild": "0.28.2"
+  },
+  "license": "AGPL-3.0-only"
+}

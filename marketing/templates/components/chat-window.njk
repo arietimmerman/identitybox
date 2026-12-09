@@ -1,0 +1,17 @@
+{% macro chatWindow(title, kind="Illustrated chat") %}
+<figure class="chat-window">
+<figcaption class="chat-titlebar"><span class="chat-lights" aria-hidden="true"></span><strong>{{ title }}</strong><span class="chat-kind">{{ kind }}</span></figcaption>
+<div class="chat-thread">
+{{ caller() | safe }}
+</div>
+<div class="chat-composer" aria-hidden="true"><span>Message the assistant…</span><b>↑</b></div>
+</figure>
+{% endmacro %}
+
+{% macro question(message) %}
+<div class="chat-user"><span class="chat-name">John Doe</span><p class="chat-question">{{ message }}</p></div>
+{% endmacro %}
+
+{% macro reply(message) %}
+<div class="chat-answer"><span class="chat-name"><i aria-hidden="true">✦</i> Assistant</span><p>{{ message }}</p></div>
+{% endmacro %}

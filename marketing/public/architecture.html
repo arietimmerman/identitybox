@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="How Limosa Identitybox connects inventory, governance decisions, durable execution and tenant-scoped evidence.">
+<title>Solution architecture — Limosa Identitybox</title>
+<link rel="canonical" href="https://limosa.io/architecture">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Limosa Identitybox">
+<meta property="og:title" content="Solution architecture — Limosa Identitybox">
+<meta property="og:description" content="How Limosa Identitybox connects inventory, governance decisions, durable execution and tenant-scoped evidence.">
+<meta property="og:url" content="https://limosa.io/architecture">
+<meta property="og:image" content="https://limosa.io/social/architecture.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Solution architecture — Limosa Identitybox">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Solution architecture — Limosa Identitybox">
+<meta name="twitter:description" content="How Limosa Identitybox connects inventory, governance decisions, durable execution and tenant-scoped evidence.">
+<meta name="twitter:image" content="https://limosa.io/social/architecture.png">
+<meta name="twitter:image:alt" content="Solution architecture — Limosa Identitybox">
+<meta name="theme-color" content="#08234b">
+<link rel="icon" href="/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/brand/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/brand/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer>
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<aside class="showcase-notice" aria-label="About this site" hidden>
+  <span>This site and tool are nearly 100% AI-generated and show how to build and use identity governance tools with AI. <a href="/statement">Read more</a></span>
+  <button type="button" aria-label="Dismiss showcase notice">Dismiss</button>
+</aside>
+<header><a class="brand" href="/" aria-label="Limosa Identitybox home"><img src="/brand/limosa-bird.png" width="62" height="48" alt=""><span class="brand-wordmark"><span>Limosa</span><small>Identitybox</small></span></a>
+<nav aria-label="Main navigation">
+<details class="nav-group"><summary>Platform</summary><div class="nav-panel">
+<a href="/platform">Platform overview</a><a href="/features/identity-inventory">Identity inventory</a><a href="/features/joiner-mover-leaver">Joiner–Mover–Leaver</a><a href="/features/access-requests">Access requests</a><a href="/features/access-reviews">Access reviews & certification</a><a href="/features/roles-and-lifecycle">Roles & policy</a><a href="/features/provisioning">Provisioning & fulfillment</a><a href="/features/segregation-of-duties">Segregation of duties</a><a href="/features/reporting">Reporting & audit evidence</a>
+</div></details>
+<a href="/solutions">Solutions</a><a href="/integrations">Integrations</a><a href="/ai">AI</a>
+<details class="nav-group"><summary>Resources</summary><div class="nav-panel">
+<a href="/resources">Resource library</a><a href="/workflows">Product walkthroughs</a><a href="/implementation">Implementation guide</a><a href="/architecture">Architecture</a><a href="/evaluation">Evaluation & pricing</a><a href="/updates">Product releases</a>
+</div></details>
+<a href="/security">Security</a><a class="product-link" href="https://identity.limosa.io/">Open Identitybox ↗</a>
+<a class="button demo-nav" data-demo-entry href="https://identity.limosa.io/9f1f5df3-0fbe-4193-9ead-045c3b5494f8/">Try public demo <span aria-hidden="true">↗</span></a>
+</nav></header>
+
+<main id="main">
+<section class="page-hero">
+<p class="eyebrow">SOLUTION ARCHITECTURE</p>
+<h1>Connected systems.<br>Explicit boundaries.<br>Traceable outcomes.</h1>
+<p class="lede">See how AI assistants and the web workspace use the same governed operations to connect inventory, decisions and durable execution.</p>
+</section>
+<section>
+<figure class="ai-architecture">
+<figcaption><span>AI ACCESS ARCHITECTURE</span><strong>A full interface. The same governance.</strong>
+</figcaption>
+<div class="ai-architecture-top">
+<div><span>YOU + YOUR ASSISTANT</span>
+<h3>Describe the work
+</h3>
+<p>A compatible AI assistant discovers available operations and acts on your instructions.
+</p>
+</div>
+<div class="ai-architecture-arrow" aria-hidden="true">→
+</div>
+<div><span>AUTHENTICATED MCP CONNECTION</span>
+<h3>Connect with consent
+</h3>
+<p>Your tenant and current permissions determine what the assistant can do.
+</p>
+</div>
+</div>
+<div class="ai-architecture-arrow vertical" aria-hidden="true">↓
+</div>
+<div class="ai-policy-boundary"><span>SHARED APPLICATION API</span>
+<h3>The same operations as the web workspace
+</h3>
+<div class="ai-policy-checks"><span>Validation</span><span>Permissions</span><span>Tenant isolation</span><span>Audit attribution</span>
+</div>
+</div>
+<div class="ai-architecture-arrow vertical" aria-hidden="true">↓
+</div>
+<div class="ai-architecture-domains">
+<div><b>Configure</b>
+<p>Connections, mappings, roles and workflows
+</p>
+</div>
+<div><b>Operate</b>
+<p>Requests, reviews, tasks and fulfillment
+</p>
+</div>
+<div><b>Investigate</b>
+<p>Inventory, reports and operation history
+</p>
+</div>
+</div>
+<p class="diagram-note">Conceptual architecture. Bulk work runs through background jobs; approvals, execution results and observed access remain separate.
+</p>
+</figure>
+</section>
+<section>
+<figure class="architecture">
+<figcaption><span>01 / SYSTEM CONTEXT</span><strong>A connected governance architecture</strong>
+</figcaption>
+<div class="arch-sources">
+<div><b>Authoritative sources</b><small>HR records · identity attributes</small>
+</div>
+<div><b>Connected applications</b><small>Accounts · entitlements · memberships</small>
+</div>
+<div><b>People</b><small>Employees · approvers · administrators</small>
+</div>
+</div>
+<div class="arch-connector">↓ <span>Import and correlate inventory · Submit requests and decisions</span> ↓
+</div>
+<div class="arch-boundary"><span class="boundary-label">IDENTITYBOX · TENANT CONTEXT & SERVER-SIDE PERMISSIONS</span>
+<div class="arch-services">
+<div><b>Identity & inventory</b><small>Mappings, correlation and ownership</small>
+</div>
+<div><b>Policy & decisions</b><small>Roles, requests and certifications</small>
+</div>
+<div><b>Execution & evidence</b><small>Fulfillment, histories and reporting</small>
+</div>
+</div>
+<div class="arch-connector">↕ <span>Durable state and background work</span>
+</div>
+<div class="arch-store"><b>PostgreSQL</b><span>Tenant-scoped records · Row-level security · Durable job queue</span>
+</div>
+</div>
+<div class="arch-connector">↓ <span>Configured operations, with tracked results</span> ↓
+</div>
+<div class="arch-sources">
+<div><b>Application connectors</b><small>Read inventory and execute supported writes</small>
+</div>
+<div><b>Manual fulfillment</b><small>Assigned work for operations that need people</small>
+</div>
+<div><b>Isolated transforms</b><small>Separate runtime for customer JavaScript</small>
+</div>
+</div>
+<p class="diagram-footnote">Logical architecture. Connections and execution capabilities depend on configuration; this is not a deployment topology.
+</p>
+</figure>
+</section>
+<section class="tinted">
+<div class="section-heading">
+<div>
+<p class="eyebrow">A MODEL THAT PRESERVES CONTEXT</p>
+<h2>Know what every status<br>actually means.</h2>
+</div>
+<p>Identity governance spans several systems and several kinds of truth. Limosa Identitybox keeps those records connected while preserving what each one establishes.</p>
+</div>
+<figure class="evidence-model">
+<figcaption><span>02 / THE EVIDENCE MODEL</span><strong>Four questions. Four distinct records.</strong>
+</figcaption>
+<div class="evidence-grid">
+<div><span>01</span>
+<h3>Intended access
+</h3>
+<b>What should this person have?</b>
+<p>Role assignments and configured policies define the desired state.
+</p>
+</div>
+<div><span>02</span>
+<h3>Approval decision
+</h3>
+<b>Who authorized the change?</b>
+<p>Requests and review decisions capture the human or policy decision.
+</p>
+</div>
+<div><span>03</span>
+<h3>Execution result
+</h3>
+<b>What action was attempted?</b>
+<p>Provisioning operations and manual tasks record progress and outcomes.
+</p>
+</div>
+<div><span>04</span>
+<h3>Observed access
+</h3>
+<b>What does the application report?</b>
+<p>Aggregation and read-back provide evidence of the target state.
+</p>
+</div>
+</div>
+<p class="diagram-footnote">A recorded approval does not establish that provisioning succeeded. Compare the execution result with observed access.
+</p>
+</figure>
+</section>
+<section class="architecture-explainer">
+<div>
+<p class="eyebrow">BUILT FOR OPERATIONAL WORK</p>
+<h2>Let people decide.<br>Let durable jobs execute.</h2>
+<p>Aggregation imports accounts and entitlements. Identity refresh evaluates identity data and configured policy effects. Provisioning attempts changes in target systems. Each has its own trigger, progress and history.</p>
+<p>Background processing keeps bulk operations outside page requests. Operators can monitor work in Tasks and investigate individual execution outcomes when an application is unavailable or a change needs manual completion.</p>
+<p>Custom JavaScript runs in the separate transform runtime with execution limits. Connector access uses configured credentials and approved secret references.</p>
+<a class="textlink" href="/security">
+Explore security boundaries →
+</a>
+</div>
+<figure class="runtime-diagram">
+<figcaption><span>03 / EXECUTION BOUNDARIES</span><strong>Interactive work and background processing</strong>
+</figcaption>
+<div class="runtime-grid">
+<div><b>Web workspace, AI assistants & API clients</b>
+<p>People and authorized AI clients search, configure, approve and review through authenticated interfaces.
+</p>
+</div>
+<span aria-hidden="true">↓</span>
+<div><b>Application API</b>
+<p>Validate requests, enforce permissions and persist tenant-scoped decisions.
+</p>
+</div>
+<span aria-hidden="true">↓</span>
+<div><b>PostgreSQL-backed jobs → Workers</b>
+<p>Process aggregation, refresh and provisioning outside the interactive request.
+</p>
+</div>
+<span aria-hidden="true">↓</span>
+<div><b>Connectors · Isolated transform runner</b>
+<p>Call configured target operations and evaluate customer JavaScript within its separate execution boundary.
+</p>
+</div>
+</div>
+<p class="diagram-footnote">Conceptual processing path. Worker progress and operation histories remain separate from the original user decision.
+</p>
+</figure>
+</section>
+<section class="solution-story ">
+<div>
+<p class="eyebrow">FROM THE MODEL TO THE WORKSPACE</p>
+<h2>Operational visibility in context.</h2>
+<p>The administration dashboard brings together current inventory and governance activity. It gives administrators a starting point for investigation, while task and object histories retain the underlying detail.</p>
+<p>Example dashboards contain seeded activity. Your own deployment’s records and metric collection determine the values you see.</p>
+</div>
+<figure class="product-shot">
+<a class="shot-link" href="/screenshots/dashboard-detail.png" aria-label="View full-size screenshot of Administration dashboard">
+<img src="/screenshots/dashboard-detail.png" alt="Administration dashboard" width="1202" height="933" loading="lazy">
+</a>
+<figcaption><strong>Administration dashboard</strong><span>Synthetic example workspace · <a href="/screenshots/dashboard-detail.png">View full size</a></span></figcaption>
+</figure>
+</section>
+<section class="tinted">
+<h2>Plan an implementation around your environment.</h2>
+<div class="three-columns">
+<article>
+<h3>Start with sources</h3>
+<p>Identify authoritative attributes, account schemas and matching rules. Decide how ambiguous or unmatched accounts will be resolved.</p>
+</article>
+<article>
+<h3>Define responsibility</h3>
+<p>Establish role ownership, requester eligibility, approval paths and review responsibility before enabling governance workflows.</p>
+</article>
+<article>
+<h3>Validate execution</h3>
+<p>Test supported connector operations, credential access, transforms and manual fulfillment. Confirm the target result before expanding scope.</p>
+</article>
+</div>
+</section>
+
+<section class="ai-bridge">
+<div>
+<p class="eyebrow">FULL AI SUPPORT
+</p>
+<h2>Your workflow.<br>Your AI assistant.
+</h2>
+<p>Operate and configure Identitybox through an MCP-compatible AI assistant. The full management interface is available to AI, with the same permissions, validation and audit trail as the web workspace.
+</p>
+<p>Start with <code>https://identity.limosa.io/mcp</code>. No existing Identitybox account needed: sign in and create your workspace when prompted.</p>
+</div>
+<a class="button" href="/ai#client-guides">Connect your assistant ↗</a>
+</section>
+
+<section class="cta"><div><p class="eyebrow">YOUR NEXT STEP</p><h2>See governance in practice.</h2><p>Explore the public demo or bring your applications and governance questions to a guided conversation.</p></div><div class="cta-actions"><a class="button light" data-demo-entry href="https://identity.limosa.io/9f1f5df3-0fbe-4193-9ead-045c3b5494f8/">Try public demo ↗</a><a class="textlink" href="/contact?intent=demo">Book a guided demo →</a></div></section>
+
+</main>
+<footer><div class="footer-top"><div><a class="brand" href="/"><img src="/brand/limosa-bird.png" width="62" height="48" alt=""><span class="brand-wordmark"><span>Limosa</span><small>Identitybox</small></span></a><p>Identity governance and administration.<br>Configured and operated with AI.</p></div>
+<div><b>Platform</b><a href="/features/identity-inventory">Identity inventory</a><a href="/features/joiner-mover-leaver">Joiner–Mover–Leaver</a><a href="/features/access-requests">Access requests</a><a href="/features/access-reviews">Access certification</a><a href="/features/roles-and-lifecycle">Roles & policy</a><a href="/features/provisioning">Provisioning & fulfillment</a><a href="/features/segregation-of-duties">Segregation of duties</a><a href="/features/reporting">Reporting & audit evidence</a></div>
+<div><b>Explore</b><a data-demo-entry href="https://identity.limosa.io/9f1f5df3-0fbe-4193-9ead-045c3b5494f8/">Public demo ↗</a><a href="/solutions">Solutions</a><a href="/integrations">Integrations</a><a href="/ai">AI & MCP setup</a><a href="/workflows">Product walkthroughs</a><a href="/resources">Resources</a><a href="/updates">Product releases</a></div>
+<div><b>Evaluate</b><a href="/evaluation">Evaluation & pricing</a><a href="/implementation">Implementation</a><a href="/architecture">Architecture</a><a href="/security">Security & data handling</a><a href="/contact?intent=demo">Book a guided demo</a><a href="/contact?intent=support">Support inquiries</a><a href="/terms">Demo terms and conditions</a><a href="/privacy">Website privacy notice</a></div></div>
+<div class="footer-bottom"><span>© 2026 a11n B.V. · <a href="/contact#company-details">Company details</a></span><a class="product-link" href="https://identity.limosa.io/">Open Identitybox ↗</a></div></footer>
+
+<dialog class="demo-chooser" id="demo-chooser" aria-labelledby="demo-chooser-title">
+<div class="demo-chooser-heading">
+<h2 id="demo-chooser-title" tabindex="-1" autofocus>How would you like to try Identitybox?</h2>
+<button type="button" class="demo-dismiss" aria-label="Close">×</button>
+</div>
+<p>This hosted environment is for demonstration and testing only. Use synthetic data and isolated test systems. Read the <a href="/terms">demo terms and conditions</a> before continuing.</p>
+<div class="demo-options">
+<section class="demo-assistant">
+<p class="eyebrow">RECOMMENDED</p>
+<h3>Use your own AI assistant</h3>
+<p>Work in the assistant you already know. Add the MCP server below, then sign in to choose or create your workspace.</p>
+<a class="textlink" href="/ai#client-guides">See assistant setup instructions →</a>
+<label for="demo-mcp-url">MCP server URL</label>
+<input id="demo-mcp-url" type="text" value="https://identity.limosa.io/mcp" readonly>
+<p class="mcp-copy-status" role="status"></p>
+<button type="button" class="button small" data-copy-mcp="https://identity.limosa.io/mcp">Copy URL</button>
+</section>
+<section class="demo-web">
+<p class="eyebrow">NO SIGN-IN NEEDED</p>
+<h3>Explore the web interface</h3>
+<p>Browse sample identities, roles and access reviews in a populated workspace.</p>
+<div class="demo-preview" aria-hidden="true"><img src="/screenshots/identities-detail.png" loading="lazy" alt=""></div>
+<a class="button small" href="https://identity.limosa.io/9f1f5df3-0fbe-4193-9ead-045c3b5494f8/">Open the web demo ↗</a>
+</section>
+</div>
+</dialog>
+
+</body>
+</html>

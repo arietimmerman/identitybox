@@ -1,0 +1,1 @@
+* Introduce secretless Entra onboarding, i.e. with JWT / JWKS endpoint if I am right.

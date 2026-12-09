@@ -1,0 +1,18 @@
+{
+  "tool": "Built-in image_gen edit",
+  "transparent_background": true,
+  "assets": [
+    {
+      "source": "marketing/public/illustrations/ai-governance.png",
+      "path": "marketing/public/illustrations/ai-governance-transparent.png",
+      "webAsset": "marketing/public/illustrations/ai-governance-transparent.webp",
+      "prompt": "Edit this existing Identitybox marketing illustration. Preserve the exact composition, all porcelain modules, speech and people motifs, central blue glass prism, connecting blue ribbons, camera, proportions, and refined light palette. Remove the opaque white/light-gray background and floor so the empty space is genuinely transparent alpha. Retain subtle soft contact shadows as partly transparent pixels that fade naturally into full transparency. Keep solid ceramic objects opaque and the blue glass convincingly translucent. No rectangular matte, no white halo around objects, no checkerboard painted into the image. This must blend naturally on both white and pale blue website backgrounds. No new objects or text. Output transparent PNG, same aspect ratio."
+    },
+    {
+      "source": "marketing/public/illustrations/ai-development.png",
+      "path": "marketing/public/illustrations/ai-development-transparent.png",
+      "webAsset": "marketing/public/illustrations/ai-development-transparent.webp",
+      "prompt": "Edit this existing Identitybox development-cycle marketing illustration. Preserve the exact continuous oval track and all four architectural stations, their blocks, glass prism and inspection panel, camera, proportions, colors and composition. Remove the opaque pale background and floor, including empty space inside the oval, to true transparent alpha. Preserve refined soft contact shadows as semitransparent pixels fading smoothly to full transparency. Ceramic stays solid, glass stays convincingly translucent, and fine blue track details remain crisp. No rectangular matte, no white fringe, no checkerboard painted into image, no added objects or text. Needs to sit seamlessly on white and very pale blue website backgrounds. Transparent PNG, same wide landscape aspect ratio."
+    }
+  ]
+}

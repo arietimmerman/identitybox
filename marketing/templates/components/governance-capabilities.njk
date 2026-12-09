@@ -1,0 +1,12 @@
+<div class="governance-capabilities">
+{% for item in [
+["joiner-mover-leaver", "01", "Joiner–Mover–Leaver", "Connect workforce changes to configured access and account policies."],
+["access-requests", "02", "Access requests", "Bring eligibility, approvals and fulfillment into a traceable process."],
+["access-reviews", "03", "Access certification", "Review a defined scope and follow revocation decisions through remediation."],
+["provisioning", "04", "Provisioning & fulfillment", "Track supported connector operations, manual work and verification."],
+["segregation-of-duties", "05", "Segregation of duties", "Check conflicting access at request time and evaluate existing access."],
+["reporting", "06", "Reporting & audit evidence", "Search, save and export reports; investigate decisions and execution history."]
+] %}
+<article><a class="capability-entry" href="/features/{{ item[0] }}"><span class="card-index">{{ item[1] }}</span><div><h3>{{ item[2] }}</h3><p>{{ item[3] }}</p></div><span aria-hidden="true">↗</span></a></article>
+{% endfor %}
+</div>

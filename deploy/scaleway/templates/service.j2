@@ -1,0 +1,26 @@
+[Unit]
+Description=Identitybox {{ item.name }}
+After=network-online.target postgresql.service docker.service
+Wants=network-online.target
+[Service]
+User={{ 'identitybox-marketing' if item.name == 'marketing' else ('identitybox-runner' if item.name == 'runner' else 'identitybox') }}
+WorkingDirectory=/opt/identitybox/current
+EnvironmentFile=/etc/identitybox/{{ item.name }}.env
+{% if item.name == 'api' %}
+EnvironmentFile=-/etc/identitybox-hosting/api.env
+{% endif %}
+ExecStart=/usr/bin/node {{ item.command }}
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=330
+KillSignal=SIGTERM
+MemoryHigh={{ item.high }}M
+MemoryMax={{ item.max }}M
+TasksMax=128
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths={{ '/var/lib/identitybox-marketing' if item.name == 'marketing' else '/var/log/identitybox' }}
+[Install]
+WantedBy=multi-user.target

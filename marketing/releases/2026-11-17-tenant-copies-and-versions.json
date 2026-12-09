@@ -1,0 +1,7 @@
+{
+  "id": "tenant-copies-and-versions",
+  "date": "2026-11-17",
+  "version": "2026.11.17.3",
+  "title": "Manage tenant copies and versions together",
+  "summary": "Administrators can open Copies & versions to copy tenant contents or manage production pinning and upgrades. An Update available badge highlights newer published versions for pinned tenants. Pin requests use the tenant name automatically without a separate organization field. Upgrades remain explicit requests requiring operator-managed maintenance."
+}

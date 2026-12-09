@@ -1,0 +1,37 @@
+{
+  "name": "identitybox",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run db:up && npm run migration:run && npm run dev:services",
+    "dev:runner": "npm run transforms:build && npm run transforms:up",
+    "db:up": "docker compose up -d --wait postgres",
+    "db:stop": "docker compose stop postgres",
+    "migration:run": "npm run migration:run -w @identitybox/api",
+    "tenant:create": "npm run tenant:create -w @identitybox/api --",
+    "tenant:list": "npm run tenant:list -w @identitybox/api",
+    "build": "npm run build --workspaces",
+    "test": "npm run test -w @identitybox/api && npm run test -w @identitybox/transform-runner && npm run test -w @identitybox/web && npm run test:hosting",
+    "transforms:build": "docker build -f apps/transform-runner/sandbox/Dockerfile -t identitybox-transform-sandbox:1 .",
+    "transforms:up": "node scripts/transforms-up.mjs",
+    "transforms:down": "docker compose -f compose.transforms.yaml down",
+    "worker": "npm run worker -w @identitybox/api",
+    "dev:all": "npm run transforms:up && npm run dev",
+    "dev:restart": "node scripts/restart-dev.mjs",
+    "dev:stop": "node scripts/restart-dev.mjs --stop",
+    "setup:agent": "node scripts/setup-agent.mjs",
+    "dev:services": "concurrently -k -n api,web,worker \"npm run dev -w @identitybox/api\" \"npm run dev -w @identitybox/web\" \"npm run worker:dev -w @identitybox/api\"",
+    "social:generate": "node scripts/social/generate.mjs",
+    "test:hosting": "node --test deploy/tenants/hosting.test.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "playwright": "^1.64.1"
+  },
+  "license": "AGPL-3.0-only"
+}

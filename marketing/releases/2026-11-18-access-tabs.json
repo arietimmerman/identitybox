@@ -1,0 +1,7 @@
+{
+  "id": "prominent-access-tabs",
+  "date": "2026-11-18",
+  "version": "2026.11.18.1",
+  "title": "Clearer identity and access navigation",
+  "summary": "The identity access view now highlights Entitlements and Roles with larger segmented controls, item counts and a distinct active state, making both views easier to find. Identity history is available through the History tab, with the duplicate header button removed. The identity detail breadcrumb provides navigation back to the directory without a duplicate All identities button. Access filtering now uses one Show selector. Account details avoid repeating the application, and identity profiles use shorter manager guidance."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "mcp-login-options",
+  "date": "2026-11-19",
+  "version": "2026.11.19.2",
+  "title": "Choose how to sign in when connecting an AI assistant",
+  "summary": "API & AI connections shows separate URLs for connecting directly to your workspace or choosing one through the workspace manager. Each option explains its sign-in methods. Administrators can also see how to approve a connection during impersonation.",
+  "image": "/screenshots/mcp-login-options.png",
+  "imageAlt": "API and AI connections dialog showing both MCP server URLs and sign-in instructions",
+  "imageCaption": "The two connection options in a synthetic example workspace."
+}

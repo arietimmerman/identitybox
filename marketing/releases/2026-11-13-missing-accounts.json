@@ -1,0 +1,13 @@
+{
+  "id": "missing-account-aggregation-policy",
+  "date": "2026-11-13",
+  "version": "2026.11.13.3",
+  "title": "Handle disappearing accounts without losing their history",
+  "summary": "When an account disappears from a source, keep your inventory useful and your evidence intact. New applications default to removing missing accounts after a successful complete import while retaining account history and former identity links. Administrators can instead keep the previous records for review or mark missing accounts disabled. Set a percentage limit to stop an unexpectedly large disappearance: with a 10% limit, an import that would lose more than one in ten existing accounts fails without changing inventory. The limit is optional and applies to removal and disable policies. Existing application policies are preserved. These settings change local inventory only; they do not delete accounts in the connected application or remove governed identities. Apply the database migrations before using the updated policy.",
+  "commits": [
+    "36cb29e66a97c168d884e5e8c1f69260f265f9bc"
+  ],
+  "image": "/screenshots/missing-account-policy.png",
+  "imageAlt": "Application import policy configured to retain history when removing missing accounts and stop above a ten percent threshold",
+  "imageCaption": "An unsaved import-policy example in the authenticated John Doe workspace. The 10% threshold is illustrative; no source import is run."
+}

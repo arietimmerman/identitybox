@@ -1,0 +1,146 @@
+name: Deploy Scaleway
+on:
+  workflow_dispatch:
+    inputs:
+      reset_database:
+        description: 'Back up and erase all live tenant data before installing the fresh schema'
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: scaleway-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: ${{ vars.ENABLE_SCALEWAY_DEPLOY == 'true' }}
+    runs-on: ubuntu-24.04
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Build marketing pages for the deployment domains
+        env:
+          MARKETING_PUBLIC_ORIGIN: https://${{ vars.MARKETING_DOMAIN }}
+          MARKETING_APP_ORIGIN: https://${{ vars.DEPLOY_DOMAIN }}
+        run: |
+          test "$MARKETING_PUBLIC_ORIGIN" != 'https://'
+          npm ci --prefix marketing
+          npm run build --prefix marketing
+      - name: Package production release off the VM
+        run: |
+          npm prune --omit=dev
+          mkdir -p "bundle/$GITHUB_SHA/apps/api" "bundle/$GITHUB_SHA/apps/web" "bundle/$GITHUB_SHA/apps/transform-runner"
+          mkdir -p "bundle/$GITHUB_SHA/deploy"
+          cp -a deploy/tenants "bundle/$GITHUB_SHA/deploy/"
+          cp package.json package-lock.json "bundle/$GITHUB_SHA/"
+          cp -a node_modules "bundle/$GITHUB_SHA/"
+          cp -a apps/api/dist apps/api/package.json apps/api/src "bundle/$GITHUB_SHA/apps/api/"
+          cp -a apps/web/dist apps/web/package.json "bundle/$GITHUB_SHA/apps/web/"
+          cp -a apps/transform-runner/. "bundle/$GITHUB_SHA/apps/transform-runner/"
+          mkdir -p "bundle/$GITHUB_SHA/marketing/content"
+          cp marketing/inquiry-mail.mjs marketing/server.mjs marketing/package.json "bundle/$GITHUB_SHA/marketing/"
+          cp -a marketing/public "bundle/$GITHUB_SHA/marketing/"
+          cp marketing/content/updates.json "bundle/$GITHUB_SHA/marketing/content/"
+          docker build -f apps/transform-runner/sandbox/Dockerfile -t "identitybox-transform-sandbox:$GITHUB_SHA" .
+          set -o pipefail
+          docker save "identitybox-transform-sandbox:$GITHUB_SHA" | gzip -1 > "bundle/$GITHUB_SHA/sandbox.tar"
+          tar -C bundle -czf release.tar.gz "$GITHUB_SHA"
+      - name: Configure SSH and deployment variables
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          HOST: ${{ vars.DEPLOY_HOST }}
+          DOMAIN: ${{ vars.DEPLOY_DOMAIN }}
+          MARKETING_DOMAIN: ${{ vars.MARKETING_DOMAIN }}
+          LEGACY_DOMAIN: ${{ vars.DEPLOY_LEGACY_DOMAIN }}
+          WEBHOOK_URL: ${{ secrets.MAGIC_LINK_WEBHOOK_URL }}
+          WEBHOOK_SECRET: ${{ secrets.MAGIC_LINK_WEBHOOK_SECRET }}
+          MARKETING_MAIL_MONTHLY_LIMIT: ${{ vars.MARKETING_MAIL_MONTHLY_LIMIT }}
+          MARKETING_CONTACT_TO: ${{ vars.MARKETING_CONTACT_TO }}
+          MARKETING_SCALEWAY_DSN: ${{ secrets.MARKETING_SCALEWAY_DSN }}
+          MAIL_MAILER: ${{ vars.MAIL_MAILER }}
+          MAIL_FROM_ADDRESS: ${{ vars.MAIL_FROM_ADDRESS }}
+          MAIL_FROM_NAME: ${{ vars.MAIL_FROM_NAME }}
+          SCALEWAY_DSN: ${{ secrets.SCALEWAY_DSN }}
+          MANAGER_GOOGLE_CLIENT_ID: ${{ secrets.MANAGER_GOOGLE_CLIENT_ID }}
+          MANAGER_GOOGLE_CLIENT_SECRET: ${{ secrets.MANAGER_GOOGLE_CLIENT_SECRET }}
+          MANAGER_GITHUB_CLIENT_ID: ${{ secrets.MANAGER_GITHUB_CLIENT_ID }}
+          MANAGER_GITHUB_CLIENT_SECRET: ${{ secrets.MANAGER_GITHUB_CLIENT_SECRET }}
+          RUNTIME_SECRETS: ${{ secrets.IDENTITYBOX_RUNTIME_SECRETS }}
+          RESET_DATABASE: ${{ github.event_name == 'workflow_dispatch' && inputs.reset_database || false }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+          python3 - <<'PY'
+          import os, json
+          from pathlib import Path
+          host = os.environ['HOST']
+          assert all(c in '0123456789.' for c in host) and host
+          Path('inventory.ini').write_text('[production]\n' + host + ' ansible_user=root\n')
+          values = dict(domain=os.environ['DOMAIN'], release_id=os.environ['GITHUB_SHA'], artifact=str(Path('release.tar.gz').resolve()), magic_link_webhook_url=os.environ['WEBHOOK_URL'], magic_link_webhook_secret=os.environ['WEBHOOK_SECRET'])
+          values['marketing_domain'] = os.environ['MARKETING_DOMAIN']
+          values['marketing_mail_monthly_limit'] = int(os.environ['MARKETING_MAIL_MONTHLY_LIMIT'] or 0)
+          assert 0 <= values['marketing_mail_monthly_limit'] <= 300
+          values['marketing_contact_to'] = os.environ['MARKETING_CONTACT_TO']
+          values['marketing_scaleway_dsn'] = os.environ['MARKETING_SCALEWAY_DSN']
+          values['legacy_domain'] = os.environ['LEGACY_DOMAIN']
+          values.update(mail_mailer=os.environ['MAIL_MAILER'], mail_from_address=os.environ['MAIL_FROM_ADDRESS'], mail_from_name=os.environ['MAIL_FROM_NAME'] or 'Identitybox', scaleway_dsn=os.environ['SCALEWAY_DSN'])
+          values['reset_database'] = os.environ['RESET_DATABASE'] == 'true'
+          values.update({key.lower(): os.environ[key] for key in ['MANAGER_GOOGLE_CLIENT_ID', 'MANAGER_GOOGLE_CLIENT_SECRET', 'MANAGER_GITHUB_CLIENT_ID', 'MANAGER_GITHUB_CLIENT_SECRET']})
+          if os.environ.get('RUNTIME_SECRETS'): values['runtime_secrets'] = json.loads(os.environ['RUNTIME_SECRETS'])
+          Path('deploy-vars.json').write_text(json.dumps(values))
+          Path('deploy-vars.json').chmod(0o600)
+          PY
+      - run: pipx install ansible-core==2.18.6
+      - run: ansible-playbook -i inventory.ini deploy/scaleway/site.yml --extra-vars @deploy-vars.json
+      - name: Check public HTTPS
+        env:
+          DOMAIN: ${{ vars.DEPLOY_DOMAIN }}
+          MARKETING_DOMAIN: ${{ vars.MARKETING_DOMAIN }}
+        run: |
+          curl --fail --retry 12 --retry-delay 5 --retry-all-errors "https://$MARKETING_DOMAIN/health"
+          curl --fail "https://$MARKETING_DOMAIN/" -o /dev/null
+          curl --fail --retry 12 --retry-delay 5 --retry-all-errors "https://$DOMAIN/" -o /dev/null
+          demo_url=$(MARKETING_APP_ORIGIN="https://$DOMAIN" node --input-type=module -e "import { loadSiteConfig } from './marketing/scripts/site-config.mjs'; console.log(loadSiteConfig().demoUrl)")
+          curl --fail --retry 3 --retry-delay 5 --retry-all-errors "$demo_url" -o /dev/null
+          curl --fail --retry 12 --retry-delay 5 --retry-all-errors "https://$DOMAIN/auth/workload/.well-known/openid-configuration" -o workload-discovery.json
+          curl --fail --retry 12 --retry-delay 5 --retry-all-errors "https://$DOMAIN/auth/workload/jwks" -o workload-jwks.json
+          python3 - <<'PY'
+          import json, os
+          issuer = 'https://' + os.environ['DOMAIN'] + '/auth/workload'
+          discovery = json.load(open('workload-discovery.json'))
+          jwks = json.load(open('workload-jwks.json'))
+          assert discovery['issuer'] == issuer
+          assert discovery['jwks_uri'] == issuer + '/jwks'
+          assert 'RS256' in discovery['id_token_signing_alg_values_supported']
+          assert jwks['keys'] and all(k['kty'] == 'RSA' and k['alg'] == 'RS256' and k['use'] == 'sig' and k['kid'] and k['n'] and k['e'] for k in jwks['keys'])
+          assert all(not any(field in k for field in ['d', 'p', 'q', 'dp', 'dq', 'qi']) for k in jwks['keys'])
+          PY
+      - name: Check legacy domain redirects
+        env:
+          DOMAIN: ${{ vars.DEPLOY_DOMAIN }}
+          LEGACY_DOMAIN: ${{ vars.DEPLOY_LEGACY_DOMAIN }}
+        run: |
+          python3 - <<'PY'
+          import os, subprocess
+          legacy = os.environ['LEGACY_DOMAIN']
+          if legacy:
+              path = '/redirect-check/nested?source=legacy&encoded=a%2Fb'
+              for scheme in ['http', 'https']:
+                  for method in ['GET', 'POST']:
+                      result = subprocess.check_output(['curl', '--silent', '--show-error', '--max-time', '30', '--request', method, '--output', '/dev/null', '--write-out', '%{http_code}\n%{redirect_url}', f'{scheme}://{legacy}{path}'], text=True)
+                      assert result == '308\nhttps://' + os.environ['DOMAIN'] + path, result
+              print('Legacy HTTP/HTTPS redirects preserve paths and query strings for GET and POST.')
+          PY
+      - name: Remove local secrets
+        if: always()
+        run: rm -f deploy-vars.json ~/.ssh/id_ed25519

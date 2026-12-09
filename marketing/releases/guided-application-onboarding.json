@@ -1,0 +1,10 @@
+{
+  "id": "guided-application-onboarding",
+  "date": "2026-11-05",
+  "title": "A more guided way to connect applications",
+  "summary": "Compatible AI assistants connected through MCP can discover connector configuration requirements and preview connections before creating an application. This gives administrators more context while setting up integrations, with guidance driven by the selected connector.",
+  "commits": [
+    "47eaa95"
+  ],
+  "version": "2026.11.05.1"
+}

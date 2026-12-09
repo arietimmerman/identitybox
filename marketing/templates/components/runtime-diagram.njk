@@ -1,0 +1,27 @@
+<figure class="runtime-diagram">
+<figcaption><span>03 / EXECUTION BOUNDARIES</span><strong>Interactive work and background processing</strong>
+</figcaption>
+<div class="runtime-grid">
+<div><b>Web workspace, AI assistants & API clients</b>
+<p>People and authorized AI clients search, configure, approve and review through authenticated interfaces.
+</p>
+</div>
+<span aria-hidden="true">↓</span>
+<div><b>Application API</b>
+<p>Validate requests, enforce permissions and persist tenant-scoped decisions.
+</p>
+</div>
+<span aria-hidden="true">↓</span>
+<div><b>PostgreSQL-backed jobs → Workers</b>
+<p>Process aggregation, refresh and provisioning outside the interactive request.
+</p>
+</div>
+<span aria-hidden="true">↓</span>
+<div><b>Connectors · Isolated transform runner</b>
+<p>Call configured target operations and evaluate customer JavaScript within its separate execution boundary.
+</p>
+</div>
+</div>
+<p class="diagram-footnote">Conceptual processing path. Worker progress and operation histories remain separate from the original user decision.
+</p>
+</figure>

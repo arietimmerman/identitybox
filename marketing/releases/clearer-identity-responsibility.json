@@ -1,0 +1,10 @@
+{
+  "id": "clearer-identity-responsibility",
+  "date": "2026-11-06",
+  "title": "A clearer picture of who is responsible",
+  "summary": "Keep reporting lines and accountability clear. People can have a manager, while workloads, devices and other non-human identities have an accountable person or workgroup. Directory filters help you find non-human identities without an owner and spot owners who are no longer active.",
+  "commits": [
+    "7decce5"
+  ],
+  "version": "2026.11.06.1"
+}

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Create independent development, test and acceptance environments from a tenant snapshot. Pin production to a release line and choose when to upgrade.">
+<title>Tenant forks and version pinning — Limosa Identitybox</title>
+<link rel="canonical" href="https://limosa.io/environments">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Limosa Identitybox">
+<meta property="og:title" content="Tenant forks and version pinning — Limosa Identitybox">
+<meta property="og:description" content="Create independent development, test and acceptance environments from a tenant snapshot. Pin production to a release line and choose when to upgrade.">
+<meta property="og:url" content="https://limosa.io/environments">
+<meta property="og:image" content="https://limosa.io/social/environments.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Tenant forks and version pinning — Limosa Identitybox">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tenant forks and version pinning — Limosa Identitybox">
+<meta name="twitter:description" content="Create independent development, test and acceptance environments from a tenant snapshot. Pin production to a release line and choose when to upgrade.">
+<meta name="twitter:image" content="https://limosa.io/social/environments.png">
+<meta name="twitter:image:alt" content="Tenant forks and version pinning — Limosa Identitybox">
+<meta name="theme-color" content="#08234b">
+<link rel="icon" href="/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/brand/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/brand/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer>
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<aside class="showcase-notice" aria-label="About this site" hidden>
+  <span>This site and tool are nearly 100% AI-generated and show how to build and use identity governance tools with AI. <a href="/statement">Read more</a></span>
+  <button type="button" aria-label="Dismiss showcase notice">Dismiss</button>
+</aside>
+<header><a class="brand" href="/" aria-label="Limosa Identitybox home"><img src="/brand/limosa-bird.png" width="62" height="48" alt=""><span class="brand-wordmark"><span>Limosa</span><small>Identitybox</small></span></a>
+<nav aria-label="Main navigation">
+<details class="nav-group"><summary>Platform</summary><div class="nav-panel">
+<a href="/platform">Platform overview</a><a href="/features/identity-inventory">Identity inventory</a><a href="/features/joiner-mover-leaver">Joiner–Mover–Leaver</a><a href="/features/access-requests">Access requests</a><a href="/features/access-reviews">Access reviews & certification</a><a href="/features/roles-and-lifecycle">Roles & policy</a><a href="/features/provisioning">Provisioning & fulfillment</a><a href="/features/segregation-of-duties">Segregation of duties</a><a href="/features/reporting">Reporting & audit evidence</a>
+</div></details>
+<a href="/solutions">Solutions</a><a href="/integrations">Integrations</a><a href="/ai">AI</a>
+<details class="nav-group"><summary>Resources</summary><div class="nav-panel">
+<a href="/resources">Resource library</a><a href="/workflows">Product walkthroughs</a><a href="/implementation">Implementation guide</a><a href="/architecture">Architecture</a><a href="/evaluation">Evaluation & pricing</a><a href="/updates">Product releases</a>
+</div></details>
+<a href="/security">Security</a><a class="product-link" href="https://identity.limosa.io/">Open Identitybox ↗</a>
+<a class="button demo-nav" data-demo-entry href="https://identity.limosa.io/9f1f5df3-0fbe-4193-9ead-045c3b5494f8/">Try public demo <span aria-hidden="true">↗</span></a>
+</nav></header>
+
+<main id="main">
+<section class="page-hero environment-hero">
+<div>
+<p class="eyebrow">Tenant forks &amp; version pinning</p>
+<h1>Make room to experiment. Keep production familiar.</h1>
+<p class="lede">Give each team its own copy of a workspace. Pin production to the release your users know, so new screens and feature changes arrive when you choose to upgrade.</p>
+</div>
+<figure class="environment-graph">
+<svg viewBox="0 0 360 310" role="img" aria-labelledby="env-title env-description">
+<title id="env-title">Tenant forks and a production pin</title>
+<desc id="env-description">A shared tenant branches into development. Test and acceptance fork from development. The original tenant pins its release line and receives compatible patches.</desc>
+<g fill="none" stroke-width="3" stroke-linecap="round">
+  <path stroke="#c5dbff" d="M30 32V283"/>
+  <path stroke="#65d9c6" d="M30 44C30 65 68 58 68 83V188"/>
+  <path stroke="#a9acff" d="M68 101C68 123 108 113 108 139H125"/>
+  <path stroke="#f4c77e" d="M68 153C68 175 108 165 108 191H125"/>
+</g>
+<g stroke="#142e50" stroke-width="3">
+  <circle fill="#c5dbff" cx="30" cy="32" r="7"/>
+  <circle fill="#65d9c6" cx="68" cy="83" r="7"/>
+  <circle fill="#a9acff" cx="125" cy="139" r="7"/>
+  <circle fill="#f4c77e" cx="125" cy="191" r="7"/>
+  <rect fill="#c5dbff" x="22" y="235" width="16" height="16" rx="4"/>
+  <circle fill="#c5dbff" cx="30" cy="283" r="6"/>
+</g>
+<g fill="#fff" font-family="inherit" font-weight="600" font-size="17">
+  <text x="52" y="38">Shared tenant</text>
+  <text x="90" y="89">Development</text>
+  <text x="146" y="145">Test</text>
+  <text x="146" y="197">Acceptance</text>
+  <text x="52" y="249">Production pinned</text>
+  <text x="52" y="288" fill="#c5dbff" font-size="14">Compatible patch · same release line</text>
+</g>
+</svg>
+<figcaption>One tenant, three private sandboxes and a production release chosen by its administrator.</figcaption>
+</figure>
+</section>
+<section class="environment-detail">
+<div><p class="eyebrow">Tenant forks</p>
+<h2>A workspace for every rehearsal.</h2>
+</div>
+<div>
+<p>In <strong>Copies &amp; versions → Copy tenant</strong>, start a private sandbox from a shared tenant. It opens with a snapshot of your configuration, business records and history. Create as many environments as your team needs, including forks of existing sandboxes. Each creator can run one copy at a time.</p>
+<ul>
+<li><strong>Development.</strong> Try a new role rule against the identities and entitlements it would affect.</li>
+<li><strong>Test.</strong> Fork that development workspace to check which people gain or lose the role. Developers can keep editing their own copy.</li>
+<li><strong>Acceptance.</strong> Give a reviewer access to a separate copy to walk through the approval experience with a fresh request.</li>
+</ul>
+<p>Each fork starts with schedules disabled. Credentials stay behind, and sandbox controls block remote provisioning and email. Only the creator has access until they admit other eligible users. Changes stay in the fork. You can promote a private fork to an independent production tenant, but there is no merge back into its source.</p>
+</div>
+</section>
+<section class="environment-detail tinted">
+<div><p class="eyebrow">Production versions</p>
+<h2>Choose when the interface changes.</h2>
+</div>
+<div>
+<p>Shared tenants follow the current published release. Where production hosting is enabled, open <strong>Copies &amp; versions → Version and updates</strong> and select <strong>Pin current version</strong> for your private production tenant. Once the pin takes effect, publishing a newer release leaves your users on the feature set they already know. Compatible bug fixes and security patches still reach them.</p>
+<p>When <strong>Update available</strong> appears, your team can review the newer release in a shared environment and prepare users for changes. Request the forward upgrade when you’re ready. An operator completes the move during maintenance.</p>
+<p>Create your self-service forks before moving production to a pinned line. If you need a new copy directly from pinned production, your hosting operator handles it.</p>
+</div>
+</section>
+<section class="environment-detail">
+<div><p class="eyebrow">Release engineering</p>
+<h2>How a fix reaches a pinned version</h2>
+<p>A tenant fork copies data and configuration. Git branches serve a different purpose in release engineering. They let maintainers select which code changes go into a build.</p>
+<p>Suppose the next release introduces a redesigned review screen and also fixes a date filter. A maintainer can backport just the filter fix to a maintenance branch, test it against the older screen and build a new immutable Docker image. The operator registers that image as a patch on the existing release line. Every tenant pinned to that line gets the fix when the operator applies the patch.</p>
+</div>
+<figure class="environment-graph">
+<svg viewBox="0 0 360 245" role="img" aria-labelledby="branch-title branch-desc">
+<title id="branch-title">Example Git history for a compatible fix</title>
+<desc id="branch-desc">Main receives a new review screen and then a filter fix. Only the filter fix is backported to the release branch, where it becomes a patch image.</desc>
+<g font-family="monospace" fill="#c5dbff" font-size="16"><text x="12" y="26">main</text><text x="12" y="218" fill="#80e5d1">release/2026.11</text></g>
+<g fill="none" stroke-width="3" stroke-linecap="round">
+  <path stroke="#c5dbff" d="M16 62H346"/>
+  <path stroke="#80e5d1" d="M38 62C78 62 49 181 101 181H346"/>
+  <path stroke="#ffd797" stroke-dasharray="4 6" d="M224 73C224 121 284 116 284 170"/>
+</g>
+<g stroke="#142e50" stroke-width="3">
+  <g fill="#c5dbff"><circle cx="38" cy="62" r="7"/><circle cx="124" cy="62" r="7"/><circle cx="224" cy="62" r="7"/></g>
+  <g fill="#80e5d1"><circle cx="106" cy="181" r="7"/><circle cx="284" cy="181" r="7"/></g>
+</g>
+<g fill="white" font-size="15" text-anchor="middle">
+  <text x="124" y="45">New screen</text><text x="224" y="45">Filter fix</text>
+  <text x="130" y="165">Original build</text><text x="287" y="211">Patch image</text>
+  <text x="290" y="111" fill="#ffd797">Backport</text>
+</g>
+</svg>
+<figcaption>Illustrative Git history. The maintenance branch keeps the original review screen and picks up the compatible fix.</figcaption>
+</figure>
+</section>
+<section class="tinted environment-hosting">
+<p class="eyebrow">Containers &amp; capacity</p>
+<h2>What runs when you add an environment?</h2>
+<p>A new sandbox adds tenant records to the shared installation. Teams can run parallel trials without deploying a new application stack for every copy. For pinned production, the unit of deployment is a <strong>release line</strong>. Tenants on the same line share its Docker runtime and PostgreSQL database. Tenant permissions and database row-level security govern access within that pool.</p>
+<figure class="line-routing">
+<figcaption>How a tenant URL finds its release</figcaption>
+<div class="line-gateway">Gateway <span>Routes by tenant ID</span></div>
+<div class="line-targets">
+<div class="line-target"><h3>Shared installation</h3><p>Development · Test · Acceptance</p><div>Current application build</div><div>Shared tenant database</div></div>
+<div class="line-target"><h3>Pinned line A</h3><p>Production tenants on line A</p><div>Image A · API + worker</div><div>Line A database</div></div>
+<div class="line-target"><h3>Pinned line B</h3><p>Production tenants on line B</p><div>Image B · API + worker</div><div>Line B database</div></div>
+</div>
+</figure>
+<p><strong>Sizing a deployment.</strong> Each fork consumes storage for its snapshot and processing time for the work you run. Ten sandboxes doing simultaneous imports can need more capacity than ten idle ones. In compact mode, the API and background jobs share one process. Operators can switch a busy line to separate API and worker containers during maintenance, giving web requests and background jobs their own processes.</p>
+<p>Published lines keep their containers running even when empty. Operators size the host for concurrent requests, imports and job bursts across all lines. The gateway and PostgreSQL server are shared infrastructure.</p>
+</section>
+<section>
+<p class="eyebrow">Moving production</p>
+<h2>From upgrade request to the first login</h2>
+<div class="workflow" role="group" aria-label="How a production tenant moves to a newer release line">
+<div class="flow-step"><span class="flow-number">01</span><h3>Request</h3><p>The administrator selects a newer published line and requests the move.</p><span class="flow-arrow" aria-hidden="true">→</span></div>
+<div class="flow-step"><span class="flow-number">02</span><h3>Rehearse</h3><p>The operator migrates a temporary tenant copy to the exact target patch and validates its schema. Connectors and mail stay offline.</p><span class="flow-arrow" aria-hidden="true">→</span></div>
+<div class="flow-step"><span class="flow-number">03</span><h3>Transfer</h3><p>During maintenance, workers drain and source writes pause. A fresh copy carries the latest records, history and pending jobs to the target.</p><span class="flow-arrow" aria-hidden="true">→</span></div>
+<div class="flow-step"><span class="flow-number">04</span><h3>Switch traffic</h3><p>After checks pass, the gateway routes the same tenant URL to the new line. Its frontend and API now serve the same release.</p></div>
+</div>
+<p class="note">Plan a maintenance window. A move can briefly affect other tenants sharing the runtime. The original tenant stays frozen so only the destination can process new work.</p>
+</section>
+
+
+<section class="cta"><div><p class="eyebrow">YOUR NEXT STEP</p><h2>See governance in practice.</h2><p>Explore the public demo or bring your applications and governance questions to a guided conversation.</p></div><div class="cta-actions"><a class="button light" data-demo-entry href="https://identity.limosa.io/9f1f5df3-0fbe-4193-9ead-045c3b5494f8/">Try public demo ↗</a><a class="textlink" href="/contact?intent=demo">Book a guided demo →</a></div></section>
+
+</main>
+<footer><div class="footer-top"><div><a class="brand" href="/"><img src="/brand/limosa-bird.png" width="62" height="48" alt=""><span class="brand-wordmark"><span>Limosa</span><small>Identitybox</small></span></a><p>Identity governance and administration.<br>Configured and operated with AI.</p></div>
+<div><b>Platform</b><a href="/features/identity-inventory">Identity inventory</a><a href="/features/joiner-mover-leaver">Joiner–Mover–Leaver</a><a href="/features/access-requests">Access requests</a><a href="/features/access-reviews">Access certification</a><a href="/features/roles-and-lifecycle">Roles & policy</a><a href="/features/provisioning">Provisioning & fulfillment</a><a href="/features/segregation-of-duties">Segregation of duties</a><a href="/features/reporting">Reporting & audit evidence</a></div>
+<div><b>Explore</b><a data-demo-entry href="https://identity.limosa.io/9f1f5df3-0fbe-4193-9ead-045c3b5494f8/">Public demo ↗</a><a href="/solutions">Solutions</a><a href="/integrations">Integrations</a><a href="/ai">AI & MCP setup</a><a href="/workflows">Product walkthroughs</a><a href="/resources">Resources</a><a href="/updates">Product releases</a></div>
+<div><b>Evaluate</b><a href="/evaluation">Evaluation & pricing</a><a href="/implementation">Implementation</a><a href="/architecture">Architecture</a><a href="/security">Security & data handling</a><a href="/contact?intent=demo">Book a guided demo</a><a href="/contact?intent=support">Support inquiries</a><a href="/terms">Demo terms and conditions</a><a href="/privacy">Website privacy notice</a></div></div>
+<div class="footer-bottom"><span>© 2026 a11n B.V. · <a href="/contact#company-details">Company details</a></span><a class="product-link" href="https://identity.limosa.io/">Open Identitybox ↗</a></div></footer>
+
+<dialog class="demo-chooser" id="demo-chooser" aria-labelledby="demo-chooser-title">
+<div class="demo-chooser-heading">
+<h2 id="demo-chooser-title" tabindex="-1" autofocus>How would you like to try Identitybox?</h2>
+<button type="button" class="demo-dismiss" aria-label="Close">×</button>
+</div>
+<p>This hosted environment is for demonstration and testing only. Use synthetic data and isolated test systems. Read the <a href="/terms">demo terms and conditions</a> before continuing.</p>
+<div class="demo-options">
+<section class="demo-assistant">
+<p class="eyebrow">RECOMMENDED</p>
+<h3>Use your own AI assistant</h3>
+<p>Work in the assistant you already know. Add the MCP server below, then sign in to choose or create your workspace.</p>
+<a class="textlink" href="/ai#client-guides">See assistant setup instructions →</a>
+<label for="demo-mcp-url">MCP server URL</label>
+<input id="demo-mcp-url" type="text" value="https://identity.limosa.io/mcp" readonly>
+<p class="mcp-copy-status" role="status"></p>
+<button type="button" class="button small" data-copy-mcp="https://identity.limosa.io/mcp">Copy URL</button>
+</section>
+<section class="demo-web">
+<p class="eyebrow">NO SIGN-IN NEEDED</p>
+<h3>Explore the web interface</h3>
+<p>Browse sample identities, roles and access reviews in a populated workspace.</p>
+<div class="demo-preview" aria-hidden="true"><img src="/screenshots/identities-detail.png" loading="lazy" alt=""></div>
+<a class="button small" href="https://identity.limosa.io/9f1f5df3-0fbe-4193-9ead-045c3b5494f8/">Open the web demo ↗</a>
+</section>
+</div>
+</dialog>
+
+</body>
+</html>

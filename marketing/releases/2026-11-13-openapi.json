@@ -1,0 +1,13 @@
+{
+  "id": "management-api-openapi",
+  "date": "2026-11-13",
+  "version": "2026.11.13.5",
+  "title": "Explore the management API from your workspace",
+  "summary": "Start an integration with a discoverable specification of the management API. Open API & AI connections in the workspace header, choose API documentation (OpenAPI), and copy or open the specification URL for use in compatible API tools. The document describes registered endpoints, available request fields, authentication requirements and permission guidance, including workflow configuration examples. It is public metadata and contains no tenant records. Calls to the management API still require a bearer access token, a tenant header and the permissions for each operation. Response schemas are not yet fully specified. AI assistant connection instructions remain available in a separate tab, giving developers and administrators a focused starting point for each kind of integration.",
+  "commits": [
+    "36cb29e66a97c168d884e5e8c1f69260f265f9bc"
+  ],
+  "image": "/screenshots/management-api-openapi.png",
+  "imageAlt": "API documentation tab with the OpenAPI specification URL and controls to open or copy it",
+  "imageCaption": "API documentation in the authenticated John Doe example workspace. The local specification URL is shown for demonstration."
+}

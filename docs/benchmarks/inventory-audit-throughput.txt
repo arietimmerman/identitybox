@@ -1,0 +1,60 @@
+Original row audit
+BEGIN
+SET
+DROP TRIGGER
+DROP TRIGGER
+DROP TRIGGER
+CREATE TRIGGER
+SET
+              set_config              
+--------------------------------------
+ 00000000-0000-4000-8000-000000000001
+(1 row)
+
+                                                            QUERY PLAN                                                             
+-----------------------------------------------------------------------------------------------------------------------------------
+ Insert on authorizations  (cost=0.00..325.00 rows=0 width=0) (actual time=1483.142..1483.143 rows=0 loops=1)
+   Buffers: shared hit=349374 read=22603 dirtied=22581 written=12667
+   ->  Function Scan on generate_series n  (cost=0.00..325.00 rows=10000 width=325) (actual time=0.915..40.162 rows=10000 loops=1)
+ Planning:
+   Buffers: shared hit=29 read=12
+ Planning Time: 0.725 ms
+ Trigger for constraint authorizations_owner_identity_fk: time=40.126 calls=10000
+ Trigger for constraint authorizations_owner_workgroup_fk: time=14.154 calls=10000
+ Trigger for constraint authorizations_tenant_id_application_id_fkey: time=306.324 calls=10000
+ Trigger for constraint authorizations_tenant_id_fkey: time=143.479 calls=10000
+ Trigger for constraint authorizations_tenant_id_owner_identity_id_fkey: time=13.555 calls=10000
+ Trigger a_governance_lock: time=82.882 calls=10000
+ Trigger authorizations_audit: time=9722.985 calls=10000
+ Trigger authorizations_platform_lock: time=452.413 calls=10000
+ Execution Time: 11736.674 ms
+(15 rows)
+
+ROLLBACK
+Batched audit
+BEGIN
+SET
+SET
+              set_config              
+--------------------------------------
+ 00000000-0000-4000-8000-000000000001
+(1 row)
+
+                                                            QUERY PLAN                                                             
+-----------------------------------------------------------------------------------------------------------------------------------
+ Insert on authorizations  (cost=0.00..325.00 rows=0 width=0) (actual time=1559.098..1559.099 rows=0 loops=1)
+   Buffers: shared hit=358317 read=24292 dirtied=23813 written=22451
+   ->  Function Scan on generate_series n  (cost=0.00..325.00 rows=10000 width=325) (actual time=0.569..46.958 rows=10000 loops=1)
+ Planning Time: 0.057 ms
+ Trigger for constraint authorizations_owner_identity_fk: time=7.882 calls=10000
+ Trigger for constraint authorizations_owner_workgroup_fk: time=7.769 calls=10000
+ Trigger for constraint authorizations_tenant_id_application_id_fkey: time=285.153 calls=10000
+ Trigger for constraint authorizations_tenant_id_fkey: time=127.341 calls=10000
+ Trigger for constraint authorizations_tenant_id_owner_identity_id_fkey: time=13.214 calls=10000
+ Trigger a_governance_lock: time=90.369 calls=10000
+ Trigger authorizations_audit_insert: time=5668.863 calls=1
+ Trigger authorizations_platform_lock: time=538.946 calls=10000
+ Execution Time: 7675.084 ms
+(13 rows)
+
+ROLLBACK

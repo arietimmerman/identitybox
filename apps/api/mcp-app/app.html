@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Limosa Identitybox</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font: 15px/1.5 var(--font-sans, system-ui, sans-serif);
+        color: var(--color-text-primary, CanvasText);
+        background: var(--color-background-primary, Canvas);
+      }
+      body {
+        margin: 0;
+        padding: 1rem;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0 0 0.5rem;
+      }
+      h1 {
+        font-size: 1.35rem;
+      }
+      h2 {
+        font-size: 1.1rem;
+        margin-top: 0.9rem;
+      }
+      summary,
+      label,
+      th {
+        font-weight: 600;
+      }
+      summary,
+      button {
+        cursor: pointer;
+      }
+      details,
+      section {
+        padding: 0.7rem 0;
+        border-bottom: 1px solid var(--color-border-secondary, GrayText);
+      }
+      button,
+      textarea,
+      input {
+        font: inherit;
+        color: inherit;
+        background: var(--color-background-secondary, Canvas);
+        border: 1px solid var(--color-border-primary, GrayText);
+        border-radius: 0.45rem;
+        padding: 0.35rem 0.7rem;
+      }
+      button {
+        margin: 0.3rem 0.35rem 0.1rem 0;
+      }
+      button:disabled {
+        opacity: 0.6;
+      }
+      textarea {
+        display: block;
+        width: min(95%, 32rem);
+      }
+      dialog {
+        box-sizing: border-box;
+        max-width: 95%;
+        width: 28rem;
+        border: 1px solid GrayText;
+        border-radius: 0.65rem;
+        color: inherit;
+        background: Canvas;
+      }
+      dialog::backdrop {
+        background: #0007;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        padding: 0.4rem;
+        text-align: start;
+        border-bottom: 1px solid GrayText;
+        vertical-align: top;
+      }
+      meter {
+        width: min(40vw, 20rem);
+        vertical-align: middle;
+        margin: 0 0.6rem;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      p,
+      summary,
+      td {
+        overflow-wrap: anywhere;
+      }
+      #status:empty {
+        display: none;
+      }
+      .metric {
+        display: grid;
+        grid-template-columns: minmax(8rem, 1fr) minmax(4rem, 2fr) auto;
+        gap: 0.75rem;
+        align-items: center;
+        padding: 0.15rem 0;
+      }
+      .metric meter {
+        width: 100%;
+        margin: 0;
+      }
+      .approvals {
+        max-width: 40rem;
+        margin: auto;
+        overflow-wrap: anywhere;
+        --ink-muted: var(--color-text-secondary, light-dark(#52615c, #b5c4bd));
+        --accent: light-dark(#205d48, #9edcbb);
+        --line: var(--color-border-secondary, light-dark(#d9e2dc, #3a4942));
+      }
+      .approvals header,
+      .approvals footer,
+      .approvals nav {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .approvals header {
+        justify-content: space-between;
+        margin-bottom: 1rem;
+      }
+      .approvals header h1 {
+        font-size: 1.05rem;
+        margin: 0;
+      }
+      .approvals header span,
+      .approvals dt {
+        font-size: 0.85rem;
+        color: var(--ink-muted);
+      }
+      .approvals article {
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        padding: clamp(1rem, 4vw, 1.65rem);
+        background: linear-gradient(150deg, light-dark(#eef6f0, #1c3026), transparent 55%);
+      }
+      .approvals small {
+        color: var(--accent);
+        font-size: 0.85rem;
+        font-weight: 650;
+      }
+      .approvals h2 {
+        margin: 0.25rem 0 1rem;
+        font-size: clamp(1.4rem, 5vw, 1.9rem);
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+      }
+      .approvals dl {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        align-items: baseline;
+        gap: 0.35rem 1rem;
+        margin: 0 0 1rem;
+      }
+      .approvals dd {
+        margin: 0;
+        font-weight: 550;
+      }
+      .approvals h3 {
+        font-size: 0.85rem;
+        color: var(--ink-muted);
+        margin: 0.8rem 0 0.15rem;
+      }
+      .approvals button {
+        margin: 0;
+        border-color: var(--line);
+        border-radius: 0.65rem;
+        padding: 0.4rem 0.85rem;
+      }
+      .approvals footer {
+        border-top: 1px solid var(--line);
+        margin-top: 1rem;
+        padding-top: 1rem;
+      }
+      .approvals footer button:first-child {
+        background: var(--accent);
+        color: light-dark(white, #0e261c);
+        border-color: transparent;
+      }
+      .approvals nav {
+        margin-top: 0.5rem;
+      }
+      .approvals nav button {
+        background: transparent;
+        color: var(--ink-muted);
+        border-color: transparent;
+      }
+      .approvals nav button:last-child {
+        margin-inline-start: auto;
+      }
+      .approvals button:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="view" aria-label="Limosa Identitybox"></main>
+    <p id="status" role="status">Loading…</p>
+    <dialog id="decision"></dialog>
+    <!-- app -->
+  </body>
+</html>

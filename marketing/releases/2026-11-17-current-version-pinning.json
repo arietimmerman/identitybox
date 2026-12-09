@@ -1,0 +1,7 @@
+{
+  "id": "current-version-pinning",
+  "date": "2026-11-17",
+  "version": "2026.11.17.2",
+  "title": "Pin the version your tenant uses today",
+  "summary": "Tenants following the latest production version can request to pin that current release line. Pinned tenants continue receiving compatible security patches and bug fixes and can request an upgrade to a newer published version later. Transfers require operator-managed maintenance."
+}

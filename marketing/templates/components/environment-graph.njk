@@ -1,0 +1,29 @@
+<figure class="environment-graph">
+<svg viewBox="0 0 360 310" role="img" aria-labelledby="env-title env-description">
+<title id="env-title">Tenant forks and a production pin</title>
+<desc id="env-description">A shared tenant branches into development. Test and acceptance fork from development. The original tenant pins its release line and receives compatible patches.</desc>
+<g fill="none" stroke-width="3" stroke-linecap="round">
+  <path stroke="#c5dbff" d="M30 32V283"/>
+  <path stroke="#65d9c6" d="M30 44C30 65 68 58 68 83V188"/>
+  <path stroke="#a9acff" d="M68 101C68 123 108 113 108 139H125"/>
+  <path stroke="#f4c77e" d="M68 153C68 175 108 165 108 191H125"/>
+</g>
+<g stroke="#142e50" stroke-width="3">
+  <circle fill="#c5dbff" cx="30" cy="32" r="7"/>
+  <circle fill="#65d9c6" cx="68" cy="83" r="7"/>
+  <circle fill="#a9acff" cx="125" cy="139" r="7"/>
+  <circle fill="#f4c77e" cx="125" cy="191" r="7"/>
+  <rect fill="#c5dbff" x="22" y="235" width="16" height="16" rx="4"/>
+  <circle fill="#c5dbff" cx="30" cy="283" r="6"/>
+</g>
+<g fill="#fff" font-family="inherit" font-weight="600" font-size="17">
+  <text x="52" y="38">Shared tenant</text>
+  <text x="90" y="89">Development</text>
+  <text x="146" y="145">Test</text>
+  <text x="146" y="197">Acceptance</text>
+  <text x="52" y="249">Production pinned</text>
+  <text x="52" y="288" fill="#c5dbff" font-size="14">Compatible patch · same release line</text>
+</g>
+</svg>
+<figcaption>One tenant, three private sandboxes and a production release chosen by its administrator.</figcaption>
+</figure>

@@ -1,0 +1,7 @@
+{
+  "id": "public-mcp-onboarding",
+  "date": "2026-11-13",
+  "version": "2026.11.13.7",
+  "title": "Start with your AI assistant, even before you have a workspace",
+  "summary": "Add the common Identitybox MCP URL to your compatible AI assistant and sign in when prompted. New users can use an email magic link, or configured Google and GitHub sign-in, then create a workspace and explicitly approve the connection. Existing workspace-specific URLs keep their own sign-in policies. The marketing AI guide includes setup steps for ChatGPT, Claude and Microsoft 365 Copilot through Copilot Studio; client plans and organization policies apply. The new entry point requires the matching server migration and application deployment."
+}

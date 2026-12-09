@@ -1,0 +1,43 @@
+#!/usr/bin/python3
+"""Protect PostgreSQL headroom on the single-filesystem production host."""
+import os
+import shutil
+import sys
+from pathlib import Path
+
+MIB = 1024**2
+RESERVE = Path("/var/lib/identitybox-disk-guard/reserve")
+
+
+def check(mode, reserve=RESERVE):
+    temporary = reserve.with_suffix(".tmp")
+    if mode == "monitor":
+        # systemd serializes monitor runs. A killed allocation must remain reclaimable.
+        temporary.unlink(missing_ok=True)
+    available = shutil.disk_usage(reserve.parent).free // MIB
+    if mode == "deploy":
+        if available < 3072:
+            raise SystemExit(f"Deployment needs 3072 MiB free, found {available} MiB. "
+                             "Archive old releases or backups before retrying.")
+        return
+    if available < 512:
+        reserve.unlink(missing_ok=True)
+        print(f"<2>Disk critically low ({available} MiB free before reserve release). "
+              "Archive old releases or backups now.", file=sys.stderr)
+    elif available < 2048:
+        print(f"<4>Disk low ({available} MiB free). Check releases, backups and database growth.",
+              file=sys.stderr)
+    elif not reserve.exists():
+        # Rename only after real blocks have been allocated. Retry after interruption.
+        try:
+            with temporary.open("wb") as stream:
+                os.posix_fallocate(stream.fileno(), 0, 512 * MIB)
+            temporary.replace(reserve)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] not in (["deploy"], ["monitor"]):
+        sys.exit("Expected deploy or monitor")
+    check(sys.argv[1])

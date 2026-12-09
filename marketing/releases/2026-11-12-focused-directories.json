@@ -1,0 +1,7 @@
+{
+  "id": "focused-directories",
+  "date": "2026-11-12",
+  "version": "2026.11.12.3",
+  "title": "Focused directories and one report editor",
+  "summary": "Accounts and Workgroups now focus on finding records, opening details and exporting results. Open in reports carries your current filters to Search & reports for custom columns, summaries and saved reports. Reports use one visual filter editor; existing saved definitions and API expression support remain available. Older advanced directory links open the report editor with their settings preserved."
+}

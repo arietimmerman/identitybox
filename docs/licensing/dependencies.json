@@ -1,0 +1,3533 @@
+{
+  "reviewDate": "2026-12-09",
+  "scope": "Declared licenses of locked npm dependencies, including development and optional dependencies; not a legal compatibility opinion.",
+  "packages": [
+    {
+      "name": "ipaddr.js",
+      "version": "2.5.0",
+      "license": "MIT",
+      "path": "apps/api/node_modules/ipaddr.js",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@aws-sdk/client-secrets-manager",
+      "version": "3.1156.0",
+      "license": "Apache-2.0",
+      "path": "node_modules/@aws-sdk/client-secrets-manager",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@aws-sdk/core",
+      "version": "3.978.5",
+      "license": "Apache-2.0",
+      "path": "node_modules/@aws-sdk/core",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@aws-sdk/credential-provider-env",
+      "version": "3.972.76",
+      "license": "Apache-2.0",
+      "path": "node_modules/@aws-sdk/credential-provider-env",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@aws-sdk/credential-provider-http",
+      "version": "3.972.78",
+      "license": "Apache-2.0",
+      "path": "node_modules/@aws-sdk/credential-provider-http",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@aws-sdk/credential-provider-ini",
+      "version": "3.973.21",
+      "license": "Apache-2.0",
+      "path": "node_modules/@aws-sdk/credential-provider-ini",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@aws-sdk/credential-provider-login",
+      "version": "3.972.83",
+      "license": "Apache-2.0",
+      "path": "node_modules/@aws-sdk/credential-provider-login",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@aws-sdk/credential-provider-node",
+      "version": "3.972.88",
+      "license": "Apache-2.0",
+      "path": "node_modules/@aws-sdk/credential-provider-node",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@aws-sdk/credential-provider-process",
+      "version": "3.972.76",
+      "license": "Apache-2.0",
+      "path": "node_modules/@aws-sdk/credential-provider-process",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@aws-sdk/credential-provider-sso",
+      "version": "3.973.20",
+      "license": "Apache-2.0",
+      "path": "node_modules/@aws-sdk/credential-provider-sso",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@aws-sdk/credential-provider-web-identity",
+      "version": "3.972.82",
+      "license": "Apache-2.0",
+      "path": "node_modules/@aws-sdk/credential-provider-web-identity",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@aws-sdk/nested-clients",
+      "version": "3.997.50",
+      "license": "Apache-2.0",
+      "path": "node_modules/@aws-sdk/nested-clients",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@aws-sdk/signature-v4-multi-region",
+      "version": "3.996.49",
+      "license": "Apache-2.0",
+      "path": "node_modules/@aws-sdk/signature-v4-multi-region",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@aws-sdk/token-providers",
+      "version": "3.1155.0",
+      "license": "Apache-2.0",
+      "path": "node_modules/@aws-sdk/token-providers",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@aws-sdk/types",
+      "version": "3.975.0",
+      "license": "Apache-2.0",
+      "path": "node_modules/@aws-sdk/types",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@aws-sdk/xml-builder",
+      "version": "3.972.41",
+      "license": "Apache-2.0",
+      "path": "node_modules/@aws-sdk/xml-builder",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@aws/lambda-invoke-store",
+      "version": "0.3.0",
+      "license": "Apache-2.0",
+      "path": "node_modules/@aws/lambda-invoke-store",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@azure-rest/core-client",
+      "version": "2.9.0",
+      "license": "MIT",
+      "path": "node_modules/@azure-rest/core-client",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@azure/abort-controller",
+      "version": "2.2.0",
+      "license": "MIT",
+      "path": "node_modules/@azure/abort-controller",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@azure/core-auth",
+      "version": "1.11.0",
+      "license": "MIT",
+      "path": "node_modules/@azure/core-auth",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@azure/core-client",
+      "version": "1.11.1",
+      "license": "MIT",
+      "path": "node_modules/@azure/core-client",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@azure/core-lro",
+      "version": "2.7.2",
+      "license": "MIT",
+      "path": "node_modules/@azure/core-lro",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@azure/core-paging",
+      "version": "1.7.0",
+      "license": "MIT",
+      "path": "node_modules/@azure/core-paging",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@azure/core-process",
+      "version": "1.0.0",
+      "license": "MIT",
+      "path": "node_modules/@azure/core-process",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@azure/core-rest-pipeline",
+      "version": "1.25.0",
+      "license": "MIT",
+      "path": "node_modules/@azure/core-rest-pipeline",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@azure/core-tracing",
+      "version": "1.4.0",
+      "license": "MIT",
+      "path": "node_modules/@azure/core-tracing",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@azure/core-util",
+      "version": "1.14.0",
+      "license": "MIT",
+      "path": "node_modules/@azure/core-util",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@azure/identity",
+      "version": "4.14.1",
+      "license": "MIT",
+      "path": "node_modules/@azure/identity",
+      "source": "Locked or installed package metadata; unchanged versions retain previous inventory declarations"
+    },
+    {
+      "name": "@azure/keyvault-common",
+      "version": "2.1.0",
+      "license": "MIT",
+      "path": "node_modules/@azure/keyvault-common",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@azure/keyvault-secrets",
+      "version": "4.11.2",
+      "license": "MIT",
+      "path": "node_modules/@azure/keyvault-secrets",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@azure/logger",
+      "version": "1.4.0",
+      "license": "MIT",
+      "path": "node_modules/@azure/logger",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@azure/msal-browser",
+      "version": "5.26.0",
+      "license": "MIT",
+      "path": "node_modules/@azure/msal-browser",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@azure/msal-common",
+      "version": "16.14.3",
+      "license": "MIT",
+      "path": "node_modules/@azure/msal-common",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@azure/msal-node",
+      "version": "7.2.4",
+      "license": "MIT",
+      "path": "node_modules/@azure/msal-node",
+      "source": "Locked or installed package metadata; unchanged versions retain previous inventory declarations"
+    },
+    {
+      "name": "@azure/msal-common",
+      "version": "16.18.0",
+      "license": "MIT",
+      "path": "node_modules/@azure/msal-node/node_modules/@azure/msal-common",
+      "source": "Locked or installed package metadata; unchanged versions retain previous inventory declarations"
+    },
+    {
+      "name": "@babel/helper-string-parser",
+      "version": "7.29.7",
+      "license": "MIT",
+      "path": "node_modules/@babel/helper-string-parser",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@babel/helper-validator-identifier",
+      "version": "7.29.7",
+      "license": "MIT",
+      "path": "node_modules/@babel/helper-validator-identifier",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@babel/parser",
+      "version": "7.29.9",
+      "license": "MIT",
+      "path": "node_modules/@babel/parser",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@babel/types",
+      "version": "7.29.8",
+      "license": "MIT",
+      "path": "node_modules/@babel/types",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@borewit/text-codec",
+      "version": "0.2.2",
+      "license": "MIT",
+      "path": "node_modules/@borewit/text-codec",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@cspotcode/source-map-support",
+      "version": "0.8.1",
+      "license": "MIT",
+      "path": "node_modules/@cspotcode/source-map-support",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@esbuild/aix-ppc64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "path": "node_modules/@esbuild/aix-ppc64",
+      "source": "https://registry.npmjs.org/%40esbuild%2Faix-ppc64/0.28.2"
+    },
+    {
+      "name": "@esbuild/android-arm",
+      "version": "0.28.2",
+      "license": "MIT",
+      "path": "node_modules/@esbuild/android-arm",
+      "source": "https://registry.npmjs.org/%40esbuild%2Fandroid-arm/0.28.2"
+    },
+    {
+      "name": "@esbuild/android-arm64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "path": "node_modules/@esbuild/android-arm64",
+      "source": "https://registry.npmjs.org/%40esbuild%2Fandroid-arm64/0.28.2"
+    },
+    {
+      "name": "@esbuild/android-x64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "path": "node_modules/@esbuild/android-x64",
+      "source": "https://registry.npmjs.org/%40esbuild%2Fandroid-x64/0.28.2"
+    },
+    {
+      "name": "@esbuild/darwin-arm64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "path": "node_modules/@esbuild/darwin-arm64",
+      "source": "https://registry.npmjs.org/%40esbuild%2Fdarwin-arm64/0.28.2"
+    },
+    {
+      "name": "@esbuild/darwin-x64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "path": "node_modules/@esbuild/darwin-x64",
+      "source": "https://registry.npmjs.org/%40esbuild%2Fdarwin-x64/0.28.2"
+    },
+    {
+      "name": "@esbuild/freebsd-arm64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "path": "node_modules/@esbuild/freebsd-arm64",
+      "source": "https://registry.npmjs.org/%40esbuild%2Ffreebsd-arm64/0.28.2"
+    },
+    {
+      "name": "@esbuild/freebsd-x64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "path": "node_modules/@esbuild/freebsd-x64",
+      "source": "https://registry.npmjs.org/%40esbuild%2Ffreebsd-x64/0.28.2"
+    },
+    {
+      "name": "@esbuild/linux-arm",
+      "version": "0.28.2",
+      "license": "MIT",
+      "path": "node_modules/@esbuild/linux-arm",
+      "source": "https://registry.npmjs.org/%40esbuild%2Flinux-arm/0.28.2"
+    },
+    {
+      "name": "@esbuild/linux-arm64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "path": "node_modules/@esbuild/linux-arm64",
+      "source": "https://registry.npmjs.org/%40esbuild%2Flinux-arm64/0.28.2"
+    },
+    {
+      "name": "@esbuild/linux-ia32",
+      "version": "0.28.2",
+      "license": "MIT",
+      "path": "node_modules/@esbuild/linux-ia32",
+      "source": "https://registry.npmjs.org/%40esbuild%2Flinux-ia32/0.28.2"
+    },
+    {
+      "name": "@esbuild/linux-loong64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "path": "node_modules/@esbuild/linux-loong64",
+      "source": "https://registry.npmjs.org/%40esbuild%2Flinux-loong64/0.28.2"
+    },
+    {
+      "name": "@esbuild/linux-mips64el",
+      "version": "0.28.2",
+      "license": "MIT",
+      "path": "node_modules/@esbuild/linux-mips64el",
+      "source": "https://registry.npmjs.org/%40esbuild%2Flinux-mips64el/0.28.2"
+    },
+    {
+      "name": "@esbuild/linux-ppc64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "path": "node_modules/@esbuild/linux-ppc64",
+      "source": "https://registry.npmjs.org/%40esbuild%2Flinux-ppc64/0.28.2"
+    },
+    {
+      "name": "@esbuild/linux-riscv64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "path": "node_modules/@esbuild/linux-riscv64",
+      "source": "https://registry.npmjs.org/%40esbuild%2Flinux-riscv64/0.28.2"
+    },
+    {
+      "name": "@esbuild/linux-s390x",
+      "version": "0.28.2",
+      "license": "MIT",
+      "path": "node_modules/@esbuild/linux-s390x",
+      "source": "https://registry.npmjs.org/%40esbuild%2Flinux-s390x/0.28.2"
+    },
+    {
+      "name": "@esbuild/linux-x64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "path": "node_modules/@esbuild/linux-x64",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@esbuild/netbsd-arm64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "path": "node_modules/@esbuild/netbsd-arm64",
+      "source": "https://registry.npmjs.org/%40esbuild%2Fnetbsd-arm64/0.28.2"
+    },
+    {
+      "name": "@esbuild/netbsd-x64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "path": "node_modules/@esbuild/netbsd-x64",
+      "source": "https://registry.npmjs.org/%40esbuild%2Fnetbsd-x64/0.28.2"
+    },
+    {
+      "name": "@esbuild/openbsd-arm64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "path": "node_modules/@esbuild/openbsd-arm64",
+      "source": "https://registry.npmjs.org/%40esbuild%2Fopenbsd-arm64/0.28.2"
+    },
+    {
+      "name": "@esbuild/openbsd-x64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "path": "node_modules/@esbuild/openbsd-x64",
+      "source": "https://registry.npmjs.org/%40esbuild%2Fopenbsd-x64/0.28.2"
+    },
+    {
+      "name": "@esbuild/openharmony-arm64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "path": "node_modules/@esbuild/openharmony-arm64",
+      "source": "https://registry.npmjs.org/%40esbuild%2Fopenharmony-arm64/0.28.2"
+    },
+    {
+      "name": "@esbuild/sunos-x64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "path": "node_modules/@esbuild/sunos-x64",
+      "source": "https://registry.npmjs.org/%40esbuild%2Fsunos-x64/0.28.2"
+    },
+    {
+      "name": "@esbuild/win32-arm64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "path": "node_modules/@esbuild/win32-arm64",
+      "source": "https://registry.npmjs.org/%40esbuild%2Fwin32-arm64/0.28.2"
+    },
+    {
+      "name": "@esbuild/win32-ia32",
+      "version": "0.28.2",
+      "license": "MIT",
+      "path": "node_modules/@esbuild/win32-ia32",
+      "source": "https://registry.npmjs.org/%40esbuild%2Fwin32-ia32/0.28.2"
+    },
+    {
+      "name": "@esbuild/win32-x64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "path": "node_modules/@esbuild/win32-x64",
+      "source": "https://registry.npmjs.org/%40esbuild%2Fwin32-x64/0.28.2"
+    },
+    {
+      "name": "@google-cloud/secret-manager",
+      "version": "7.2.0",
+      "license": "Apache-2.0",
+      "path": "node_modules/@google-cloud/secret-manager",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@grpc/grpc-js",
+      "version": "1.14.6",
+      "license": "Apache-2.0",
+      "path": "node_modules/@grpc/grpc-js",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@grpc/proto-loader",
+      "version": "0.8.1",
+      "license": "Apache-2.0",
+      "path": "node_modules/@grpc/proto-loader",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@hono/node-server",
+      "version": "2.1.11",
+      "license": "MIT",
+      "path": "node_modules/@hono/node-server",
+      "source": "Locked or installed package metadata; unchanged versions retain previous inventory declarations"
+    },
+    {
+      "name": "@isaacs/cliui",
+      "version": "8.0.2",
+      "license": "ISC",
+      "path": "node_modules/@isaacs/cliui",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "ansi-regex",
+      "version": "6.4.0",
+      "license": "MIT",
+      "path": "node_modules/@isaacs/cliui/node_modules/ansi-regex",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "ansi-styles",
+      "version": "6.2.3",
+      "license": "MIT",
+      "path": "node_modules/@isaacs/cliui/node_modules/ansi-styles",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "emoji-regex",
+      "version": "9.2.2",
+      "license": "MIT",
+      "path": "node_modules/@isaacs/cliui/node_modules/emoji-regex",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "string-width",
+      "version": "5.1.2",
+      "license": "MIT",
+      "path": "node_modules/@isaacs/cliui/node_modules/string-width",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "strip-ansi",
+      "version": "7.2.0",
+      "license": "MIT",
+      "path": "node_modules/@isaacs/cliui/node_modules/strip-ansi",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "wrap-ansi",
+      "version": "8.1.0",
+      "license": "MIT",
+      "path": "node_modules/@isaacs/cliui/node_modules/wrap-ansi",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@jridgewell/resolve-uri",
+      "version": "3.1.2",
+      "license": "MIT",
+      "path": "node_modules/@jridgewell/resolve-uri",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@jridgewell/sourcemap-codec",
+      "version": "1.6.0",
+      "license": "MIT",
+      "path": "node_modules/@jridgewell/sourcemap-codec",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@jridgewell/trace-mapping",
+      "version": "0.3.9",
+      "license": "MIT",
+      "path": "node_modules/@jridgewell/trace-mapping",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@js-sdsl/ordered-map",
+      "version": "4.4.2",
+      "license": "MIT",
+      "path": "node_modules/@js-sdsl/ordered-map",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@lukeed/csprng",
+      "version": "1.1.0",
+      "license": "MIT",
+      "path": "node_modules/@lukeed/csprng",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@modelcontextprotocol/ext-apps",
+      "version": "1.7.5",
+      "license": "MIT",
+      "path": "node_modules/@modelcontextprotocol/ext-apps",
+      "source": "Locked or installed package metadata; unchanged versions retain previous inventory declarations"
+    },
+    {
+      "name": "@modelcontextprotocol/sdk",
+      "version": "1.32.2",
+      "license": "MIT",
+      "path": "node_modules/@modelcontextprotocol/sdk",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@napi-rs/lzma-linux-x64-gnu",
+      "version": "1.5.1",
+      "license": "MIT",
+      "path": "node_modules/@napi-rs/lzma-linux-x64-gnu",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@nestjs/common",
+      "version": "11.2.8",
+      "license": "MIT",
+      "path": "node_modules/@nestjs/common",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@nestjs/core",
+      "version": "11.2.8",
+      "license": "MIT",
+      "path": "node_modules/@nestjs/core",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@nestjs/platform-express",
+      "version": "11.2.12",
+      "license": "MIT",
+      "path": "node_modules/@nestjs/platform-express",
+      "source": "Locked or installed package metadata; unchanged versions retain previous inventory declarations"
+    },
+    {
+      "name": "@nestjs/typeorm",
+      "version": "11.0.3",
+      "license": "MIT",
+      "path": "node_modules/@nestjs/typeorm",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@opentelemetry/api",
+      "version": "1.10.0",
+      "license": "Apache-2.0",
+      "path": "node_modules/@opentelemetry/api",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@pkgjs/parseargs",
+      "version": "0.11.0",
+      "license": "MIT",
+      "path": "node_modules/@pkgjs/parseargs",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@protobufjs/aspromise",
+      "version": "1.1.2",
+      "license": "BSD-3-Clause",
+      "path": "node_modules/@protobufjs/aspromise",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@protobufjs/base64",
+      "version": "1.1.2",
+      "license": "BSD-3-Clause",
+      "path": "node_modules/@protobufjs/base64",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@protobufjs/codegen",
+      "version": "2.0.5",
+      "license": "BSD-3-Clause",
+      "path": "node_modules/@protobufjs/codegen",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@protobufjs/eventemitter",
+      "version": "1.1.1",
+      "license": "BSD-3-Clause",
+      "path": "node_modules/@protobufjs/eventemitter",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@protobufjs/fetch",
+      "version": "1.1.1",
+      "license": "BSD-3-Clause",
+      "path": "node_modules/@protobufjs/fetch",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@protobufjs/float",
+      "version": "1.0.2",
+      "license": "BSD-3-Clause",
+      "path": "node_modules/@protobufjs/float",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@protobufjs/path",
+      "version": "1.1.2",
+      "license": "BSD-3-Clause",
+      "path": "node_modules/@protobufjs/path",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@protobufjs/pool",
+      "version": "1.1.0",
+      "license": "BSD-3-Clause",
+      "path": "node_modules/@protobufjs/pool",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@protobufjs/utf8",
+      "version": "1.1.2",
+      "license": "BSD-3-Clause",
+      "path": "node_modules/@protobufjs/utf8",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@rolldown/pluginutils",
+      "version": "1.0.1",
+      "license": "MIT",
+      "path": "node_modules/@rolldown/pluginutils",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@rollup/rollup-android-arm-eabi",
+      "version": "4.65.0",
+      "license": "MIT",
+      "path": "node_modules/@rollup/rollup-android-arm-eabi",
+      "source": "https://registry.npmjs.org/%40rollup%2Frollup-android-arm-eabi/4.65.0"
+    },
+    {
+      "name": "@rollup/rollup-android-arm64",
+      "version": "4.65.0",
+      "license": "MIT",
+      "path": "node_modules/@rollup/rollup-android-arm64",
+      "source": "https://registry.npmjs.org/%40rollup%2Frollup-android-arm64/4.65.0"
+    },
+    {
+      "name": "@rollup/rollup-darwin-arm64",
+      "version": "4.65.0",
+      "license": "MIT",
+      "path": "node_modules/@rollup/rollup-darwin-arm64",
+      "source": "https://registry.npmjs.org/%40rollup%2Frollup-darwin-arm64/4.65.0"
+    },
+    {
+      "name": "@rollup/rollup-darwin-x64",
+      "version": "4.65.0",
+      "license": "MIT",
+      "path": "node_modules/@rollup/rollup-darwin-x64",
+      "source": "https://registry.npmjs.org/%40rollup%2Frollup-darwin-x64/4.65.0"
+    },
+    {
+      "name": "@rollup/rollup-freebsd-arm64",
+      "version": "4.65.0",
+      "license": "MIT",
+      "path": "node_modules/@rollup/rollup-freebsd-arm64",
+      "source": "https://registry.npmjs.org/%40rollup%2Frollup-freebsd-arm64/4.65.0"
+    },
+    {
+      "name": "@rollup/rollup-freebsd-x64",
+      "version": "4.65.0",
+      "license": "MIT",
+      "path": "node_modules/@rollup/rollup-freebsd-x64",
+      "source": "https://registry.npmjs.org/%40rollup%2Frollup-freebsd-x64/4.65.0"
+    },
+    {
+      "name": "@rollup/rollup-linux-arm-gnueabihf",
+      "version": "4.65.0",
+      "license": "MIT",
+      "path": "node_modules/@rollup/rollup-linux-arm-gnueabihf",
+      "source": "https://registry.npmjs.org/%40rollup%2Frollup-linux-arm-gnueabihf/4.65.0"
+    },
+    {
+      "name": "@rollup/rollup-linux-arm-musleabihf",
+      "version": "4.65.0",
+      "license": "MIT",
+      "path": "node_modules/@rollup/rollup-linux-arm-musleabihf",
+      "source": "https://registry.npmjs.org/%40rollup%2Frollup-linux-arm-musleabihf/4.65.0"
+    },
+    {
+      "name": "@rollup/rollup-linux-arm64-gnu",
+      "version": "4.65.0",
+      "license": "MIT",
+      "path": "node_modules/@rollup/rollup-linux-arm64-gnu",
+      "source": "https://registry.npmjs.org/%40rollup%2Frollup-linux-arm64-gnu/4.65.0"
+    },
+    {
+      "name": "@rollup/rollup-linux-arm64-musl",
+      "version": "4.65.0",
+      "license": "MIT",
+      "path": "node_modules/@rollup/rollup-linux-arm64-musl",
+      "source": "https://registry.npmjs.org/%40rollup%2Frollup-linux-arm64-musl/4.65.0"
+    },
+    {
+      "name": "@rollup/rollup-linux-loong64-gnu",
+      "version": "4.65.0",
+      "license": "MIT",
+      "path": "node_modules/@rollup/rollup-linux-loong64-gnu",
+      "source": "https://registry.npmjs.org/%40rollup%2Frollup-linux-loong64-gnu/4.65.0"
+    },
+    {
+      "name": "@rollup/rollup-linux-loong64-musl",
+      "version": "4.65.0",
+      "license": "MIT",
+      "path": "node_modules/@rollup/rollup-linux-loong64-musl",
+      "source": "https://registry.npmjs.org/%40rollup%2Frollup-linux-loong64-musl/4.65.0"
+    },
+    {
+      "name": "@rollup/rollup-linux-ppc64-gnu",
+      "version": "4.65.0",
+      "license": "MIT",
+      "path": "node_modules/@rollup/rollup-linux-ppc64-gnu",
+      "source": "https://registry.npmjs.org/%40rollup%2Frollup-linux-ppc64-gnu/4.65.0"
+    },
+    {
+      "name": "@rollup/rollup-linux-ppc64-musl",
+      "version": "4.65.0",
+      "license": "MIT",
+      "path": "node_modules/@rollup/rollup-linux-ppc64-musl",
+      "source": "https://registry.npmjs.org/%40rollup%2Frollup-linux-ppc64-musl/4.65.0"
+    },
+    {
+      "name": "@rollup/rollup-linux-riscv64-gnu",
+      "version": "4.65.0",
+      "license": "MIT",
+      "path": "node_modules/@rollup/rollup-linux-riscv64-gnu",
+      "source": "https://registry.npmjs.org/%40rollup%2Frollup-linux-riscv64-gnu/4.65.0"
+    },
+    {
+      "name": "@rollup/rollup-linux-riscv64-musl",
+      "version": "4.65.0",
+      "license": "MIT",
+      "path": "node_modules/@rollup/rollup-linux-riscv64-musl",
+      "source": "https://registry.npmjs.org/%40rollup%2Frollup-linux-riscv64-musl/4.65.0"
+    },
+    {
+      "name": "@rollup/rollup-linux-s390x-gnu",
+      "version": "4.65.0",
+      "license": "MIT",
+      "path": "node_modules/@rollup/rollup-linux-s390x-gnu",
+      "source": "https://registry.npmjs.org/%40rollup%2Frollup-linux-s390x-gnu/4.65.0"
+    },
+    {
+      "name": "@rollup/rollup-linux-x64-gnu",
+      "version": "4.65.0",
+      "license": "MIT",
+      "path": "node_modules/@rollup/rollup-linux-x64-gnu",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@rollup/rollup-linux-x64-musl",
+      "version": "4.65.0",
+      "license": "MIT",
+      "path": "node_modules/@rollup/rollup-linux-x64-musl",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@rollup/rollup-openbsd-x64",
+      "version": "4.65.0",
+      "license": "MIT",
+      "path": "node_modules/@rollup/rollup-openbsd-x64",
+      "source": "https://registry.npmjs.org/%40rollup%2Frollup-openbsd-x64/4.65.0"
+    },
+    {
+      "name": "@rollup/rollup-openharmony-arm64",
+      "version": "4.65.0",
+      "license": "MIT",
+      "path": "node_modules/@rollup/rollup-openharmony-arm64",
+      "source": "https://registry.npmjs.org/%40rollup%2Frollup-openharmony-arm64/4.65.0"
+    },
+    {
+      "name": "@rollup/rollup-win32-arm64-msvc",
+      "version": "4.65.0",
+      "license": "MIT",
+      "path": "node_modules/@rollup/rollup-win32-arm64-msvc",
+      "source": "https://registry.npmjs.org/%40rollup%2Frollup-win32-arm64-msvc/4.65.0"
+    },
+    {
+      "name": "@rollup/rollup-win32-ia32-msvc",
+      "version": "4.65.0",
+      "license": "MIT",
+      "path": "node_modules/@rollup/rollup-win32-ia32-msvc",
+      "source": "https://registry.npmjs.org/%40rollup%2Frollup-win32-ia32-msvc/4.65.0"
+    },
+    {
+      "name": "@rollup/rollup-win32-x64-gnu",
+      "version": "4.65.0",
+      "license": "MIT",
+      "path": "node_modules/@rollup/rollup-win32-x64-gnu",
+      "source": "https://registry.npmjs.org/%40rollup%2Frollup-win32-x64-gnu/4.65.0"
+    },
+    {
+      "name": "@rollup/rollup-win32-x64-msvc",
+      "version": "4.65.0",
+      "license": "MIT",
+      "path": "node_modules/@rollup/rollup-win32-x64-msvc",
+      "source": "https://registry.npmjs.org/%40rollup%2Frollup-win32-x64-msvc/4.65.0"
+    },
+    {
+      "name": "@smithy/core",
+      "version": "3.36.2",
+      "license": "Apache-2.0",
+      "path": "node_modules/@smithy/core",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@smithy/credential-provider-imds",
+      "version": "4.5.2",
+      "license": "Apache-2.0",
+      "path": "node_modules/@smithy/credential-provider-imds",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@smithy/fetch-http-handler",
+      "version": "5.8.0",
+      "license": "Apache-2.0",
+      "path": "node_modules/@smithy/fetch-http-handler",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@smithy/node-http-handler",
+      "version": "4.12.1",
+      "license": "Apache-2.0",
+      "path": "node_modules/@smithy/node-http-handler",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@smithy/signature-v4",
+      "version": "5.7.4",
+      "license": "Apache-2.0",
+      "path": "node_modules/@smithy/signature-v4",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@smithy/types",
+      "version": "4.19.0",
+      "license": "Apache-2.0",
+      "path": "node_modules/@smithy/types",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@sqltools/formatter",
+      "version": "1.2.5",
+      "license": "MIT",
+      "path": "node_modules/@sqltools/formatter",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@standard-schema/spec",
+      "version": "1.1.0",
+      "license": "MIT",
+      "path": "node_modules/@standard-schema/spec",
+      "source": "Locked or installed package metadata; unchanged versions retain previous inventory declarations"
+    },
+    {
+      "name": "@tokenizer/inflate",
+      "version": "0.4.1",
+      "license": "MIT",
+      "path": "node_modules/@tokenizer/inflate",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@tokenizer/token",
+      "version": "0.3.0",
+      "license": "MIT",
+      "path": "node_modules/@tokenizer/token",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@tsconfig/node10",
+      "version": "1.0.13",
+      "license": "MIT",
+      "path": "node_modules/@tsconfig/node10",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@tsconfig/node12",
+      "version": "1.0.11",
+      "license": "MIT",
+      "path": "node_modules/@tsconfig/node12",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@tsconfig/node14",
+      "version": "1.0.3",
+      "license": "MIT",
+      "path": "node_modules/@tsconfig/node14",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@tsconfig/node16",
+      "version": "1.0.4",
+      "license": "MIT",
+      "path": "node_modules/@tsconfig/node16",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@types/body-parser",
+      "version": "1.19.6",
+      "license": "MIT",
+      "path": "node_modules/@types/body-parser",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@types/connect",
+      "version": "3.4.38",
+      "license": "MIT",
+      "path": "node_modules/@types/connect",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@types/estree",
+      "version": "1.0.9",
+      "license": "MIT",
+      "path": "node_modules/@types/estree",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@types/express",
+      "version": "5.0.6",
+      "license": "MIT",
+      "path": "node_modules/@types/express",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@types/express-serve-static-core",
+      "version": "5.1.3",
+      "license": "MIT",
+      "path": "node_modules/@types/express-serve-static-core",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@types/http-errors",
+      "version": "2.0.5",
+      "license": "MIT",
+      "path": "node_modules/@types/http-errors",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@types/node",
+      "version": "22.20.5",
+      "license": "MIT",
+      "path": "node_modules/@types/node",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@types/qs",
+      "version": "6.15.1",
+      "license": "MIT",
+      "path": "node_modules/@types/qs",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@types/range-parser",
+      "version": "1.2.7",
+      "license": "MIT",
+      "path": "node_modules/@types/range-parser",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@types/send",
+      "version": "1.2.1",
+      "license": "MIT",
+      "path": "node_modules/@types/send",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@types/serve-static",
+      "version": "2.2.0",
+      "license": "MIT",
+      "path": "node_modules/@types/serve-static",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@types/strip-bom",
+      "version": "3.0.0",
+      "license": "MIT",
+      "path": "node_modules/@types/strip-bom",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@types/strip-json-comments",
+      "version": "0.0.30",
+      "license": "MIT",
+      "path": "node_modules/@types/strip-json-comments",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@types/validator",
+      "version": "13.15.10",
+      "license": "MIT",
+      "path": "node_modules/@types/validator",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@typespec/ts-http-runtime",
+      "version": "0.3.9",
+      "license": "MIT",
+      "path": "node_modules/@typespec/ts-http-runtime",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@vitejs/plugin-vue",
+      "version": "6.0.10",
+      "license": "MIT",
+      "path": "node_modules/@vitejs/plugin-vue",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@volar/language-core",
+      "version": "2.4.28",
+      "license": "MIT",
+      "path": "node_modules/@volar/language-core",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@volar/source-map",
+      "version": "2.4.28",
+      "license": "MIT",
+      "path": "node_modules/@volar/source-map",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@volar/typescript",
+      "version": "2.4.28",
+      "license": "MIT",
+      "path": "node_modules/@volar/typescript",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@vue/compiler-core",
+      "version": "3.5.44",
+      "license": "MIT",
+      "path": "node_modules/@vue/compiler-core",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@vue/compiler-dom",
+      "version": "3.5.44",
+      "license": "MIT",
+      "path": "node_modules/@vue/compiler-dom",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@vue/compiler-sfc",
+      "version": "3.5.44",
+      "license": "MIT",
+      "path": "node_modules/@vue/compiler-sfc",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@vue/compiler-ssr",
+      "version": "3.5.44",
+      "license": "MIT",
+      "path": "node_modules/@vue/compiler-ssr",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@vue/language-core",
+      "version": "3.3.13",
+      "license": "MIT",
+      "path": "node_modules/@vue/language-core",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@vue/reactivity",
+      "version": "3.5.44",
+      "license": "MIT",
+      "path": "node_modules/@vue/reactivity",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@vue/runtime-core",
+      "version": "3.5.44",
+      "license": "MIT",
+      "path": "node_modules/@vue/runtime-core",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@vue/runtime-dom",
+      "version": "3.5.44",
+      "license": "MIT",
+      "path": "node_modules/@vue/runtime-dom",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@vue/server-renderer",
+      "version": "3.5.44",
+      "license": "MIT",
+      "path": "node_modules/@vue/server-renderer",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "@vue/shared",
+      "version": "3.5.44",
+      "license": "MIT",
+      "path": "node_modules/@vue/shared",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "accepts",
+      "version": "2.0.0",
+      "license": "MIT",
+      "path": "node_modules/accepts",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "acorn",
+      "version": "8.19.0",
+      "license": "MIT",
+      "path": "node_modules/acorn",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "acorn-walk",
+      "version": "8.3.5",
+      "license": "MIT",
+      "path": "node_modules/acorn-walk",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "agent-base",
+      "version": "7.1.4",
+      "license": "MIT",
+      "path": "node_modules/agent-base",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "ajv",
+      "version": "8.20.0",
+      "license": "MIT",
+      "path": "node_modules/ajv",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "ajv-formats",
+      "version": "3.0.1",
+      "license": "MIT",
+      "path": "node_modules/ajv-formats",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "alien-signals",
+      "version": "3.2.1",
+      "license": "MIT",
+      "path": "node_modules/alien-signals",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "ansi-regex",
+      "version": "5.0.1",
+      "license": "MIT",
+      "path": "node_modules/ansi-regex",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "ansi-styles",
+      "version": "4.3.0",
+      "license": "MIT",
+      "path": "node_modules/ansi-styles",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "ansis",
+      "version": "4.4.0",
+      "license": "ISC",
+      "path": "node_modules/ansis",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "anymatch",
+      "version": "3.1.3",
+      "license": "ISC",
+      "path": "node_modules/anymatch",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "picomatch",
+      "version": "2.3.2",
+      "license": "MIT",
+      "path": "node_modules/anymatch/node_modules/picomatch",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "app-root-path",
+      "version": "3.1.0",
+      "license": "MIT",
+      "path": "node_modules/app-root-path",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "append-field",
+      "version": "1.0.0",
+      "license": "MIT",
+      "path": "node_modules/append-field",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "arg",
+      "version": "4.1.3",
+      "license": "MIT",
+      "path": "node_modules/arg",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "available-typed-arrays",
+      "version": "1.0.7",
+      "license": "MIT",
+      "path": "node_modules/available-typed-arrays",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "balanced-match",
+      "version": "1.0.2",
+      "license": "MIT",
+      "path": "node_modules/balanced-match",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "base64-js",
+      "version": "1.5.1",
+      "license": "MIT",
+      "path": "node_modules/base64-js",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "bignumber.js",
+      "version": "9.3.1",
+      "license": "MIT",
+      "path": "node_modules/bignumber.js",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "binary-extensions",
+      "version": "2.3.0",
+      "license": "MIT",
+      "path": "node_modules/binary-extensions",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "body-parser",
+      "version": "2.4.0",
+      "license": "MIT",
+      "path": "node_modules/body-parser",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "content-type",
+      "version": "2.1.0",
+      "license": "MIT",
+      "path": "node_modules/body-parser/node_modules/content-type",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "bowser",
+      "version": "2.14.1",
+      "license": "MIT",
+      "path": "node_modules/bowser",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "brace-expansion",
+      "version": "1.1.21",
+      "license": "MIT",
+      "path": "node_modules/brace-expansion",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "braces",
+      "version": "3.0.3",
+      "license": "MIT",
+      "path": "node_modules/braces",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "buffer",
+      "version": "6.0.3",
+      "license": "MIT",
+      "path": "node_modules/buffer",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "buffer-equal-constant-time",
+      "version": "1.0.1",
+      "license": "BSD-3-Clause",
+      "path": "node_modules/buffer-equal-constant-time",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "buffer-from",
+      "version": "1.1.2",
+      "license": "MIT",
+      "path": "node_modules/buffer-from",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "bundle-name",
+      "version": "4.1.1",
+      "license": "MIT",
+      "path": "node_modules/bundle-name",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "busboy",
+      "version": "1.6.0",
+      "license": [
+        {
+          "type": "MIT",
+          "url": "http://github.com/mscdex/busboy/raw/master/LICENSE"
+        }
+      ],
+      "path": "node_modules/busboy",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "bytes",
+      "version": "3.1.2",
+      "license": "MIT",
+      "path": "node_modules/bytes",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "call-bind",
+      "version": "1.0.9",
+      "license": "MIT",
+      "path": "node_modules/call-bind",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "call-bind-apply-helpers",
+      "version": "1.0.2",
+      "license": "MIT",
+      "path": "node_modules/call-bind-apply-helpers",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "call-bound",
+      "version": "1.0.4",
+      "license": "MIT",
+      "path": "node_modules/call-bound",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "chalk",
+      "version": "4.1.2",
+      "license": "MIT",
+      "path": "node_modules/chalk",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "supports-color",
+      "version": "7.2.0",
+      "license": "MIT",
+      "path": "node_modules/chalk/node_modules/supports-color",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "chokidar",
+      "version": "3.6.0",
+      "license": "MIT",
+      "path": "node_modules/chokidar",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "class-transformer",
+      "version": "0.5.1",
+      "license": "MIT",
+      "path": "node_modules/class-transformer",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "class-validator",
+      "version": "0.14.4",
+      "license": "MIT",
+      "path": "node_modules/class-validator",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "cliui",
+      "version": "8.0.1",
+      "license": "ISC",
+      "path": "node_modules/cliui",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "color-convert",
+      "version": "2.0.1",
+      "license": "MIT",
+      "path": "node_modules/color-convert",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "color-name",
+      "version": "1.1.4",
+      "license": "MIT",
+      "path": "node_modules/color-name",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "concat-map",
+      "version": "0.0.1",
+      "license": "MIT",
+      "path": "node_modules/concat-map",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "concurrently",
+      "version": "9.2.5",
+      "license": "MIT",
+      "path": "node_modules/concurrently",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "content-disposition",
+      "version": "1.1.0",
+      "license": "MIT",
+      "path": "node_modules/content-disposition",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "content-type",
+      "version": "1.0.5",
+      "license": "MIT",
+      "path": "node_modules/content-type",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "cookie",
+      "version": "0.7.2",
+      "license": "MIT",
+      "path": "node_modules/cookie",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "cookie-signature",
+      "version": "1.2.2",
+      "license": "MIT",
+      "path": "node_modules/cookie-signature",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "cors",
+      "version": "2.8.6",
+      "license": "MIT",
+      "path": "node_modules/cors",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "create-require",
+      "version": "1.1.1",
+      "license": "MIT",
+      "path": "node_modules/create-require",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "cron-parser",
+      "version": "5.10.2",
+      "license": "MIT",
+      "path": "node_modules/cron-parser",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "cross-spawn",
+      "version": "7.1.2",
+      "license": "MIT",
+      "path": "node_modules/cross-spawn",
+      "source": "Locked or installed package metadata; unchanged versions retain previous inventory declarations"
+    },
+    {
+      "name": "csstype",
+      "version": "3.2.3",
+      "license": "MIT",
+      "path": "node_modules/csstype",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "data-uri-to-buffer",
+      "version": "4.0.1",
+      "license": "MIT",
+      "path": "node_modules/data-uri-to-buffer",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "dayjs",
+      "version": "1.11.23",
+      "license": "MIT",
+      "path": "node_modules/dayjs",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "debug",
+      "version": "4.4.3",
+      "license": "MIT",
+      "path": "node_modules/debug",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "dedent",
+      "version": "1.7.2",
+      "license": "MIT",
+      "path": "node_modules/dedent",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "default-browser",
+      "version": "5.5.1",
+      "license": "MIT",
+      "path": "node_modules/default-browser",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "default-browser-id",
+      "version": "5.0.1",
+      "license": "MIT",
+      "path": "node_modules/default-browser-id",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "define-data-property",
+      "version": "1.1.4",
+      "license": "MIT",
+      "path": "node_modules/define-data-property",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "define-lazy-prop",
+      "version": "3.0.0",
+      "license": "MIT",
+      "path": "node_modules/define-lazy-prop",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "depd",
+      "version": "2.0.0",
+      "license": "MIT",
+      "path": "node_modules/depd",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "diff",
+      "version": "4.0.4",
+      "license": "BSD-3-Clause",
+      "path": "node_modules/diff",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "dotenv",
+      "version": "16.6.1",
+      "license": "BSD-2-Clause",
+      "path": "node_modules/dotenv",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "dunder-proto",
+      "version": "1.0.1",
+      "license": "MIT",
+      "path": "node_modules/dunder-proto",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "duplexify",
+      "version": "4.1.3",
+      "license": "MIT",
+      "path": "node_modules/duplexify",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "dynamic-dedupe",
+      "version": "0.3.0",
+      "license": {
+        "type": "MIT",
+        "url": "https://github.com/thlorenz/dynamic-dedupe/blob/master/LICENSE"
+      },
+      "path": "node_modules/dynamic-dedupe",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "eastasianwidth",
+      "version": "0.2.0",
+      "license": "MIT",
+      "path": "node_modules/eastasianwidth",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "ecdsa-sig-formatter",
+      "version": "1.0.11",
+      "license": "Apache-2.0",
+      "path": "node_modules/ecdsa-sig-formatter",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "ee-first",
+      "version": "1.1.1",
+      "license": "MIT",
+      "path": "node_modules/ee-first",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "emoji-regex",
+      "version": "8.0.0",
+      "license": "MIT",
+      "path": "node_modules/emoji-regex",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "encodeurl",
+      "version": "2.0.0",
+      "license": "MIT",
+      "path": "node_modules/encodeurl",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "end-of-stream",
+      "version": "1.4.5",
+      "license": "MIT",
+      "path": "node_modules/end-of-stream",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "entities",
+      "version": "7.0.1",
+      "license": "BSD-2-Clause",
+      "path": "node_modules/entities",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "es-define-property",
+      "version": "1.0.1",
+      "license": "MIT",
+      "path": "node_modules/es-define-property",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "es-errors",
+      "version": "1.3.0",
+      "license": "MIT",
+      "path": "node_modules/es-errors",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "es-object-atoms",
+      "version": "1.1.2",
+      "license": "MIT",
+      "path": "node_modules/es-object-atoms",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "esbuild",
+      "version": "0.28.2",
+      "license": "MIT",
+      "path": "node_modules/esbuild",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "escalade",
+      "version": "3.2.0",
+      "license": "MIT",
+      "path": "node_modules/escalade",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "escape-html",
+      "version": "1.0.3",
+      "license": "MIT",
+      "path": "node_modules/escape-html",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "estree-walker",
+      "version": "2.0.2",
+      "license": "MIT",
+      "path": "node_modules/estree-walker",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "etag",
+      "version": "1.8.1",
+      "license": "MIT",
+      "path": "node_modules/etag",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "eventsource",
+      "version": "3.0.7",
+      "license": "MIT",
+      "path": "node_modules/eventsource",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "eventsource-parser",
+      "version": "3.1.1",
+      "license": "MIT",
+      "path": "node_modules/eventsource-parser",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "express",
+      "version": "5.2.1",
+      "license": "MIT",
+      "path": "node_modules/express",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "express-rate-limit",
+      "version": "8.7.1",
+      "license": "MIT",
+      "path": "node_modules/express-rate-limit",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "extend",
+      "version": "3.0.2",
+      "license": "MIT",
+      "path": "node_modules/extend",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "fast-deep-equal",
+      "version": "3.1.3",
+      "license": "MIT",
+      "path": "node_modules/fast-deep-equal",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "fast-safe-stringify",
+      "version": "2.1.1",
+      "license": "MIT",
+      "path": "node_modules/fast-safe-stringify",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "fast-uri",
+      "version": "3.1.9",
+      "license": "BSD-3-Clause",
+      "path": "node_modules/fast-uri",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "fdir",
+      "version": "6.5.0",
+      "license": "MIT",
+      "path": "node_modules/fdir",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "fetch-blob",
+      "version": "3.2.0",
+      "license": "MIT",
+      "path": "node_modules/fetch-blob",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "file-type",
+      "version": "21.3.4",
+      "license": "MIT",
+      "path": "node_modules/file-type",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "fill-range",
+      "version": "7.1.1",
+      "license": "MIT",
+      "path": "node_modules/fill-range",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "finalhandler",
+      "version": "2.1.1",
+      "license": "MIT",
+      "path": "node_modules/finalhandler",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "for-each",
+      "version": "0.3.5",
+      "license": "MIT",
+      "path": "node_modules/for-each",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "foreground-child",
+      "version": "3.3.1",
+      "license": "ISC",
+      "path": "node_modules/foreground-child",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "formdata-polyfill",
+      "version": "4.0.10",
+      "license": "MIT",
+      "path": "node_modules/formdata-polyfill",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "forwarded",
+      "version": "0.2.0",
+      "license": "MIT",
+      "path": "node_modules/forwarded",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "fresh",
+      "version": "2.0.0",
+      "license": "MIT",
+      "path": "node_modules/fresh",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "fs.realpath",
+      "version": "1.0.0",
+      "license": "ISC",
+      "path": "node_modules/fs.realpath",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "fsevents",
+      "version": "2.3.3",
+      "license": "MIT",
+      "path": "node_modules/fsevents",
+      "source": "https://registry.npmjs.org/fsevents/2.3.3"
+    },
+    {
+      "name": "function-bind",
+      "version": "1.1.2",
+      "license": "MIT",
+      "path": "node_modules/function-bind",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "gaxios",
+      "version": "8.3.2",
+      "license": "Apache-2.0",
+      "path": "node_modules/gaxios",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "gcp-metadata",
+      "version": "9.2.2",
+      "license": "Apache-2.0",
+      "path": "node_modules/gcp-metadata",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "get-caller-file",
+      "version": "2.0.5",
+      "license": "ISC",
+      "path": "node_modules/get-caller-file",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "get-intrinsic",
+      "version": "1.3.0",
+      "license": "MIT",
+      "path": "node_modules/get-intrinsic",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "get-proto",
+      "version": "1.0.1",
+      "license": "MIT",
+      "path": "node_modules/get-proto",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "glob",
+      "version": "7.2.3",
+      "license": "ISC",
+      "path": "node_modules/glob",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "glob-parent",
+      "version": "5.1.2",
+      "license": "ISC",
+      "path": "node_modules/glob-parent",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "google-auth-library",
+      "version": "11.3.1",
+      "license": "Apache-2.0",
+      "path": "node_modules/google-auth-library",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "google-gax",
+      "version": "6.13.0",
+      "license": "Apache-2.0",
+      "path": "node_modules/google-gax",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "google-logging-utils",
+      "version": "2.1.0",
+      "license": "Apache-2.0",
+      "path": "node_modules/google-logging-utils",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "gopd",
+      "version": "1.2.0",
+      "license": "MIT",
+      "path": "node_modules/gopd",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "has-flag",
+      "version": "4.0.0",
+      "license": "MIT",
+      "path": "node_modules/has-flag",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "has-property-descriptors",
+      "version": "1.0.2",
+      "license": "MIT",
+      "path": "node_modules/has-property-descriptors",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "has-symbols",
+      "version": "1.1.0",
+      "license": "MIT",
+      "path": "node_modules/has-symbols",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "has-tostringtag",
+      "version": "1.0.2",
+      "license": "MIT",
+      "path": "node_modules/has-tostringtag",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "hasown",
+      "version": "2.0.4",
+      "license": "MIT",
+      "path": "node_modules/hasown",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "hono",
+      "version": "4.13.24",
+      "license": "MIT",
+      "path": "node_modules/hono",
+      "source": "Locked or installed package metadata; unchanged versions retain previous inventory declarations"
+    },
+    {
+      "name": "http-errors",
+      "version": "2.0.1",
+      "license": "MIT",
+      "path": "node_modules/http-errors",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "http-proxy-agent",
+      "version": "7.0.2",
+      "license": "MIT",
+      "path": "node_modules/http-proxy-agent",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "https-proxy-agent",
+      "version": "7.0.6",
+      "license": "MIT",
+      "path": "node_modules/https-proxy-agent",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "iconv-lite",
+      "version": "0.7.3",
+      "license": "MIT",
+      "path": "node_modules/iconv-lite",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "ieee754",
+      "version": "1.2.1",
+      "license": "BSD-3-Clause",
+      "path": "node_modules/ieee754",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "inflight",
+      "version": "1.0.6",
+      "license": "ISC",
+      "path": "node_modules/inflight",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "inherits",
+      "version": "2.0.4",
+      "license": "ISC",
+      "path": "node_modules/inherits",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "ip-address",
+      "version": "10.7.5",
+      "license": "MIT",
+      "path": "node_modules/ip-address",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "ipaddr.js",
+      "version": "1.9.1",
+      "license": "MIT",
+      "path": "node_modules/ipaddr.js",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "is-binary-path",
+      "version": "2.1.0",
+      "license": "MIT",
+      "path": "node_modules/is-binary-path",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "is-callable",
+      "version": "1.2.7",
+      "license": "MIT",
+      "path": "node_modules/is-callable",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "is-core-module",
+      "version": "2.17.0",
+      "license": "MIT",
+      "path": "node_modules/is-core-module",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "is-docker",
+      "version": "3.0.0",
+      "license": "MIT",
+      "path": "node_modules/is-docker",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "is-extglob",
+      "version": "2.1.1",
+      "license": "MIT",
+      "path": "node_modules/is-extglob",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "is-fullwidth-code-point",
+      "version": "3.0.0",
+      "license": "MIT",
+      "path": "node_modules/is-fullwidth-code-point",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "is-glob",
+      "version": "4.0.3",
+      "license": "MIT",
+      "path": "node_modules/is-glob",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "is-in-ssh",
+      "version": "1.0.0",
+      "license": "MIT",
+      "path": "node_modules/is-in-ssh",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "is-inside-container",
+      "version": "1.0.0",
+      "license": "MIT",
+      "path": "node_modules/is-inside-container",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "is-number",
+      "version": "7.0.0",
+      "license": "MIT",
+      "path": "node_modules/is-number",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "is-promise",
+      "version": "4.0.0",
+      "license": "MIT",
+      "path": "node_modules/is-promise",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "is-typed-array",
+      "version": "1.1.15",
+      "license": "MIT",
+      "path": "node_modules/is-typed-array",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "is-wsl",
+      "version": "3.1.1",
+      "license": "MIT",
+      "path": "node_modules/is-wsl",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "isarray",
+      "version": "2.0.5",
+      "license": "MIT",
+      "path": "node_modules/isarray",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "isexe",
+      "version": "2.0.0",
+      "license": "ISC",
+      "path": "node_modules/isexe",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "iterare",
+      "version": "1.2.1",
+      "license": "ISC",
+      "path": "node_modules/iterare",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "jackspeak",
+      "version": "3.4.3",
+      "license": "BlueOak-1.0.0",
+      "path": "node_modules/jackspeak",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "jose",
+      "version": "6.2.13",
+      "license": "MIT",
+      "path": "node_modules/jose",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "json-bigint",
+      "version": "1.0.0",
+      "license": "MIT",
+      "path": "node_modules/json-bigint",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "json-schema-traverse",
+      "version": "1.0.0",
+      "license": "MIT",
+      "path": "node_modules/json-schema-traverse",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "json-schema-typed",
+      "version": "8.0.2",
+      "license": "BSD-2-Clause",
+      "path": "node_modules/json-schema-typed",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "jsonwebtoken",
+      "version": "9.0.3",
+      "license": "MIT",
+      "path": "node_modules/jsonwebtoken",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "jwa",
+      "version": "2.0.1",
+      "license": "MIT",
+      "path": "node_modules/jwa",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "jws",
+      "version": "4.0.1",
+      "license": "MIT",
+      "path": "node_modules/jws",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "ldapts",
+      "version": "9.2.0",
+      "license": "MIT",
+      "path": "node_modules/ldapts",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "libphonenumber-js",
+      "version": "1.13.15",
+      "license": "MIT",
+      "path": "node_modules/libphonenumber-js",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "load-esm",
+      "version": "1.0.3",
+      "license": "MIT",
+      "path": "node_modules/load-esm",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "lodash.camelcase",
+      "version": "4.3.0",
+      "license": "MIT",
+      "path": "node_modules/lodash.camelcase",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "lodash.includes",
+      "version": "4.3.0",
+      "license": "MIT",
+      "path": "node_modules/lodash.includes",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "lodash.isboolean",
+      "version": "3.0.3",
+      "license": "MIT",
+      "path": "node_modules/lodash.isboolean",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "lodash.isinteger",
+      "version": "4.0.4",
+      "license": "MIT",
+      "path": "node_modules/lodash.isinteger",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "lodash.isnumber",
+      "version": "3.0.3",
+      "license": "MIT",
+      "path": "node_modules/lodash.isnumber",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "lodash.isplainobject",
+      "version": "4.0.6",
+      "license": "MIT",
+      "path": "node_modules/lodash.isplainobject",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "lodash.isstring",
+      "version": "4.0.1",
+      "license": "MIT",
+      "path": "node_modules/lodash.isstring",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "lodash.once",
+      "version": "4.1.1",
+      "license": "MIT",
+      "path": "node_modules/lodash.once",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "long",
+      "version": "5.3.2",
+      "license": "Apache-2.0",
+      "path": "node_modules/long",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "lru-cache",
+      "version": "10.4.3",
+      "license": "ISC",
+      "path": "node_modules/lru-cache",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "luxon",
+      "version": "3.7.2",
+      "license": "MIT",
+      "path": "node_modules/luxon",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "magic-string",
+      "version": "0.30.21",
+      "license": "MIT",
+      "path": "node_modules/magic-string",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "make-error",
+      "version": "1.3.6",
+      "license": "ISC",
+      "path": "node_modules/make-error",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "math-intrinsics",
+      "version": "1.1.0",
+      "license": "MIT",
+      "path": "node_modules/math-intrinsics",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "media-typer",
+      "version": "1.1.1",
+      "license": "MIT",
+      "path": "node_modules/media-typer",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "merge-descriptors",
+      "version": "2.0.0",
+      "license": "MIT",
+      "path": "node_modules/merge-descriptors",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "mime-db",
+      "version": "1.54.0",
+      "license": "MIT",
+      "path": "node_modules/mime-db",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "mime-types",
+      "version": "3.0.2",
+      "license": "MIT",
+      "path": "node_modules/mime-types",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "minimatch",
+      "version": "3.1.5",
+      "license": "ISC",
+      "path": "node_modules/minimatch",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "minimist",
+      "version": "1.2.8",
+      "license": "MIT",
+      "path": "node_modules/minimist",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "minipass",
+      "version": "7.1.3",
+      "license": "BlueOak-1.0.0",
+      "path": "node_modules/minipass",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "mkdirp",
+      "version": "1.0.4",
+      "license": "MIT",
+      "path": "node_modules/mkdirp",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "ms",
+      "version": "2.1.3",
+      "license": "MIT",
+      "path": "node_modules/ms",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "muggle-string",
+      "version": "0.4.1",
+      "license": "MIT",
+      "path": "node_modules/muggle-string",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "multer",
+      "version": "2.5.0",
+      "license": "MIT",
+      "path": "node_modules/multer",
+      "source": "Locked or installed package metadata; unchanged versions retain previous inventory declarations"
+    },
+    {
+      "name": "media-typer",
+      "version": "0.3.0",
+      "license": "MIT",
+      "path": "node_modules/multer/node_modules/media-typer",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "mime-db",
+      "version": "1.52.0",
+      "license": "MIT",
+      "path": "node_modules/multer/node_modules/mime-db",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "mime-types",
+      "version": "2.1.35",
+      "license": "MIT",
+      "path": "node_modules/multer/node_modules/mime-types",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "type-is",
+      "version": "1.6.18",
+      "license": "MIT",
+      "path": "node_modules/multer/node_modules/type-is",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "nanoid",
+      "version": "3.3.20",
+      "license": "MIT",
+      "path": "node_modules/nanoid",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "negotiator",
+      "version": "1.1.0",
+      "license": "MIT",
+      "path": "node_modules/negotiator",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "content-type",
+      "version": "2.1.0",
+      "license": "MIT",
+      "path": "node_modules/negotiator/node_modules/content-type",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "node-domexception",
+      "version": "1.0.0",
+      "license": "MIT",
+      "path": "node_modules/node-domexception",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "node-fetch",
+      "version": "3.3.2",
+      "license": "MIT",
+      "path": "node_modules/node-fetch",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "normalize-path",
+      "version": "3.0.0",
+      "license": "MIT",
+      "path": "node_modules/normalize-path",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "oauth4webapi",
+      "version": "3.8.8",
+      "license": "MIT",
+      "path": "node_modules/oauth4webapi",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "object-assign",
+      "version": "4.1.1",
+      "license": "MIT",
+      "path": "node_modules/object-assign",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "object-hash",
+      "version": "3.0.0",
+      "license": "MIT",
+      "path": "node_modules/object-hash",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "object-inspect",
+      "version": "1.13.4",
+      "license": "MIT",
+      "path": "node_modules/object-inspect",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "on-finished",
+      "version": "2.4.2",
+      "license": "MIT",
+      "path": "node_modules/on-finished",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "once",
+      "version": "1.4.0",
+      "license": "ISC",
+      "path": "node_modules/once",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "open",
+      "version": "11.0.4",
+      "license": "MIT",
+      "path": "node_modules/open",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "openid-client",
+      "version": "6.8.8",
+      "license": "MIT",
+      "path": "node_modules/openid-client",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "package-json-from-dist",
+      "version": "1.0.1",
+      "license": "BlueOak-1.0.0",
+      "path": "node_modules/package-json-from-dist",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "parseurl",
+      "version": "1.3.3",
+      "license": "MIT",
+      "path": "node_modules/parseurl",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "path-browserify",
+      "version": "1.0.1",
+      "license": "MIT",
+      "path": "node_modules/path-browserify",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "path-is-absolute",
+      "version": "1.0.1",
+      "license": "MIT",
+      "path": "node_modules/path-is-absolute",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "path-key",
+      "version": "3.1.1",
+      "license": "MIT",
+      "path": "node_modules/path-key",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "path-parse",
+      "version": "1.0.7",
+      "license": "MIT",
+      "path": "node_modules/path-parse",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "path-scurry",
+      "version": "1.11.1",
+      "license": "BlueOak-1.0.0",
+      "path": "node_modules/path-scurry",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "path-to-regexp",
+      "version": "8.4.2",
+      "license": "MIT",
+      "path": "node_modules/path-to-regexp",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "pg",
+      "version": "8.23.1",
+      "license": "MIT",
+      "path": "node_modules/pg",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "pg-boss",
+      "version": "11.1.2",
+      "license": "MIT",
+      "path": "node_modules/pg-boss",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "pg-cloudflare",
+      "version": "1.4.1",
+      "license": "MIT",
+      "path": "node_modules/pg-cloudflare",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "pg-connection-string",
+      "version": "2.14.1",
+      "license": "MIT",
+      "path": "node_modules/pg-connection-string",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "pg-int8",
+      "version": "1.0.1",
+      "license": "ISC",
+      "path": "node_modules/pg-int8",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "pg-pool",
+      "version": "3.14.0",
+      "license": "MIT",
+      "path": "node_modules/pg-pool",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "pg-protocol",
+      "version": "1.16.1",
+      "license": "MIT",
+      "path": "node_modules/pg-protocol",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "pg-types",
+      "version": "2.2.0",
+      "license": "MIT",
+      "path": "node_modules/pg-types",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "pgpass",
+      "version": "1.0.5",
+      "license": "MIT",
+      "path": "node_modules/pgpass",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "picocolors",
+      "version": "1.1.1",
+      "license": "ISC",
+      "path": "node_modules/picocolors",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "picomatch",
+      "version": "4.0.7",
+      "license": "MIT",
+      "path": "node_modules/picomatch",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "pkce-challenge",
+      "version": "5.0.1",
+      "license": "MIT",
+      "path": "node_modules/pkce-challenge",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "playwright",
+      "version": "1.64.1",
+      "license": "Apache-2.0",
+      "path": "node_modules/playwright",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "playwright-core",
+      "version": "1.64.1",
+      "license": "Apache-2.0",
+      "path": "node_modules/playwright-core",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "possible-typed-array-names",
+      "version": "1.1.0",
+      "license": "MIT",
+      "path": "node_modules/possible-typed-array-names",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "postcss",
+      "version": "8.5.31",
+      "license": "MIT",
+      "path": "node_modules/postcss",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "postgres-array",
+      "version": "2.0.0",
+      "license": "MIT",
+      "path": "node_modules/postgres-array",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "postgres-bytea",
+      "version": "1.0.1",
+      "license": "MIT",
+      "path": "node_modules/postgres-bytea",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "postgres-date",
+      "version": "1.0.7",
+      "license": "MIT",
+      "path": "node_modules/postgres-date",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "postgres-interval",
+      "version": "1.2.0",
+      "license": "MIT",
+      "path": "node_modules/postgres-interval",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "powershell-utils",
+      "version": "0.2.1",
+      "license": "MIT",
+      "path": "node_modules/powershell-utils",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "prettier",
+      "version": "3.6.2",
+      "license": "MIT",
+      "path": "node_modules/prettier",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "proto3-json-serializer",
+      "version": "4.1.0",
+      "license": "Apache-2.0",
+      "path": "node_modules/proto3-json-serializer",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "protobufjs",
+      "version": "7.6.6",
+      "license": "BSD-3-Clause",
+      "path": "node_modules/protobufjs",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "proxy-addr",
+      "version": "2.0.8",
+      "license": "MIT",
+      "path": "node_modules/proxy-addr",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "qs",
+      "version": "6.16.1",
+      "license": "BSD-3-Clause",
+      "path": "node_modules/qs",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "range-parser",
+      "version": "1.3.0",
+      "license": "MIT",
+      "path": "node_modules/range-parser",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "raw-body",
+      "version": "3.0.2",
+      "license": "MIT",
+      "path": "node_modules/raw-body",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "readable-stream",
+      "version": "3.6.2",
+      "license": "MIT",
+      "path": "node_modules/readable-stream",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "readdirp",
+      "version": "3.6.0",
+      "license": "MIT",
+      "path": "node_modules/readdirp",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "picomatch",
+      "version": "2.3.2",
+      "license": "MIT",
+      "path": "node_modules/readdirp/node_modules/picomatch",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "reflect-metadata",
+      "version": "0.2.2",
+      "license": "Apache-2.0",
+      "path": "node_modules/reflect-metadata",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "require-directory",
+      "version": "2.1.1",
+      "license": "MIT",
+      "path": "node_modules/require-directory",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "require-from-string",
+      "version": "2.0.2",
+      "license": "MIT",
+      "path": "node_modules/require-from-string",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "resolve",
+      "version": "1.22.13",
+      "license": "MIT",
+      "path": "node_modules/resolve",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "retry-request",
+      "version": "9.1.0",
+      "license": "MIT",
+      "path": "node_modules/retry-request",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "rimraf",
+      "version": "2.7.1",
+      "license": "ISC",
+      "path": "node_modules/rimraf",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "rollup",
+      "version": "4.65.0",
+      "license": "MIT",
+      "path": "node_modules/rollup",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "router",
+      "version": "2.2.0",
+      "license": "MIT",
+      "path": "node_modules/router",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "run-applescript",
+      "version": "7.1.0",
+      "license": "MIT",
+      "path": "node_modules/run-applescript",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "rxjs",
+      "version": "7.8.2",
+      "license": "Apache-2.0",
+      "path": "node_modules/rxjs",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "safe-buffer",
+      "version": "5.2.1",
+      "license": "MIT",
+      "path": "node_modules/safe-buffer",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "safer-buffer",
+      "version": "2.1.2",
+      "license": "MIT",
+      "path": "node_modules/safer-buffer",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "semver",
+      "version": "7.8.6",
+      "license": "ISC",
+      "path": "node_modules/semver",
+      "source": "Locked or installed package metadata; unchanged versions retain previous inventory declarations"
+    },
+    {
+      "name": "send",
+      "version": "1.2.1",
+      "license": "MIT",
+      "path": "node_modules/send",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "serialize-error",
+      "version": "8.1.0",
+      "license": "MIT",
+      "path": "node_modules/serialize-error",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "serve-static",
+      "version": "2.2.1",
+      "license": "MIT",
+      "path": "node_modules/serve-static",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "set-function-length",
+      "version": "1.2.2",
+      "license": "MIT",
+      "path": "node_modules/set-function-length",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "setprototypeof",
+      "version": "1.2.0",
+      "license": "ISC",
+      "path": "node_modules/setprototypeof",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "sha.js",
+      "version": "2.4.12",
+      "license": "(MIT AND BSD-3-Clause)",
+      "path": "node_modules/sha.js",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "shebang-command",
+      "version": "2.0.0",
+      "license": "MIT",
+      "path": "node_modules/shebang-command",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "shebang-regex",
+      "version": "3.0.0",
+      "license": "MIT",
+      "path": "node_modules/shebang-regex",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "shell-quote",
+      "version": "1.12.0",
+      "license": "MIT",
+      "path": "node_modules/shell-quote",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "side-channel",
+      "version": "1.1.1",
+      "license": "MIT",
+      "path": "node_modules/side-channel",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "side-channel-list",
+      "version": "1.0.1",
+      "license": "MIT",
+      "path": "node_modules/side-channel-list",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "side-channel-map",
+      "version": "1.0.1",
+      "license": "MIT",
+      "path": "node_modules/side-channel-map",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "side-channel-weakmap",
+      "version": "1.0.2",
+      "license": "MIT",
+      "path": "node_modules/side-channel-weakmap",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "signal-exit",
+      "version": "4.1.0",
+      "license": "ISC",
+      "path": "node_modules/signal-exit",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "source-map",
+      "version": "0.6.1",
+      "license": "BSD-3-Clause",
+      "path": "node_modules/source-map",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "source-map-js",
+      "version": "1.2.2",
+      "license": "BSD-3-Clause",
+      "path": "node_modules/source-map-js",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "source-map-support",
+      "version": "0.5.21",
+      "license": "MIT",
+      "path": "node_modules/source-map-support",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "split2",
+      "version": "4.2.0",
+      "license": "ISC",
+      "path": "node_modules/split2",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "sql-highlight",
+      "version": "6.1.0",
+      "license": "MIT",
+      "path": "node_modules/sql-highlight",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "statuses",
+      "version": "2.0.2",
+      "license": "MIT",
+      "path": "node_modules/statuses",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "stream-shift",
+      "version": "1.0.3",
+      "license": "MIT",
+      "path": "node_modules/stream-shift",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "streamsearch",
+      "version": "1.1.0",
+      "license": [
+        {
+          "type": "MIT",
+          "url": "http://github.com/mscdex/streamsearch/raw/master/LICENSE"
+        }
+      ],
+      "path": "node_modules/streamsearch",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "strict-event-emitter-types",
+      "version": "2.0.0",
+      "license": "ISC",
+      "path": "node_modules/strict-event-emitter-types",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "string_decoder",
+      "version": "1.3.0",
+      "license": "MIT",
+      "path": "node_modules/string_decoder",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "string-width",
+      "version": "4.2.3",
+      "license": "MIT",
+      "path": "node_modules/string-width",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "string-width-cjs",
+      "version": "4.2.3",
+      "license": "MIT",
+      "path": "node_modules/string-width-cjs",
+      "source": "Locked or installed package metadata; unchanged versions retain previous inventory declarations"
+    },
+    {
+      "name": "strip-ansi",
+      "version": "6.0.1",
+      "license": "MIT",
+      "path": "node_modules/strip-ansi",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "strip-ansi-cjs",
+      "version": "6.0.1",
+      "license": "MIT",
+      "path": "node_modules/strip-ansi-cjs",
+      "source": "Locked or installed package metadata; unchanged versions retain previous inventory declarations"
+    },
+    {
+      "name": "strip-bom",
+      "version": "3.0.0",
+      "license": "MIT",
+      "path": "node_modules/strip-bom",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "strip-json-comments",
+      "version": "2.0.1",
+      "license": "MIT",
+      "path": "node_modules/strip-json-comments",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "strtok3",
+      "version": "10.6.2",
+      "license": "MIT",
+      "path": "node_modules/strtok3",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "supports-color",
+      "version": "8.1.1",
+      "license": "MIT",
+      "path": "node_modules/supports-color",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "supports-preserve-symlinks-flag",
+      "version": "1.0.0",
+      "license": "MIT",
+      "path": "node_modules/supports-preserve-symlinks-flag",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "tinyglobby",
+      "version": "0.2.17",
+      "license": "MIT",
+      "path": "node_modules/tinyglobby",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "to-buffer",
+      "version": "1.2.2",
+      "license": "MIT",
+      "path": "node_modules/to-buffer",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "to-regex-range",
+      "version": "5.0.1",
+      "license": "MIT",
+      "path": "node_modules/to-regex-range",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "toidentifier",
+      "version": "1.0.1",
+      "license": "MIT",
+      "path": "node_modules/toidentifier",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "token-types",
+      "version": "6.1.2",
+      "license": "MIT",
+      "path": "node_modules/token-types",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "tree-kill",
+      "version": "1.2.2",
+      "license": "MIT",
+      "path": "node_modules/tree-kill",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "ts-node",
+      "version": "10.9.2",
+      "license": "MIT",
+      "path": "node_modules/ts-node",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "ts-node-dev",
+      "version": "2.0.0",
+      "license": "MIT",
+      "path": "node_modules/ts-node-dev",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "tsconfig",
+      "version": "7.0.0",
+      "license": "MIT",
+      "path": "node_modules/tsconfig",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "tslib",
+      "version": "2.8.1",
+      "license": "0BSD",
+      "path": "node_modules/tslib",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "type-fest",
+      "version": "0.20.2",
+      "license": "(MIT OR CC0-1.0)",
+      "path": "node_modules/type-fest",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "type-is",
+      "version": "2.1.0",
+      "license": "MIT",
+      "path": "node_modules/type-is",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "content-type",
+      "version": "2.1.0",
+      "license": "MIT",
+      "path": "node_modules/type-is/node_modules/content-type",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "typed-array-buffer",
+      "version": "1.0.3",
+      "license": "MIT",
+      "path": "node_modules/typed-array-buffer",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "typeorm",
+      "version": "0.3.31",
+      "license": "MIT",
+      "path": "node_modules/typeorm",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "brace-expansion",
+      "version": "2.1.7",
+      "license": "MIT",
+      "path": "node_modules/typeorm/node_modules/brace-expansion",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "glob",
+      "version": "10.5.0",
+      "license": "ISC",
+      "path": "node_modules/typeorm/node_modules/glob",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "minimatch",
+      "version": "9.0.9",
+      "license": "ISC",
+      "path": "node_modules/typeorm/node_modules/minimatch",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "yargs",
+      "version": "17.7.3",
+      "license": "MIT",
+      "path": "node_modules/typeorm/node_modules/yargs",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "typescript",
+      "version": "5.9.3",
+      "license": "Apache-2.0",
+      "path": "node_modules/typescript",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "uid",
+      "version": "2.0.2",
+      "license": "MIT",
+      "path": "node_modules/uid",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "uint8array-extras",
+      "version": "1.6.0",
+      "license": "MIT",
+      "path": "node_modules/uint8array-extras",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "undici",
+      "version": "7.30.1",
+      "license": "MIT",
+      "path": "node_modules/undici",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "undici-types",
+      "version": "6.21.0",
+      "license": "MIT",
+      "path": "node_modules/undici-types",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "unpipe",
+      "version": "1.0.0",
+      "license": "MIT",
+      "path": "node_modules/unpipe",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "util-deprecate",
+      "version": "1.0.2",
+      "license": "MIT",
+      "path": "node_modules/util-deprecate",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "uuid",
+      "version": "11.1.1",
+      "license": "MIT",
+      "path": "node_modules/uuid",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "v8-compile-cache-lib",
+      "version": "3.0.1",
+      "license": "MIT",
+      "path": "node_modules/v8-compile-cache-lib",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "validator",
+      "version": "13.15.35",
+      "license": "MIT",
+      "path": "node_modules/validator",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "vary",
+      "version": "1.1.2",
+      "license": "MIT",
+      "path": "node_modules/vary",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "vite",
+      "version": "7.3.7",
+      "license": "MIT",
+      "path": "node_modules/vite",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "vscode-uri",
+      "version": "3.2.0",
+      "license": "MIT",
+      "path": "node_modules/vscode-uri",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "vue",
+      "version": "3.5.44",
+      "license": "MIT",
+      "path": "node_modules/vue",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "vue-tsc",
+      "version": "3.3.13",
+      "license": "MIT",
+      "path": "node_modules/vue-tsc",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "web-streams-polyfill",
+      "version": "3.3.3",
+      "license": "MIT",
+      "path": "node_modules/web-streams-polyfill",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "which",
+      "version": "2.0.2",
+      "license": "ISC",
+      "path": "node_modules/which",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "which-typed-array",
+      "version": "1.1.24",
+      "license": "MIT",
+      "path": "node_modules/which-typed-array",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "wrap-ansi",
+      "version": "7.0.0",
+      "license": "MIT",
+      "path": "node_modules/wrap-ansi",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "wrap-ansi-cjs",
+      "version": "7.0.0",
+      "license": "MIT",
+      "path": "node_modules/wrap-ansi-cjs",
+      "source": "Locked or installed package metadata; unchanged versions retain previous inventory declarations"
+    },
+    {
+      "name": "wrappy",
+      "version": "1.0.2",
+      "license": "ISC",
+      "path": "node_modules/wrappy",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "wsl-utils",
+      "version": "1.0.1",
+      "license": "MIT",
+      "path": "node_modules/wsl-utils",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "xtend",
+      "version": "4.0.2",
+      "license": "MIT",
+      "path": "node_modules/xtend",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "y18n",
+      "version": "5.0.8",
+      "license": "ISC",
+      "path": "node_modules/y18n",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "yargs",
+      "version": "17.7.2",
+      "license": "MIT",
+      "path": "node_modules/yargs",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "yargs-parser",
+      "version": "21.1.1",
+      "license": "ISC",
+      "path": "node_modules/yargs-parser",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "yn",
+      "version": "3.1.1",
+      "license": "MIT",
+      "path": "node_modules/yn",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "zod",
+      "version": "4.6.7",
+      "license": "MIT",
+      "path": "node_modules/zod",
+      "source": "Installed package.json at locked version"
+    },
+    {
+      "name": "zod-to-json-schema",
+      "version": "3.25.2",
+      "license": "ISC",
+      "path": "node_modules/zod-to-json-schema",
+      "source": "Installed package.json at locked version"
+    }
+  ]
+}

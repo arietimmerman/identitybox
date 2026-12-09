@@ -1,0 +1,10 @@
+{
+  "id": "consistent-workspace-headings",
+  "date": "2026-11-18",
+  "version": "2026.11.18.3",
+  "title": "Workspace headings follow the navigation",
+  "summary": "Each workspace page now shows a small section label above its title. Identities and Workgroups both show Identity management, matching the sidebar. Titles use the same typography across personal work and administration, with sizing that adjusts on smaller screens.",
+  "image": "/screenshots/workspace-page-heading.png",
+  "imageAlt": "The Identity management label above the Identities title matches the expanded sidebar section.",
+  "imageCaption": "The Identities directory in a workspace populated with synthetic records."
+}

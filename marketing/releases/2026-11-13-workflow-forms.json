@@ -1,0 +1,13 @@
+{
+  "id": "visual-workflows-and-request-forms",
+  "date": "2026-11-13",
+  "version": "2026.11.13.2",
+  "title": "Ask the right questions before approving access",
+  "summary": "Give reviewers the context they need without taking the request outside the approval process. Build an access workflow on a visual canvas, place requester forms before or between reviews, and combine serial and parallel approvals. A project-access form can ask why access is needed, which team is involved and whether sensitive data is in scope. Use typed answers to decide whether an additional review runs, and insert earlier answers into reviewer instructions or notifications. Preview the requester experience and test example answers before saving. Existing requests retain their original workflow. Forms are completed by the original requester and belong to their workflow; tests simulate approval without granting access. Actual provisioning follows only after the required workflow steps finish.",
+  "image": "/screenshots/workflow-forms.png",
+  "imageAlt": "Visual access workflow with requester information and approval steps in a synthetic project-access example",
+  "imageCaption": "An authenticated John Doe example workspace with synthetic project questions and reviewers. Workflow configuration does not demonstrate completed provisioning.",
+  "commits": [
+    "36cb29e66a97c168d884e5e8c1f69260f265f9bc"
+  ]
+}

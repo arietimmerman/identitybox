@@ -1,0 +1,7 @@
+{
+  "id": "account-entitlements",
+  "date": "2026-11-17",
+  "version": "2026.11.17.4",
+  "title": "See the rights on each application account",
+  "summary": "Account details now lists the entitlements observed on that account, with search, pagination, privileged markers and links to entitlement details. Membership evidence stays visible for uncorrelated and inactive accounts and reflects collected observations rather than a live access check. This view is also available in the read-only public demo."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "enterprise-connectors",
+  "date": "2026-11-13",
+  "version": "2026.11.13.1",
+  "title": "Bring ten more business applications into access governance",
+  "summary": "Bring CRM, service management, collaboration and analytics access into the same governance workspace. The application catalog now includes Salesforce, ServiceNow, Box, Dropbox Business, Zendesk, Freshservice, Smartsheet, Cisco Webex, Snowflake and Tableau Cloud. Each has its own setup fields and documented account, entitlement and provisioning scope, so administrators can see what a connection supports before enabling it. Capabilities differ: Salesforce covers public groups rather than permission sets, Dropbox supports suspension, and Webex licenses are read-only. You will need the appropriate provider subscription, administrative permissions and credentials. Validate the connection in your own environment before enabling writes; provider behavior has been tested with simulated responses, not live customer tenants.",
+  "commits": [
+    "36cb29e66a97c168d884e5e8c1f69260f265f9bc"
+  ],
+  "image": "/screenshots/enterprise-connectors.png",
+  "imageAlt": "Salesforce connection setup showing instance URL, API version and credential configuration",
+  "imageCaption": "Salesforce setup in the authenticated John Doe example workspace. Provider details are synthetic; no external service is connected."
+}

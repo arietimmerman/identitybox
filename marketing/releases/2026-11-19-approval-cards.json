@@ -1,0 +1,7 @@
+{
+  "id": "approval-cards",
+  "date": "2026-11-19",
+  "version": "2026.11.19.1",
+  "title": "Review one access request at a time in chat",
+  "summary": "In a chat client that supports interactive Identitybox views, reviewers can see the requested access, recipient and requester together. Move between requests or confirm a decision with an optional comment. Ask for a person or access item in chat to narrow the queue."
+}

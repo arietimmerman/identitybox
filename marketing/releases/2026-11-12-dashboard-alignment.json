@@ -1,0 +1,7 @@
+{
+  "id": "dashboard-menu-alignment",
+  "date": "2026-11-12",
+  "version": "2026.11.12.2",
+  "title": "A tidier administration menu",
+  "summary": "Dashboard now aligns with the top-level administration headings. Indentation guides remain on grouped pages, making the menu hierarchy easier to scan."
+}

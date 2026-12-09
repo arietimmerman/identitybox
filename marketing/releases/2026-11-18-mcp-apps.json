@@ -1,0 +1,7 @@
+{
+  "id": "mcp-apps",
+  "date": "2026-11-18",
+  "version": "2026.11.18.5",
+  "title": "Review access and explore reports in your AI assistant",
+  "summary": "In assistants that support MCP Apps, reviewers can inspect an assigned request, approve or deny it, and keep or revoke access during certification. Administrators can open saved report tables and dashboard graphs using their existing workspace permissions."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "demo-account-activity",
+  "date": "2026-11-18",
+  "version": "2026.11.18.4",
+  "title": "Explore recent changes and unmatched accounts in a new demo",
+  "summary": "New demo tenants include recent hires and a dashboard with simulated changes from the past twelve hours. Explore six uncorrelated accounts across Workspace and Engineering Hub, including a project guest and a retired test runner, and inspect the groups they belong to.",
+  "image": "/screenshots/demo-project-guest.png",
+  "imageAlt": "Workspace guest account with an empty identity link and a Link identity button",
+  "imageCaption": "The fictional Atlas guest account is available for manual correlation in a new demo tenant."
+}

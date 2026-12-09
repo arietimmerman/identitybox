@@ -1,0 +1,39 @@
+name: Publish customer updates
+on:
+  push:
+    branches: [main]
+    paths: ['apps/**', 'marketing/releases/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: marketing-updates
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: ${{ vars.ENABLE_MARKETING_UPDATES == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node marketing/scripts/publish-updates.mjs
+      - name: Commit published feed
+        run: |
+          if ! git diff --quiet -- marketing/content/updates.json; then
+            git config user.name 'Identitybox updates'
+            git config user.email 'updates@users.noreply.github.com'
+            git add marketing/content/updates.json
+            git commit -m 'docs: publish customer product updates'
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: marketing-site
+          path: |
+            marketing/public/
+            marketing/content/updates.json
+          if-no-files-found: error

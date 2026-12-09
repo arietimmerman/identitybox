@@ -1,0 +1,10 @@
+---
+layout: false
+permalink: sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% for item in collections.all | sort(attribute='inputPath') %}{% if item.inputPath.endsWith('.md') %}<url><loc>{{ site.marketingOrigin }}{{ item.data.route }}</loc></url>
+{% endif %}{% endfor %}{% for connector in connectors %}<url><loc>{{ site.marketingOrigin }}/integrations/{{ connector.id }}</loc></url>
+{% endfor %}</urlset>

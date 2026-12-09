@@ -1,0 +1,7 @@
+{
+  "id": "manager-in-profile",
+  "date": "2026-11-17",
+  "version": "2026.11.17.5",
+  "title": "Manage reporting lines from the identity profile",
+  "summary": "Manager selection for person identities now appears in Profile alongside identity attributes. The separate Manager tab has been removed. Non-person identities keep their Ownership tab for accountable owners."
+}

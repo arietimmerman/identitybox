@@ -1,0 +1,500 @@
+---
+- name: Reconcile single-machine Identitybox deployment
+  hosts: all
+  become: true
+  vars:
+    reset_database: false
+    marketing_domain: ''
+    marketing_contact_to: ''
+    marketing_scaleway_dsn: ''
+    legacy_domain: ''
+    mail_mailer: ''
+    mail_from_address: ''
+    mail_from_name: Identitybox
+    scaleway_dsn: ''
+    manager_google_client_id: ''
+    manager_google_client_secret: ''
+    manager_github_client_id: ''
+    manager_github_client_secret: ''
+    services:
+      - { name: api, command: apps/api/dist/main.js, high: 320, max: 384 }
+      - { name: worker, command: apps/api/dist/worker.js, high: 320, max: 384 }
+      - { name: runner, command: apps/transform-runner/server.mjs, high: 128, max: 160 }
+  tasks:
+    - name: Include marketing service when configured
+      ansible.builtin.set_fact:
+        services: "{{ services + [{'name': 'marketing', 'command': 'marketing/server.mjs', 'high': 96, 'max': 128}] }}"
+      when: marketing_domain | length > 0
+    - name: Validate deployment inputs
+      tags: [bootstrap]
+      ansible.builtin.assert:
+        that:
+          - ansible_distribution == 'Ubuntu'
+          - ansible_distribution_version == '24.04'
+          - domain is match('^[a-zA-Z0-9][a-zA-Z0-9.-]+$')
+          - marketing_domain == '' or marketing_domain is match('^[a-zA-Z0-9][a-zA-Z0-9.-]+$')
+          - marketing_domain == '' or marketing_contact_to is match('^[^@\s]+@[^@\s]+\.[^@\s]+$')
+          - marketing_domain == '' or marketing_scaleway_dsn | length > 0
+          - marketing_domain == '' or mail_from_address | length > 0
+          - marketing_domain != domain
+          - legacy_domain == '' or legacy_domain is match('^[a-zA-Z0-9][a-zA-Z0-9.-]+$')
+          - legacy_domain != domain
+          - legacy_domain == '' or legacy_domain != marketing_domain
+          - legacy_domain == '' or legacy_domain != 'www.' ~ marketing_domain
+          - release_id is match('^[0-9a-f]{40}$')
+    - name: Install base packages
+      tags: [bootstrap]
+      ansible.builtin.apt:
+        name: [ca-certificates, curl, gnupg, postgresql, docker.io, caddy, python3-psycopg2, logrotate]
+        update_cache: true
+        cache_valid_time: 3600
+    - name: Install repository signing keys
+      tags: [bootstrap]
+      ansible.builtin.get_url:
+        url: '{{ item.url }}'
+        dest: '{{ item.dest }}'
+        mode: '0644'
+      loop:
+        - { url: 'https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key', dest: /etc/apt/keyrings/nodesource.asc }
+        - { url: 'https://gvisor.dev/archive.key', dest: /etc/apt/keyrings/gvisor.asc }
+    - name: Configure signed package repositories
+      tags: [bootstrap]
+      ansible.builtin.copy:
+        dest: '/etc/apt/sources.list.d/{{ item.name }}.list'
+        content: "{{ item.line }}\n"
+        mode: '0644'
+      loop:
+        - name: nodesource
+          line: 'deb [arch=amd64 signed-by=/etc/apt/keyrings/nodesource.asc] https://deb.nodesource.com/node_24.x nodistro main'
+        - name: gvisor
+          line: 'deb [arch=amd64 signed-by=/etc/apt/keyrings/gvisor.asc] https://storage.googleapis.com/gvisor/releases release main'
+    - name: Install Node and real gVisor runtime
+      tags: [bootstrap]
+      ansible.builtin.apt:
+        name: [nodejs, runsc]
+        update_cache: true
+    - name: Configure Docker (dedicated host)
+      tags: [bootstrap]
+      ansible.builtin.copy:
+        dest: /etc/docker/daemon.json
+        content: '{"runtimes":{"runsc":{"path":"/usr/bin/runsc","runtimeArgs":["--platform=systrap"]}},"log-driver":"local","log-opts":{"max-size":"10m","max-file":"2"}}'
+        mode: '0644'
+      register: docker_config
+    - name: Start Docker and apply configuration changes
+      tags: [bootstrap]
+      ansible.builtin.systemd_service:
+        name: docker
+        enabled: true
+        state: "{{ 'restarted' if docker_config.changed else 'started' }}"
+    - name: Create service users
+      tags: [bootstrap]
+      ansible.builtin.user:
+        name: '{{ item }}'
+        system: true
+        create_home: false
+        shell: /usr/sbin/nologin
+        groups: "{{ 'docker' if item == 'identitybox-runner' else omit }}"
+      loop: [identitybox, identitybox-runner, identitybox-marketing]
+    - name: Create persistent private marketing inquiry directory
+      ansible.builtin.file:
+        path: /var/lib/identitybox-marketing
+        state: directory
+        owner: identitybox-marketing
+        mode: '0700'
+      when: marketing_domain | length > 0
+    - name: Create deployment directories
+      tags: [bootstrap]
+      ansible.builtin.file:
+        path: '{{ item.path }}'
+        state: directory
+        owner: '{{ item.owner | default("root") }}'
+        mode: '{{ item.mode }}'
+      loop:
+        - { path: /etc/identitybox, mode: '0700' }
+        - { path: /etc/systemd/journald.conf.d, mode: '0755' }
+        - { path: /opt/identitybox/releases, mode: '0755' }
+        - { path: /var/backups/identitybox, mode: '0700' }
+        - { path: /var/log/identitybox, mode: '0750', owner: identitybox }
+    - name: Restore persistent secrets from GitHub on a new host
+      tags: [bootstrap]
+      ansible.builtin.copy:
+        content: '{{ runtime_secrets | to_json }}'
+        dest: /etc/identitybox/secrets.json
+        mode: '0600'
+        force: false
+      when: runtime_secrets is defined and runtime_secrets | length > 0
+      no_log: true
+    - name: Generate persistent secrets once
+      tags: [bootstrap]
+      ansible.builtin.shell: |
+        umask 077
+        python3 - <<'PY'
+        import secrets, json, base64
+        values = {k: secrets.token_hex(32) for k in ['app', 'worker', 'admin', 'runner']}
+        values['encryption'] = base64.b64encode(secrets.token_bytes(32)).decode()
+        with open('/etc/identitybox/secrets.json', 'x') as f: json.dump(values, f)
+        PY
+      args:
+        creates: /etc/identitybox/secrets.json
+      no_log: true
+    - name: Ensure persistent workload federation signing key
+      tags: [bootstrap]
+      ansible.builtin.script:
+        cmd: ensure-workload-key.cjs /etc/identitybox/secrets.json
+        executable: /usr/bin/node
+      register: workload_key
+      changed_when: "'created' in workload_key.stdout"
+      no_log: true
+    - name: Read persistent secrets
+      tags: [bootstrap]
+      ansible.builtin.slurp:
+        src: /etc/identitybox/secrets.json
+      register: secret_file
+      no_log: true
+    - name: Load secrets
+      tags: [bootstrap]
+      ansible.builtin.set_fact:
+        secrets: '{{ secret_file.content | b64decode | from_json }}'
+      no_log: true
+    - name: Tune PostgreSQL for 2 GB host
+      tags: [bootstrap]
+      ansible.builtin.copy:
+        dest: /etc/postgresql/16/main/conf.d/identitybox.conf
+        mode: '0644'
+        content: |
+          listen_addresses = '127.0.0.1'
+          shared_buffers = '128MB'
+          effective_cache_size = '512MB'
+          work_mem = '2MB'
+          maintenance_work_mem = '64MB'
+          max_connections = 60
+          max_parallel_workers_per_gather = 0
+          jit = off
+      register: pg_config
+    - name: Start PostgreSQL and apply tuning
+      tags: [bootstrap]
+      ansible.builtin.systemd_service:
+        name: postgresql
+        enabled: true
+        state: "{{ 'restarted' if pg_config.changed else 'started' }}"
+    - name: Reconcile database roles and database
+      tags: [bootstrap]
+      become_user: postgres
+      ansible.builtin.shell: |
+        psql -v ON_ERROR_STOP=1 <<'SQL'
+        SELECT 'CREATE ROLE identitybox_admin LOGIN' WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname='identitybox_admin') \gexec
+        SELECT 'CREATE ROLE identitybox_app LOGIN' WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname='identitybox_app') \gexec
+        SELECT 'CREATE ROLE identitybox_worker LOGIN' WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname='identitybox_worker') \gexec
+        ALTER ROLE identitybox_admin SUPERUSER PASSWORD '{{ secrets.admin }}';
+        ALTER ROLE identitybox_app NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD '{{ secrets.app }}';
+        ALTER ROLE identitybox_worker NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD '{{ secrets.worker }}';
+        SELECT 'CREATE DATABASE identitybox OWNER identitybox_admin' WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname='identitybox') \gexec
+        \connect identitybox
+        REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+        GRANT USAGE ON SCHEMA public TO identitybox_app;
+        CREATE SCHEMA IF NOT EXISTS identitybox_jobs AUTHORIZATION identitybox_worker;
+        SQL
+      changed_when: false
+      no_log: true
+    - name: Rotate application error logs
+      tags: [bootstrap]
+      ansible.builtin.copy:
+        dest: /etc/logrotate.d/identitybox
+        mode: '0644'
+        content: |
+          /var/log/identitybox/*.log {
+            daily
+            rotate 7
+            size 10M
+            compress
+            missingok
+            notifempty
+            copytruncate
+            su identitybox identitybox
+          }
+    - name: Bound system journal disk usage
+      tags: [bootstrap]
+      ansible.builtin.copy:
+        dest: /etc/systemd/journald.conf.d/identitybox.conf
+        mode: '0644'
+        content: "[Journal]\nSystemMaxUse=100M\nRuntimeMaxUse=32M\n"
+      register: journal_config
+    - name: Apply journal limits
+      tags: [bootstrap]
+      ansible.builtin.systemd_service:
+        name: systemd-journald
+        state: restarted
+      when: journal_config.changed
+    - name: Allocate emergency swap once
+      tags: [bootstrap]
+      ansible.builtin.command: fallocate -l 2G /swapfile
+      args:
+        creates: /swapfile
+      register: swap
+    - name: Protect swap
+      tags: [bootstrap]
+      ansible.builtin.file: { path: /swapfile, mode: '0600' }
+    - name: Format new swap
+      tags: [bootstrap]
+      ansible.builtin.command: mkswap /swapfile
+      when: swap.changed
+    - name: Persist swap
+      tags: [bootstrap]
+      ansible.builtin.lineinfile:
+        path: /etc/fstab
+        line: /swapfile none swap sw 0 0
+    - name: Enable configured swap
+      tags: [bootstrap]
+      ansible.builtin.command: swapon -a
+      changed_when: false
+    - name: Favor RAM over swap
+      tags: [bootstrap]
+      ansible.builtin.copy:
+        dest: /etc/sysctl.d/90-identitybox.conf
+        content: "vm.swappiness=10\n"
+        mode: '0644'
+    - name: Apply swappiness
+      tags: [bootstrap]
+      ansible.builtin.command: sysctl -w vm.swappiness=10
+      changed_when: false
+    - name: Install disk headroom safeguards
+      tags: [disk_guard]
+      block:
+        - name: Create private disk reserve directory
+          ansible.builtin.file:
+            path: /var/lib/identitybox-disk-guard
+            state: directory
+            mode: '0700'
+        - name: Install disk guard
+          ansible.builtin.copy:
+            src: files/disk-guard
+            dest: /usr/local/sbin/identitybox-disk-guard
+            mode: '0755'
+        - name: Create PostgreSQL cluster service override directory
+          ansible.builtin.file:
+            path: /etc/systemd/system/postgresql@16-main.service.d
+            state: directory
+            mode: '0755'
+        - name: Retry PostgreSQL after an unexpected cluster failure
+          ansible.builtin.copy:
+            dest: /etc/systemd/system/postgresql@16-main.service.d/recovery.conf
+            mode: '0644'
+            content: |
+              [Service]
+              Restart=on-failure
+              RestartSec=60s
+        - name: Install disk guard service
+          ansible.builtin.copy:
+            dest: /etc/systemd/system/identitybox-disk-guard.service
+            mode: '0644'
+            content: |
+              [Unit]
+              Description=Check Identitybox disk headroom
+              [Service]
+              Type=oneshot
+              UMask=0077
+              ExecStart=/usr/local/sbin/identitybox-disk-guard monitor
+        - name: Install disk guard timer
+          ansible.builtin.copy:
+            dest: /etc/systemd/system/identitybox-disk-guard.timer
+            mode: '0644'
+            content: |
+              [Unit]
+              Description=Monitor free space on the Identitybox host
+              [Timer]
+              OnBootSec=1min
+              OnUnitInactiveSec=1min
+              AccuracySec=5s
+              [Install]
+              WantedBy=timers.target
+        - name: Enable disk monitoring
+          ansible.builtin.systemd_service:
+            name: identitybox-disk-guard.timer
+            state: started
+            enabled: true
+            daemon_reload: true
+        - name: Check reserve before deployment
+          ansible.builtin.systemd_service:
+            name: identitybox-disk-guard.service
+            state: started
+    - name: Check free space before extracting the release or stopping services
+      ansible.builtin.command: /usr/local/sbin/identitybox-disk-guard deploy
+      changed_when: false
+    - name: Extract immutable release built by CI
+      ansible.builtin.unarchive:
+        src: '{{ artifact }}'
+        dest: /opt/identitybox/releases
+        creates: '/opt/identitybox/releases/{{ release_id }}/package.json'
+    - name: Share identical application and dependency files across immutable releases
+      ansible.builtin.shell: |
+        nice -n 15 ionice -c 3 hardlink --ignore-time --respect-name --respect-xattrs --minimum-size 1KiB /opt/identitybox/releases/*/node_modules /opt/identitybox/releases/*/apps
+      changed_when: false
+    - name: Install systemd units
+      ansible.builtin.template:
+        src: service.j2
+        dest: '/etc/systemd/system/identitybox-{{ item.name }}.service'
+        mode: '0644'
+      loop: '{{ services }}'
+    - name: Load sandbox image built by CI
+      ansible.builtin.command: 'docker load -i /opt/identitybox/releases/{{ release_id }}/sandbox.tar'
+      changed_when: true
+    - name: Write restricted per-service environment
+      ansible.builtin.template:
+        src: runtime.env.j2
+        dest: '/etc/identitybox/{{ item.name }}.env'
+        mode: '0600'
+      loop: '{{ services }}'
+      no_log: true
+    - name: Configure TLS and static serving
+      ansible.builtin.template:
+        src: Caddyfile.j2
+        dest: /etc/caddy/Caddyfile
+        mode: '0644'
+    - name: Validate Caddy configuration
+      ansible.builtin.command: caddy validate --config /etc/caddy/Caddyfile
+      changed_when: false
+    - name: Check headroom for the database backup before stopping services
+      become_user: postgres
+      ansible.builtin.shell: |
+        set -eu
+        available=$(df -B1 --output=avail /var/backups | tail -1)
+        db_bytes=$(psql -XAt -v ON_ERROR_STOP=1 -d identitybox -c 'SELECT pg_database_size(current_database())')
+        test "$available" -ge "$((db_bytes + 1073741824))" || {
+          echo "Insufficient disk space for the database backup and 1 GiB of working space" >&2
+          exit 1
+        }
+      changed_when: false
+    - name: Stop previous services before migration
+      ansible.builtin.systemd_service:
+        name: 'identitybox-{{ item.name }}'
+        state: stopped
+        daemon_reload: true
+      loop: '{{ services }}'
+    - name: Publish the pre-migration backup only after pg_dump and catalog verification succeed
+      ansible.builtin.shell: |
+        set -eu
+        umask 077
+        backup='/var/backups/identitybox/{{ release_id }}.dump'
+        temp=$(mktemp "$backup.XXXXXX")
+        trap 'rm -f "$temp"' EXIT
+        runuser -u postgres -- pg_dump -Fc identitybox > "$temp"
+        pg_restore --list "$temp" > /dev/null
+        mv "$temp" "$backup"
+      args:
+        creates: '/var/backups/identitybox/{{ release_id }}.dump'
+    - name: Verify backup before explicitly requested database reset
+      ansible.builtin.command: 'pg_restore --list /var/backups/identitybox/{{ release_id }}.dump'
+      changed_when: false
+      when: reset_database | bool
+    - name: Replace database only when explicitly requested
+      become_user: postgres
+      ansible.builtin.shell: |
+        set -eu
+        dropdb --force identitybox
+        createdb --owner=identitybox_admin identitybox
+        psql -v ON_ERROR_STOP=1 -d identitybox <<'SQL'
+        REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+        GRANT USAGE ON SCHEMA public TO identitybox_app;
+        CREATE SCHEMA identitybox_jobs AUTHORIZATION identitybox_worker;
+        SQL
+      when: reset_database | bool
+    - name: Apply migrations using compiled CLI
+      ansible.builtin.command: /usr/bin/node apps/api/dist/cli.js migrate
+      args:
+        chdir: '/opt/identitybox/releases/{{ release_id }}'
+      environment:
+        ADMIN_DATABASE_URL: 'postgres://identitybox_admin:{{ secrets.admin }}@127.0.0.1/identitybox'
+        NODE_OPTIONS: --max-old-space-size=256
+      register: migration
+      changed_when: "'Applied 0 migration(s).' not in migration.stdout"
+      no_log: true
+    - name: Grant queue dispatcher its explicit cross-tenant claim function
+      become_user: postgres
+      ansible.builtin.command:
+        argv:
+          - psql
+          - -v
+          - ON_ERROR_STOP=1
+          - -d
+          - identitybox
+          - -c
+          - GRANT USAGE ON SCHEMA public TO identitybox_worker; GRANT EXECUTE ON FUNCTION claim_due_scheduled_tasks() TO identitybox_worker;
+      changed_when: false
+    - name: Initialize or migrate durable queue schema with temporary database CREATE
+      block:
+        - name: Allow queue schema bootstrap
+          become_user: postgres
+          ansible.builtin.command: psql -v ON_ERROR_STOP=1 -d identitybox -c 'GRANT CREATE ON DATABASE identitybox TO identitybox_worker'
+          changed_when: false
+        - name: Initialize queue structures as their unprivileged owner
+          ansible.builtin.command:
+            argv:
+              - /usr/bin/node
+              - -e
+              - "const PgBoss = require('pg-boss'); const boss = new PgBoss({connectionString:process.env.WORKER_DATABASE_URL,schema:'identitybox_jobs',max:2}); boss.on('error',()=>{}); (async()=>{try {await boss.start();} finally {await boss.stop();}})().catch(()=>{console.error('Queue schema initialization failed');process.exitCode=1;});"
+          args:
+            chdir: '/opt/identitybox/releases/{{ release_id }}'
+          environment:
+            WORKER_DATABASE_URL: 'postgres://identitybox_worker:{{ secrets.worker }}@127.0.0.1/identitybox'
+          no_log: true
+          changed_when: false
+      always:
+        - name: Revoke queue database CREATE after bootstrap
+          become_user: postgres
+          ansible.builtin.command: psql -v ON_ERROR_STOP=1 -d identitybox -c 'REVOKE CREATE ON DATABASE identitybox FROM identitybox_worker'
+          changed_when: false
+    - name: Switch active release
+      ansible.builtin.file:
+        src: '/opt/identitybox/releases/{{ release_id }}'
+        dest: /opt/identitybox/current
+        state: link
+    - name: Start release services
+      ansible.builtin.systemd_service:
+        name: 'identitybox-{{ item.name }}'
+        state: restarted
+        enabled: true
+      loop: '{{ services | reverse | list }}'
+    - name: Reload web server without interrupting connections
+      ansible.builtin.systemd_service:
+        name: caddy
+        state: reloaded
+        enabled: true
+    - name: Check authenticated runner readiness (includes isolation preflight)
+      ansible.builtin.uri:
+        url: http://127.0.0.1:4010/health
+        headers:
+          Authorization: 'Bearer {{ secrets.runner }}'
+      register: runner_health
+      retries: 12
+      delay: 5
+      until: runner_health.status == 200
+      no_log: true
+    - name: Check API socket
+      ansible.builtin.wait_for:
+        host: 127.0.0.1
+        port: 3000
+        timeout: 60
+    - name: Check marketing server readiness
+      ansible.builtin.uri:
+        url: http://127.0.0.1:3090/health
+        status_code: 200
+      register: marketing_health
+      retries: 12
+      delay: 5
+      until: marketing_health.status == 200
+      when: marketing_domain | length > 0
+    - name: Verify service processes remain active
+      ansible.builtin.command: 'systemctl is-active identitybox-{{ item.name }}'
+      loop: '{{ services }}'
+      changed_when: false
+
+    - name: Check workload federation discovery and signing key publication
+      ansible.builtin.uri:
+        url: 'http://127.0.0.1:3000/auth/workload/{{ item }}'
+        return_content: true
+        status_code: 200
+      loop: ['.well-known/openid-configuration', 'jwks']
+      register: workload_health
+      retries: 12
+      delay: 5
+      until: workload_health.status == 200

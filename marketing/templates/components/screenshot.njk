@@ -1,0 +1,8 @@
+{% macro screenshot(name, title, caption="Synthetic example workspace") %}
+<figure class="product-shot">
+<a class="shot-link" href="/screenshots/{{ name }}.png" aria-label="View full-size screenshot of {{ title }}">
+<img src="/screenshots/{{ name }}.png" alt="{{ title }}" width="{{ 1202 if '-detail' in name else 1440 }}" height="{{ 586 if name == 'certification-campaigns-detail' else (933 if '-detail' in name else 1000) }}" loading="lazy">
+</a>
+<figcaption><strong>{{ title }}</strong><span>{{ caption }} · <a href="/screenshots/{{ name }}.png">View full size</a></span></figcaption>
+</figure>
+{% endmacro %}

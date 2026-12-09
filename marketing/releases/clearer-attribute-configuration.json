@@ -1,0 +1,14 @@
+{
+  "id": "clearer-attribute-configuration",
+  "date": "2026-10-29",
+  "title": "Keep identity details flowing to the right places",
+  "summary": "Configure where identity attributes come from and where updates should go with clearer source and target controls. Attribute synchronization is managed separately from provisioning update policies, making it easier to understand how details such as names and contact information are maintained.",
+  "commits": [
+    "78dfe7c",
+    "bf076ad"
+  ],
+  "image": "/screenshots/identity-configuration.png",
+  "imageAlt": "Identity configuration with example attributes and source and target counts",
+  "imageCaption": "Identity attributes with populated source and target mappings in the local example workspace, signed in as John Doe.",
+  "version": "2026.10.29.1"
+}

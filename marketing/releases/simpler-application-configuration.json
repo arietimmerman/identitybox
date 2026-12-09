@@ -1,0 +1,10 @@
+{
+  "id": "simpler-application-configuration",
+  "date": "2026-10-29",
+  "title": "Less setup for straightforward applications",
+  "summary": "Applications with a single account type now have simpler configuration screens. Identitybox reduces unnecessary account-type choices across application setup, mappings and provisioning so administrators can focus on the settings that matter.",
+  "commits": [
+    "297fb92"
+  ],
+  "version": "2026.10.29.3"
+}

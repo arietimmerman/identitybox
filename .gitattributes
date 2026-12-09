@@ -1,0 +1,14 @@
+# Keep text files consistent across development platforms.
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.ico binary
+# Defence in depth for git archive; never add private material in the first place.
+.local/** export-ignore
+private/** export-ignore
+notes/** export-ignore
+scratch/** export-ignore
+exports/** export-ignore
+artifacts/** export-ignore
+.env export-ignore
+marketing/data/** export-ignore

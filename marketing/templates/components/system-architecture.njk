@@ -1,0 +1,40 @@
+<figure class="architecture">
+<figcaption><span>01 / SYSTEM CONTEXT</span><strong>A connected governance architecture</strong>
+</figcaption>
+<div class="arch-sources">
+<div><b>Authoritative sources</b><small>HR records · identity attributes</small>
+</div>
+<div><b>Connected applications</b><small>Accounts · entitlements · memberships</small>
+</div>
+<div><b>People</b><small>Employees · approvers · administrators</small>
+</div>
+</div>
+<div class="arch-connector">↓ <span>Import and correlate inventory · Submit requests and decisions</span> ↓
+</div>
+<div class="arch-boundary"><span class="boundary-label">IDENTITYBOX · TENANT CONTEXT & SERVER-SIDE PERMISSIONS</span>
+<div class="arch-services">
+<div><b>Identity & inventory</b><small>Mappings, correlation and ownership</small>
+</div>
+<div><b>Policy & decisions</b><small>Roles, requests and certifications</small>
+</div>
+<div><b>Execution & evidence</b><small>Fulfillment, histories and reporting</small>
+</div>
+</div>
+<div class="arch-connector">↕ <span>Durable state and background work</span>
+</div>
+<div class="arch-store"><b>PostgreSQL</b><span>Tenant-scoped records · Row-level security · Durable job queue</span>
+</div>
+</div>
+<div class="arch-connector">↓ <span>Configured operations, with tracked results</span> ↓
+</div>
+<div class="arch-sources">
+<div><b>Application connectors</b><small>Read inventory and execute supported writes</small>
+</div>
+<div><b>Manual fulfillment</b><small>Assigned work for operations that need people</small>
+</div>
+<div><b>Isolated transforms</b><small>Separate runtime for customer JavaScript</small>
+</div>
+</div>
+<p class="diagram-footnote">Logical architecture. Connections and execution capabilities depend on configuration; this is not a deployment topology.
+</p>
+</figure>

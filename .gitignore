@@ -1,0 +1,65 @@
+# Dependencies and generated output
+node_modules/
+dist/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+.vite/
+.cache/
+
+# Local configuration and credentials (keep the setup template)
+.env
+.env.*
+!.env.example
+.aws/
+.agents/
+.codex/
+*.key
+*.p12
+*.pfx
+
+# Runtime logs and temporary files
+logs/
+*.log
+*.pid
+*.pid.lock
+tmp/
+temp/
+test-results/
+playwright-report/
+
+# Personal editor and operating-system files
+.idea/
+.vscode/*
+!.vscode/tasks.json
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Private operational state, publication audits and personal scratch material
+.local/
+private/
+notes/
+scratch/
+exports/
+artifacts/
+*.pem
+id_rsa*
+id_ed25519*
+known_hosts
+inventory.ini
+deploy-vars.json
+resources.json
+cloud-init.json
+cloud-init.yaml
+*.tfstate*
+*.tfplan
+*.tfvars
+*.dump
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.bak
