@@ -320,8 +320,12 @@ test(
       const approvals = await call(ownerConnection.client, 'read_api', {
         path: '/api/v1/access-requests/approvals',
       });
-      const pending = approvals.body[0];
+      const queue = await call(ownerConnection.client, 'show_approvals', {});
+      // Seeded approvals share a timestamp. Select a visible item rather than assuming
+      // the unpaged legacy endpoint uses the queue's ID tie-break and first-page order.
+      const pending = queue.data.items[0];
       assert.ok(pending);
+      assert.ok(approvals.body.some((item: { id: string }) => item.id === pending.id));
       const id = pending.id;
       await call(ownerConnection.client, 'read_api', {
         path: `/api/v1/access-requests/approvals/${id}`,
@@ -329,7 +333,6 @@ test(
       await call(ownerConnection.client, 'read_api', {
         path: `/api/v1/access-requests/approvals/${id}/role`,
       });
-      const queue = await call(ownerConnection.client, 'show_approvals', {});
       assert.ok(queue.data.items.some((item: { id: string }) => item.id === id));
       const forbiddenDashboard = await employeeConnection.client.callTool({
         name: 'show_dashboard',

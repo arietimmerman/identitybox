@@ -7,6 +7,13 @@
     "summary": "Explore Identitybox through a more focused front page and a compact header with search close at hand. Search results show page context and highlight matching words. Use Ctrl+K or Command+K to focus search, arrow keys to move through results, and Escape to close them. Website search still runs in your browser and requires JavaScript."
   },
   {
+    "id": "twenty-enterprise-connectors",
+    "date": "2026-12-09",
+    "version": "2026.12.09.2",
+    "title": "Connect 20 more enterprise systems",
+    "summary": "Administrators can configure Adobe, AWS IAM, Bitwarden, Cisco Duo, Cisco Meraki, Databricks, DocuSign, Elasticsearch, Grafana, Jamf Pro, JumpCloud, Keeper, Lucid, monday.com, MongoDB Atlas, New Relic, OneLogin, PagerDuty, PingOne and Splunk Enterprise connections. Import the supported account and access inventory and automate the operations listed for each connector. Provider subscriptions, administrative permissions and setup are required. Coverage varies by product; these connections do not expose permanent account deletion, password issuance or vault contents. Validate each connection in your provider environment before enabling automation."
+  },
+  {
     "id": "website-search",
     "date": "2026-12-09",
     "version": "2026.12.09.1",

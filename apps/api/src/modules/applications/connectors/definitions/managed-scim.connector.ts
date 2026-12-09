@@ -15,6 +15,8 @@ import { patchSchema, userSchema, validId } from './scim/protocol';
 import type { ConnectorManifest, SettingsConfig } from './types';
 
 export type ScimBehavior = {
+  /** Optional provider policy, enforced after expanding mapped account paths. */
+  blockedAccountAttributes?: readonly string[];
   cursorPagination?: boolean;
   /** Some providers expose a page-local lower bound rather than a stable total. */
   movingTotal?: boolean;
@@ -262,6 +264,10 @@ export abstract class ManagedScimConnector extends PresetScimConnector {
     if (!object(command.attributes))
       throw new BadRequestException('Account attributes must be an object');
     command = { ...command, attributes: expandAccountMappings(command.attributes) };
+    if (
+      this.behavior.blockedAccountAttributes?.some((key) => Object.hasOwn(command.attributes, key))
+    )
+      throw new BadRequestException('This connector does not provision credential attributes');
     const { action, externalId, entitlementId } = command;
     let path = action === 'create' ? 'Users' : `Users/${encodedId(externalId)}`;
     let method = action === 'create' ? 'POST' : action === 'delete' ? 'DELETE' : 'PATCH';

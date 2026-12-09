@@ -1,3 +1,23 @@
+import { manifest as adobeManifest } from './adobe/manifest';
+import { manifest as aws_iamManifest } from './aws-iam/manifest';
+import { manifest as bitwardenManifest } from './bitwarden/manifest';
+import { manifest as duoManifest } from './duo/manifest';
+import { manifest as merakiManifest } from './meraki/manifest';
+import { manifest as databricksManifest } from './databricks/manifest';
+import { manifest as docusignManifest } from './docusign/manifest';
+import { manifest as elasticsearchManifest } from './elasticsearch/manifest';
+import { manifest as grafanaManifest } from './grafana/manifest';
+import { manifest as jamf_proManifest } from './jamf-pro/manifest';
+import { manifest as jumpcloudManifest } from './jumpcloud/manifest';
+import { manifest as keeperManifest } from './keeper/manifest';
+import { manifest as lucidManifest } from './lucid/manifest';
+import { manifest as mondayManifest } from './monday/manifest';
+import { manifest as mongodb_atlasManifest } from './mongodb-atlas/manifest';
+import { manifest as new_relicManifest } from './new-relic/manifest';
+import { manifest as oneloginManifest } from './onelogin/manifest';
+import { manifest as pagerdutyManifest } from './pagerduty/manifest';
+import { manifest as pingoneManifest } from './pingone/manifest';
+import { manifest as splunkManifest } from './splunk/manifest';
 import { manifest as SalesforceConnectorManifest } from './salesforce/manifest';
 import { manifest as ServiceNowConnectorManifest } from './servicenow/manifest';
 import { manifest as BoxConnectorManifest } from './box/manifest';
@@ -33,6 +53,27 @@ import { manifest as atlassian } from './atlassian/manifest';
 import { manifest as slack } from './slack/manifest';
 import type { SettingsConfig, ConnectorManifest } from './types';
 export const settingsConnectorManifests = [
+  adobeManifest,
+  aws_iamManifest,
+  bitwardenManifest,
+  duoManifest,
+  merakiManifest,
+  databricksManifest,
+  docusignManifest,
+  elasticsearchManifest,
+  grafanaManifest,
+  jamf_proManifest,
+  jumpcloudManifest,
+  keeperManifest,
+  lucidManifest,
+  mondayManifest,
+  mongodb_atlasManifest,
+  new_relicManifest,
+  oneloginManifest,
+  pagerdutyManifest,
+  pingoneManifest,
+  splunkManifest,
+
   SalesforceConnectorManifest,
   ServiceNowConnectorManifest,
   BoxConnectorManifest,

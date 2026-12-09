@@ -15,13 +15,13 @@ test('connector browsing supports pagination, filtering, reloads and no-script d
   await page.locator('.connector-controls').waitFor();
   assert.equal(await visible.count(),8);
   const found=new Set();
-  for(let n=1;n<=4;n++){
+  for(let n=1;n<=7;n++){
    for(const href of await visible.evaluateAll(cards=>cards.map(c=>c.getAttribute('href'))))found.add(href);
-   assert.equal(await page.locator('.connector-page-label').innerText(),`Page ${n} of 4`);
-   if(n<4)await page.getByRole('button',{name:'Next →',exact:true}).click();
+   assert.equal(await page.locator('.connector-page-label').innerText(),`Page ${n} of 7`);
+   if(n<7)await page.getByRole('button',{name:'Next →',exact:true}).click();
   }
-  assert.equal(found.size,32);assert.equal(await page.getByRole('button',{name:'Next →',exact:true}).isDisabled(),true);
-  await page.reload();assert.equal(await page.locator('.connector-page-label').innerText(),'Page 4 of 4');
+  assert.equal(found.size,52);assert.equal(await page.getByRole('button',{name:'Next →',exact:true}).isDisabled(),true);
+  await page.reload();assert.equal(await page.locator('.connector-page-label').innerText(),'Page 7 of 7');
   await page.getByLabel('Search connectors').fill('workday');assert.equal(await visible.count(),1);
   await visible.first().click();assert.ok(page.url().endsWith('/integrations/workday'));
   await page.getByRole('heading',{name:'Workday® Connected to governance.'}).waitFor();
@@ -43,7 +43,7 @@ test('connector browsing supports pagination, filtering, reloads and no-script d
   }
   assert.deepEqual(errors,[]);
   const noJs=await browser.newPage({javaScriptEnabled:false});await noJs.goto(base+'/integrations');
-  assert.equal(await noJs.locator('.connector-tile:visible').count(),32);
+  assert.equal(await noJs.locator('.connector-tile:visible').count(),52);
   assert.equal(await noJs.locator('.connector-controls').isVisible(),false);
  }finally{await browser.close();await new Promise(r=>server.close(r))}
 });

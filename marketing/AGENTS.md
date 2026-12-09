@@ -12,6 +12,8 @@ Use calendar versions **YYYY.MM.DD.N**, such as **2026.11.10.1**. N is a unique 
 
 Run `node marketing/scripts/publish-updates.mjs` from the repository root. Commit the release JSON, generated feed and any screenshot assets together. Do not hand-edit generated entries in `content/updates.json`; their source is the corresponding release JSON. The GitHub workflow regenerates the feed on relevant pushes to main and uploads an artifact. It does not invent notes for commits without them, deploy the site, or establish that a feature is live. Before pushing, follow the root full-test requirement.
 
+For every new feature, updating the product releases page at `/updates` is mandatory in the same feature commit. Run the publisher and marketing build, commit the release JSON, generated feed and rendered page, and verify that the entry is visible. When deployment is requested, verify the published entry on the live marketing website before reporting completion.
+
 ## Capture actual product screens
 
 Run `node marketing/scripts/capture-product.cjs` from the repository root with the frontend running at localhost:5173. Dependencies include Playwright Chromium and a local PostgreSQL admin/application configuration. The script creates or reuses **identitybox_marketing_screenshots**, migrates only that database and seeds the **Acme · Marketing examples** tenant. It runs a temporary real API with synthetic provider configuration and directs browser API requests to it; it does not fake API responses or edit the rendered DOM to pretend authentication.

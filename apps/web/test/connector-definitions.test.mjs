@@ -94,7 +94,7 @@ test('the complete connector catalog bundles for a browser without server depend
   const { connectorTypes, selectableConnectorManifests } = await compileExports(
     "export { connectorTypes, selectableConnectorManifests } from '../../api/src/modules/applications/connectors/definitions/catalog';",
   );
-  assert.equal(connectorTypes.length, 33);
+  assert.equal(connectorTypes.length, 53);
   for (const type of ['csv', 'entra', 'scim', 'webservices'])
     assert.ok(selectableConnectorManifests.some((m) => m.id === type));
   assert.ok(!selectableConnectorManifests.some((m) => m.id === 'platform'));

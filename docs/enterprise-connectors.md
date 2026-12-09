@@ -30,3 +30,38 @@ Apply migration `1790000008000-enterprise-connectors` to extend the persisted ty
 All ten implement paged account and entitlement inventory, with provider-specific supported provisioning operations. Scope is deliberately explicit: Salesforce public groups rather than permission sets; ServiceNow groups rather than roles/tickets; Freshservice account agents and one workspace's ordinary group memberships; Webex read-only license entitlements rather than rooms/teams; Snowflake direct SCIM-owned role grants rather than inherited SQL privileges. See each setup guide before enabling automation.
 
 Tests exercise synthetic provider response contracts, pagination, malformed/error responses, endpoint confinement, credentials, unsupported actions, membership evidence and before-send markers. This is implementation evidence, not live vendor certification. No provider tenant was connected and no release was deployed as part of this work.
+
+## Additional administrative connectors — 2026-12-09
+
+Twenty more trusted definitions bring the catalog to 53 (52 selectable connections; the platform definition is internal). These are established enterprise systems selected for documented administrative integration, not a measured popularity ranking.
+
+| Connector | Integration scope | Automated writes |
+| --- | --- | --- |
+| [Adobe](../apps/api/src/modules/applications/connectors/definitions/adobe/README.md) | Organization users, user groups and product profiles; excludes technical accounts. | assign, unassign |
+| [AWS IAM](../apps/api/src/modules/applications/connectors/definitions/aws-iam/README.md) | IAM users, groups and direct memberships in one AWS account; excludes effective policy evaluation and Identity Center. | assign, unassign |
+| [Bitwarden](../apps/api/src/modules/applications/connectors/definitions/bitwarden/README.md) | Organization members, groups and direct memberships; excludes vault contents and collection permissions. | assign, unassign |
+| [Cisco Duo](../apps/api/src/modules/applications/connectors/definitions/duo/README.md) | Duo users, groups and direct memberships; excludes devices and authentication factors. | create, update, enable, disable, assign, unassign |
+| [Cisco Meraki](../apps/api/src/modules/applications/connectors/definitions/meraki/README.md) | Organization administrators and explicit organization/network access; excludes network clients. | create, update |
+| [Databricks](../apps/api/src/modules/applications/connectors/definitions/databricks/README.md) | Account SCIM users, groups and direct memberships; excludes service principals and inherited workspace access. | create, update, enable, disable, assign, unassign |
+| [DocuSign](../apps/api/src/modules/applications/connectors/definitions/docusign/README.md) | SCIM-managed users and permission groups in the configured DocuSign scope. | create, update, enable, disable, assign, unassign |
+| [Elasticsearch](../apps/api/src/modules/applications/connectors/definitions/elasticsearch/README.md) | Native-realm users, roles and direct role assignments; excludes external-realm users and effective privileges. | update, enable, disable, assign, unassign |
+| [Grafana](../apps/api/src/modules/applications/connectors/definitions/grafana/README.md) | One organization’s users, teams and direct memberships; excludes cross-organization users and folder permissions. | assign, unassign |
+| [Jamf Pro](../apps/api/src/modules/applications/connectors/definitions/jamf-pro/README.md) | Jamf Pro administrator accounts and groups; excludes managed-device end users and device inventory. | assign, unassign |
+| [JumpCloud](../apps/api/src/modules/applications/connectors/definitions/jumpcloud/README.md) | Directory users, user groups and direct memberships; excludes device associations. | create, update, enable, disable, assign, unassign |
+| [Keeper](../apps/api/src/modules/applications/connectors/definitions/keeper/README.md) | Node-scoped SCIM users and teams; excludes vault contents and enterprise-wide role evaluation. | create, update, enable, disable, assign, unassign |
+| [Lucid](../apps/api/src/modules/applications/connectors/definitions/lucid/README.md) | Enterprise SCIM users and groups or teams selected by the token’s integration; excludes document shares. | create, update, enable, disable, assign, unassign |
+| [monday.com](../apps/api/src/modules/applications/connectors/definitions/monday/README.md) | Enterprise SCIM users, teams and direct memberships; excludes board permissions. | create, update, enable, disable, assign, unassign |
+| [MongoDB Atlas](../apps/api/src/modules/applications/connectors/definitions/mongodb-atlas/README.md) | Organization users, teams and explicit organization roles; excludes database users and inherited project privileges. | assign, unassign |
+| [New Relic](../apps/api/src/modules/applications/connectors/definitions/new-relic/README.md) | Authentication-domain SCIM users, groups and direct memberships; excludes account-role grant evaluation. | create, update, enable, disable, assign, unassign |
+| [OneLogin](../apps/api/src/modules/applications/connectors/definitions/onelogin/README.md) | Users, roles and directly assigned role memberships; excludes calculated effective application access. | create, update, enable, disable, assign, unassign |
+| [PagerDuty](../apps/api/src/modules/applications/connectors/definitions/pagerduty/README.md) | Users, teams and direct memberships; excludes schedules and escalation policies. | assign, unassign |
+| [PingOne](../apps/api/src/modules/applications/connectors/definitions/pingone/README.md) | Environment users, groups and direct memberships; excludes dynamic membership writes. | create, update, enable, disable, assign, unassign |
+| [Splunk Enterprise](../apps/api/src/modules/applications/connectors/definitions/splunk/README.md) | Local authentication users, roles and direct assignments; excludes external-directory users and effective capability expansion. | assign, unassign |
+
+Apply migration `1790000018000-administrative-connectors` before selecting these types. Existing application configurations and type IDs remain unchanged. Downgrade refuses to narrow the type constraint while an added type remains in use.
+
+Each definition owns its endpoints, authentication, pagination and payloads. Normalization helpers have no provider dispatch. AWS IAM uses the official npm SDK through a bounded signed-request transport with explicit application credentials and no SDK retries. Other adapters use documented REST or SCIM APIs through the existing transport. No SDK code enters the browser catalog, task orchestration or governance services.
+
+All inventory and writes require provider edition, permissions and complete scope visibility. Permanent account deletion, credential issuance, entitlement creation, effective-access expansion and secret/vault contents are excluded. Read-modify-write APIs preserve the membership list they read; do not operate competing membership controllers concurrently. Tokens supplied directly must be renewed using the existing credential mechanism.
+
+`administrative-connectors.test.ts` exercises synthetic response contracts, advertised writes, independent membership evidence, authentication and failed imports. Live compatibility and permission validation require a provider tenant; these tests are not vendor certification. Shared response/aggregation limits remain in force; this addition does not increase supported snapshot size. No deployment is implied.

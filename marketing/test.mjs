@@ -57,7 +57,7 @@ test('every selectable connector has a detail route and read-only guides do not 
  const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const base=`http://127.0.0.1:${server.address().port}`;
  try{
-  assert.equal(connectors.length,32);
+  assert.equal(connectors.length,52);
   for(const connector of connectors){
    const response=await fetch(base+'/integrations/'+connector.id);
    assert.equal(response.status,200,connector.id);

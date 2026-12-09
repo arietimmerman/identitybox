@@ -6,10 +6,11 @@ const {selectableConnectorManifests} = require('../../apps/api/src/modules/appli
 export const escapeHtml = value => String(value).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const categories = {
   'Workforce sources':['workday','successfactors','bamboohr'],
-  'Directories & identity':['entra','okta','google-workspace','aws-identity-center','ldap'],
-  'Business applications':['salesforce','servicenow','box','dropbox-business','zendesk','freshservice','smartsheet','webex'],
-  'Collaboration & engineering':['slack','atlassian','github-enterprise','gitlab','azure-devops','notion','figma','asana','miro','zoom'],
-  'Data & observability':['snowflake','tableau-cloud','datadog'],
+  'Directories & identity':['entra','okta','google-workspace','aws-identity-center','ldap','aws-iam','jumpcloud','onelogin','pingone'],
+  'Security & IT administration':['bitwarden','duo','meraki','jamf-pro','keeper'],
+  'Business applications':['adobe','docusign','salesforce','servicenow','box','dropbox-business','zendesk','freshservice','smartsheet','webex'],
+  'Collaboration & engineering':['lucid','monday','pagerduty','slack','atlassian','github-enterprise','gitlab','azure-devops','notion','figma','asana','miro','zoom'],
+  'Data & observability':['databricks','elasticsearch','grafana','mongodb-atlas','new-relic','splunk','snowflake','tableau-cloud','datadog'],
   'Standards & custom':['csv','scim','webservices'],
 };
 const specifics = {

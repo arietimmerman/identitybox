@@ -460,3 +460,7 @@ expose destructive deactivation; Webex licenses are read-only entitlements. Tabl
 rotated through the credential mechanism; these additions do not add OAuth refresh.
 `enterprise-connectors.test.ts` validates provider contracts using synthetic HTTP
 transports. Live provider compatibility and permissions require separate validation.
+
+## Twenty administrative integrations
+
+The [additional enterprise connector matrix](enterprise-connectors.md#additional-administrative-connectors--2026-12-09) describes 20 more provider-owned definitions. They use the existing registry, shared editor, durable jobs and credential boundary. `administrative-utils.ts` contains normalization and data-shape guards only; it has no provider configuration or dispatch. AWS IAM signs with the official SDK, forwards signed requests through the same bounded transport and uses explicit application credentials. Apply `1790000018000-administrative-connectors` before creating the new application types.

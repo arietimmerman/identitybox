@@ -1,3 +1,4 @@
+import { AdministrativeConnectors1790000018000 } from './migrations/1790000018000-administrative-connectors';
 import { PlatformBrand1790000017000 } from './migrations/1790000017000-platform-brand';
 import { DefaultRemovalWorkflow1790000016000 } from './migrations/1790000016000-default-removal-workflow';
 import { ProvisioningInheritedEvidence1790000015000 } from './migrations/1790000015000-provisioning-inherited-evidence';
@@ -36,4 +37,5 @@ export const databaseMigrations = [
   ProvisioningInheritedEvidence1790000015000,
   DefaultRemovalWorkflow1790000016000,
   PlatformBrand1790000017000,
+  AdministrativeConnectors1790000018000,
 ];

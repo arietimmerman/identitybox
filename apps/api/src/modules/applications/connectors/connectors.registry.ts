@@ -1,3 +1,23 @@
+import { registration as adobeRegistration } from './definitions/adobe/registration';
+import { registration as aws_iamRegistration } from './definitions/aws-iam/registration';
+import { registration as bitwardenRegistration } from './definitions/bitwarden/registration';
+import { registration as duoRegistration } from './definitions/duo/registration';
+import { registration as merakiRegistration } from './definitions/meraki/registration';
+import { registration as databricksRegistration } from './definitions/databricks/registration';
+import { registration as docusignRegistration } from './definitions/docusign/registration';
+import { registration as elasticsearchRegistration } from './definitions/elasticsearch/registration';
+import { registration as grafanaRegistration } from './definitions/grafana/registration';
+import { registration as jamf_proRegistration } from './definitions/jamf-pro/registration';
+import { registration as jumpcloudRegistration } from './definitions/jumpcloud/registration';
+import { registration as keeperRegistration } from './definitions/keeper/registration';
+import { registration as lucidRegistration } from './definitions/lucid/registration';
+import { registration as mondayRegistration } from './definitions/monday/registration';
+import { registration as mongodb_atlasRegistration } from './definitions/mongodb-atlas/registration';
+import { registration as new_relicRegistration } from './definitions/new-relic/registration';
+import { registration as oneloginRegistration } from './definitions/onelogin/registration';
+import { registration as pagerdutyRegistration } from './definitions/pagerduty/registration';
+import { registration as pingoneRegistration } from './definitions/pingone/registration';
+import { registration as splunkRegistration } from './definitions/splunk/registration';
 import { registration as SalesforceConnectorRegistration } from './definitions/salesforce/registration';
 import { registration as ServiceNowConnectorRegistration } from './definitions/servicenow/registration';
 import { registration as BoxConnectorRegistration } from './definitions/box/registration';
@@ -41,6 +61,27 @@ import { registration as slack } from './definitions/slack/registration';
 /** Explicit trusted assembly. Configuration cannot import executable modules. */
 export const connectorRegistry: Readonly<Record<ConnectorType, ConnectorRegistration>> =
   Object.freeze({
+    adobe: adobeRegistration,
+    'aws-iam': aws_iamRegistration,
+    bitwarden: bitwardenRegistration,
+    duo: duoRegistration,
+    meraki: merakiRegistration,
+    databricks: databricksRegistration,
+    docusign: docusignRegistration,
+    elasticsearch: elasticsearchRegistration,
+    grafana: grafanaRegistration,
+    'jamf-pro': jamf_proRegistration,
+    jumpcloud: jumpcloudRegistration,
+    keeper: keeperRegistration,
+    lucid: lucidRegistration,
+    monday: mondayRegistration,
+    'mongodb-atlas': mongodb_atlasRegistration,
+    'new-relic': new_relicRegistration,
+    onelogin: oneloginRegistration,
+    pagerduty: pagerdutyRegistration,
+    pingone: pingoneRegistration,
+    splunk: splunkRegistration,
+
     salesforce: SalesforceConnectorRegistration,
     servicenow: ServiceNowConnectorRegistration,
     box: BoxConnectorRegistration,
