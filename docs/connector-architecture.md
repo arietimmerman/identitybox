@@ -464,3 +464,25 @@ transports. Live provider compatibility and permissions require separate validat
 ## Twenty administrative integrations
 
 The [additional enterprise connector matrix](enterprise-connectors.md#additional-administrative-connectors--2026-12-09) describes 20 more provider-owned definitions. They use the existing registry, shared editor, durable jobs and credential boundary. `administrative-utils.ts` contains normalization and data-shape guards only; it has no provider configuration or dispatch. AWS IAM signs with the official SDK, forwards signed requests through the same bounded transport and uses explicit application credentials. Apply `1790000018000-administrative-connectors` before creating the new application types.
+
+## External network boundary
+
+Customer connector destinations must be public external systems. HTTP connectors,
+including OAuth token requests and pagination, use a dedicated HTTPS transport
+that refuses redirects and checks every DNS answer when opening a socket. Private,
+loopback, link-local/metadata, shared and reserved ranges are rejected, including
+IPv4-mapped IPv6 and alternate IPv4 spellings. Mixed public/private DNS answers
+fail closed. Local interface addresses and addresses resolving from the operator's
+`APP_ORIGIN` and `PUBLIC_ORIGIN` are also denied, including public self-addresses.
+Keep these origins accurate, including behind NAT; operators must enforce network
+egress rules for any additional public addresses or unusual routing that maps
+public destinations into internal services.
+
+`OIDC_ALLOW_LOCALHOST` does not relax connector policy, even in development.
+LDAP additionally requires operator endpoint approval, a DNS hostname, LDAPS and
+the same socket-level address checks. Approval cannot authorize private endpoints.
+Existing private-network connector configurations must move to external endpoints.
+Customer JavaScript has no networking API and runs in disposable gVisor containers
+with `--network=none`; it cannot connect to connectors, the runner host or internal
+services. The operator-configured API-to-runner control connection is separate
+from customer execution.

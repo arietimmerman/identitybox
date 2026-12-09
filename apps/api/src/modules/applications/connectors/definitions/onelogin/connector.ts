@@ -1,5 +1,5 @@
 import { BadGatewayException } from '@nestjs/common';
-import { providerFetch } from '../../../../../platform/security/oidc-security';
+import { externalFetch } from '../../../../../platform/security/connector-network';
 import type { ConnectorContext, ProvisionCommand } from '../../basic.connector';
 import type { InventoryBatch } from '../../connector.types';
 import { remoteRequest, successful } from '../../remote-http';
@@ -33,7 +33,7 @@ export class OneloginConnector extends ApiConnector {
       { baseUrl: base + '/auth/oauth2/v2', auth: 'none' },
       '',
       { path: 'token', method: 'POST', body: { grant_type: 'client_credentials' } },
-      authenticatedTransport(this.context.transport ?? providerFetch, {
+      authenticatedTransport(this.context.transport ?? externalFetch, {
         Authorization: `Basic ${Buffer.from(requiredText(k.clientId) + ':' + requiredText(k.clientSecret)).toString('base64')}`,
       }),
     );

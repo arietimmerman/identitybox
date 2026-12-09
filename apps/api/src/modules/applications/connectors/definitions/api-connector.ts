@@ -1,6 +1,6 @@
 import { BadGatewayException, BadRequestException } from '@nestjs/common';
 import { entitlementAcceptsAccount } from '../../../../contracts/application-object-types';
-import { providerFetch, providerUrl } from '../../../../platform/security/oidc-security';
+import { externalFetch, externalUrl } from '../../../../platform/security/connector-network';
 import type { ConnectorContext, ConnectorDefinition, ProvisionCommand } from '../basic.connector';
 import { object } from '../configuration.validation';
 import { definitionMetadata } from '../connector-registration';
@@ -45,10 +45,10 @@ export function authenticatedTransport(
 export async function acquireToken(
   url: string,
   body: URLSearchParams,
-  transport: typeof fetch = providerFetch,
+  transport: typeof fetch = externalFetch,
   authentication: Record<string, string> = {},
 ): Promise<string> {
-  const destination = providerUrl(url);
+  const destination = externalUrl(url);
   const slash = destination.pathname.lastIndexOf('/');
   const response = await remoteRequest(
     { baseUrl: destination.origin + destination.pathname.slice(0, slash + 1), auth: 'none' },

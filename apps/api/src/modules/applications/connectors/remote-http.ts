@@ -1,6 +1,6 @@
 import { ConnectorConnectionError } from '../../../platform/security/connector-error';
 import { BadGatewayException, BadRequestException, ForbiddenException } from '@nestjs/common';
-import { providerFetch } from '../../../platform/security/oidc-security';
+import { externalFetch } from '../../../platform/security/connector-network';
 import { RemoteConnection, remoteUrl, object } from './remote-config';
 
 export type HttpRequest = {
@@ -18,7 +18,7 @@ export type RemoteAuthentication = { requiresCredential: boolean };
 export async function oauthToken(
   config: RemoteConnection,
   secret: string,
-  transport: typeof fetch = providerFetch,
+  transport: typeof fetch = externalFetch,
   signal?: AbortSignal,
   authentication?: RemoteAuthentication,
 ): Promise<string> {
@@ -61,7 +61,7 @@ export async function remoteRequest(
   config: RemoteConnection,
   secret: string,
   request: HttpRequest,
-  transport: typeof fetch = providerFetch,
+  transport: typeof fetch = externalFetch,
   signal?: AbortSignal,
   beforeSend?: () => Promise<void>,
   authentication?: RemoteAuthentication,

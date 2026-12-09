@@ -5,7 +5,7 @@ import {
 import type { ApplicationObjectTypes } from '../../../contracts/application-object-types';
 import { validateObjectTypes } from './object-types.config';
 import { BadRequestException } from '@nestjs/common';
-import { providerUrl } from '../../../platform/security/oidc-security';
+import { externalUrl } from '../../../platform/security/connector-network';
 import { validateTransforms } from '../../../platform/transforms/core';
 
 export const remoteActions = [
@@ -77,12 +77,12 @@ export function fail(message: string): never {
 }
 
 export function remoteUrl(base: string, path: string): URL {
-  const root = providerUrl(base);
+  const root = externalUrl(base);
   if (root.search || root.hash) fail('Base URL must not contain a query or fragment');
   if (typeof path !== 'string' || !path || path.length > 4000 || path.includes('\\'))
     fail('Invalid operation path');
   const prefix = root.pathname.replace(/\/$/, '') + '/';
-  const url = providerUrl(new URL(path.replace(/^\/(?!\/)/, ''), root.origin + prefix).href);
+  const url = externalUrl(new URL(path.replace(/^\/(?!\/)/, ''), root.origin + prefix).href);
   if (url.origin !== root.origin || !url.pathname.startsWith(prefix))
     fail('Requests must stay within the configured base URL');
   return url;
@@ -154,7 +154,7 @@ export function validateRemoteConfig(type: 'scim' | 'webservices', value: unknow
       fail('Invalid OAuth configuration');
     if (typeof oauth.tokenUrl !== 'string' || oauth.tokenUrl.length > 2000)
       fail('Invalid token URL');
-    const tokenUrl = providerUrl(oauth.tokenUrl);
+    const tokenUrl = externalUrl(oauth.tokenUrl);
     if (tokenUrl.search) fail('Token URL cannot contain a query');
     for (const key of ['clientId', 'scope'])
       if (typeof oauth[key] !== 'string' || !oauth[key].trim() || oauth[key].length > 2000)

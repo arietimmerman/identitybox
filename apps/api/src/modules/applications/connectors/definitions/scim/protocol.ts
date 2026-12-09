@@ -1,5 +1,5 @@
 import { BadGatewayException, BadRequestException } from '@nestjs/common';
-import { providerFetch } from '../../../../../platform/security/oidc-security';
+import { externalFetch } from '../../../../../platform/security/connector-network';
 import { object } from '../../configuration.validation';
 import { AggregationSelection, InventoryBatch } from '../../connector.types';
 import { ScimConfig } from '../../remote-config';
@@ -15,7 +15,7 @@ export const validId = (v: unknown): v is string =>
 export async function* scimSnapshot(
   config: ScimConfig,
   secret: string,
-  transport: typeof fetch = providerFetch,
+  transport: typeof fetch = externalFetch,
   sample = false,
   selection: AggregationSelection = {},
 ): AsyncGenerator<InventoryBatch> {
@@ -121,7 +121,7 @@ export async function scimProvision(
   externalId: string | null,
   attributes: Record<string, unknown>,
   entitlementId?: string,
-  transport: typeof fetch = providerFetch,
+  transport: typeof fetch = externalFetch,
   beforeSend?: () => Promise<void>,
 ): Promise<Record<string, unknown> | null> {
   if (!['create', 'update', 'enable', 'disable', 'delete', 'assign', 'unassign'].includes(action))

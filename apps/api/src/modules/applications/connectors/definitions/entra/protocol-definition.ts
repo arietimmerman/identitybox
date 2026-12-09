@@ -1,3 +1,4 @@
+import { externalFetch } from '../../../../../platform/security/connector-network';
 import { entraRequest } from './authentication';
 import { entraFederationSetup } from './federation';
 import { identityboxWorkloadAlias } from './federation-contract';
@@ -22,7 +23,7 @@ export function createProtocol(config: WebServicesConfig): WebProtocol {
     requiresCredential: !protocol.workloadIdentity,
     usesRuntimeCredential: !!protocol.workloadIdentity,
     handlesAuthentication: true,
-    defaultTransport: fetch,
+    defaultTransport: externalFetch,
     request: entraRequest(config),
     validateRuntimeCredential: () => {
       if (protocol.workloadIdentity === identityboxWorkloadAlias) workloadDiscovery();

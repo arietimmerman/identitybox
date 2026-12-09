@@ -1,3 +1,4 @@
+import { externalFetch } from '../../../../../platform/security/connector-network';
 import { EntraConnectionError } from './connection-error';
 import { BadGatewayException, ForbiddenException } from '@nestjs/common';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -30,7 +31,7 @@ export function graphUrl(value: string): URL {
 export async function* entraSnapshot(
   config: EntraConfig,
   secret: string,
-  transport: typeof fetch = fetch,
+  transport: typeof fetch = externalFetch,
   sample = false,
   selection: AggregationSelection = {},
 ): AsyncGenerator<InventoryBatch> {
@@ -335,7 +336,7 @@ export async function entraProvision(
   externalId: string | null,
   attributes: Record<string, unknown>,
   entitlementId?: string,
-  transport: typeof fetch = fetch,
+  transport: typeof fetch = externalFetch,
   beforeSend?: () => Promise<void>,
 ): Promise<Record<string, unknown> | null> {
   const tokenResponse = await transport(
@@ -433,7 +434,7 @@ export async function entraMembership(
   secret: string,
   accountId: string,
   entitlementId: string,
-  transport: typeof fetch = fetch,
+  transport: typeof fetch = externalFetch,
 ): Promise<boolean> {
   const response = await transport(
     `https://login.microsoftonline.com/${config.directoryId}/oauth2/v2.0/token`,
@@ -519,7 +520,7 @@ export async function entraFindUser(
   config: EntraConfig,
   secret: string,
   username: string,
-  transport: typeof fetch = fetch,
+  transport: typeof fetch = externalFetch,
 ): Promise<string | null> {
   const response = await transport(
     `https://login.microsoftonline.com/${config.directoryId}/oauth2/v2.0/token`,

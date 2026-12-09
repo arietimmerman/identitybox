@@ -7,7 +7,7 @@ import {
   credentialTarget,
   readExternalCredential,
 } from '../../../../../platform/security/credential-provider';
-import { providerFetch, providerUrl } from '../../../../../platform/security/oidc-security';
+import { externalFetch, externalUrl } from '../../../../../platform/security/connector-network';
 import {
   BasicConnector,
   ConnectorContext,
@@ -127,11 +127,11 @@ export class WebServicesConnector extends BasicConnector {
 
   /** The inherited transport validates every destination, including pagination and OAuth. */
   protected readonly transport: typeof fetch = async (input, init) => {
-    const url = providerUrl(input instanceof Request ? input.url : String(input));
+    const url = externalUrl(input instanceof Request ? input.url : String(input));
     const oauth = this.config.oauth2;
     if (!oauth || url.href !== new URL(oauth.tokenUrl).href)
       remoteUrl(this.config.baseUrl, url.href);
-    const send = this.context.transport ?? this.protocol?.defaultTransport ?? providerFetch;
+    const send = this.context.transport ?? this.protocol?.defaultTransport ?? externalFetch;
     const options: RequestInit = {
       ...init,
       redirect: 'error',

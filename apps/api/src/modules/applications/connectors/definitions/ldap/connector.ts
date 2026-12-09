@@ -1,4 +1,5 @@
 import { BadGatewayException, BadRequestException } from '@nestjs/common';
+import { externalUrl, externalLookup } from '../../../../../platform/security/connector-network';
 import { Client, FilterParser, type SearchOptions, type SearchResult } from 'ldapts';
 import {
   BasicConnector,
@@ -23,7 +24,7 @@ export type DirectoryFactory = (url: string) => DirectoryClient;
 export function approvedLdapUrl(value: string) {
   let url: URL;
   try {
-    url = new URL(value);
+    url = externalUrl(value, 'ldaps:');
   } catch {
     throw new BadRequestException('Invalid LDAPS URL');
   }
@@ -90,7 +91,7 @@ export class LdapConnector extends BasicConnector {
         url,
         timeout: 30000,
         connectTimeout: 10000,
-        tlsOptions: { minVersion: 'TLSv1.2', rejectUnauthorized: true },
+        tlsOptions: { minVersion: 'TLSv1.2', rejectUnauthorized: true, lookup: externalLookup },
       }),
   ) {
     super();

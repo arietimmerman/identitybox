@@ -1,4 +1,4 @@
-import { providerUrl } from '../../../../platform/security/oidc-security';
+import { externalUrl } from '../../../../platform/security/connector-network';
 import { BadGatewayException, BadRequestException } from '@nestjs/common';
 import type { InventoryBatch } from '../connector.types';
 import { resourceId, requiredText, userAccount } from './directory-api';
@@ -48,7 +48,7 @@ export function strings(value: unknown): string[] {
 
 /** Self-hosted products use deployment-specific HTTPS hosts and management ports. */
 export function administrativeEndpoint(value: string): void {
-  const url = providerUrl(value);
+  const url = externalUrl(value);
   if (
     url.protocol !== 'https:' ||
     url.username ||

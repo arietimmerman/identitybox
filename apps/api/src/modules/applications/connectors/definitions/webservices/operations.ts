@@ -6,7 +6,7 @@ import {
   objectTypes,
   sourceKey,
 } from '../../../../../contracts/application-object-types';
-import { providerFetch } from '../../../../../platform/security/oidc-security';
+import { externalFetch } from '../../../../../platform/security/connector-network';
 import { refreshTransform } from '../../../../../platform/transforms/refresh-transform';
 import { TransformService } from '../../../../../platform/transforms/service';
 import { object } from '../../configuration.validation';
@@ -42,7 +42,7 @@ export async function webOperation(
   action: RemoteAction,
   context: Record<string, unknown>,
   script: ScriptExecutor,
-  transport: typeof fetch = providerFetch,
+  transport: typeof fetch = externalFetch,
   signal?: AbortSignal,
   beforeSend?: () => Promise<void>,
   authentication?: RemoteAuthentication,
@@ -180,7 +180,7 @@ export async function* webSnapshot(
   config: WebServicesConfig,
   secret: string,
   script: ScriptExecutor,
-  transport: typeof fetch = providerFetch,
+  transport: typeof fetch = externalFetch,
   options: {
     authentication?: RemoteAuthentication;
     deferValidation?: boolean;

@@ -8,7 +8,8 @@ import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import 'reflect-metadata';
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { test, mock } from 'node:test';
+import * as connectorNetwork from '../../src/platform/security/connector-network';
 import { generateKeyPairSync } from 'node:crypto';
 import { BadGatewayException, ForbiddenException } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
@@ -40,7 +41,6 @@ test('MCP onboarding exposes exact Entra trust before/after save and signs outsi
   process.env.API_ERROR_LOG_FILE = logFile;
   const previousKey = process.env.WORKLOAD_IDENTITY_SIGNING_KEY;
   const previousOrigin = process.env.APP_ORIGIN;
-  const previousFetch = globalThis.fetch;
   const previousEnv = process.env.NODE_ENV;
   const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
   process.env.WORKLOAD_IDENTITY_SIGNING_KEY = Buffer.from(
@@ -117,32 +117,36 @@ test('MCP onboarding exposes exact Entra trust before/after save and signs outsi
   const server = createMcpServer(mcp, request);
   const client = new Client({ name: 'entra-onboarding-regression', version: '1.0.0' });
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
-  globalThis.fetch = async (input, init) => {
-    networkCalls++;
-    if (String(input).includes('/token')) {
-      // No fabricated outer runtime survives into network IO.
-      assert.equal(tenantRuntime.getStore(), undefined);
-      const params = new URLSearchParams(String(init?.body));
-      assert.equal(params.has('client_secret'), false);
-      const token = params.get('client_assertion')!;
-      const claims = JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString());
-      assert.equal(claims.sub, workloadSubject(tenant, directoryId, clientId));
-      return tokenStatus === 200
-        ? Response.json({ access_token: 'access' })
-        : Response.json(
-            {
-              error: 'invalid_client',
-              error_codes: [70021, 'unsafe', -1],
-              error_description: 'SECRET-ASSERTION must never be exposed',
-            },
-            { status: tokenStatus },
-          );
-    }
-    return Response.json(
-      graphStatus === 200 ? { value: [] } : { error: { message: 'SECRET-GRAPH' } },
-      { status: graphStatus },
-    );
-  };
+  const networkMock = mock.method(
+    connectorNetwork,
+    'externalFetch',
+    async (input: Parameters<typeof fetch>[0], init?: RequestInit) => {
+      networkCalls++;
+      if (String(input).includes('/token')) {
+        // No fabricated outer runtime survives into network IO.
+        assert.equal(tenantRuntime.getStore(), undefined);
+        const params = new URLSearchParams(String(init?.body));
+        assert.equal(params.has('client_secret'), false);
+        const token = params.get('client_assertion')!;
+        const claims = JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString());
+        assert.equal(claims.sub, workloadSubject(tenant, directoryId, clientId));
+        return tokenStatus === 200
+          ? Response.json({ access_token: 'access' })
+          : Response.json(
+              {
+                error: 'invalid_client',
+                error_codes: [70021, 'unsafe', -1],
+                error_description: 'SECRET-ASSERTION must never be exposed',
+              },
+              { status: tokenStatus },
+            );
+      }
+      return Response.json(
+        graphStatus === 200 ? { value: [] } : { error: { message: 'SECRET-GRAPH' } },
+        { status: graphStatus },
+      );
+    },
+  );
   try {
     await server.connect(serverTransport);
     await client.connect(clientTransport);
@@ -303,7 +307,7 @@ test('MCP onboarding exposes exact Entra trust before/after save and signs outsi
     else process.env.API_ERROR_LOG_FILE = previousLog;
     await rm(logFile, { force: true });
     applications.save = originalSave;
-    globalThis.fetch = previousFetch;
+    networkMock.mock.restore();
     for (const [key, value] of Object.entries({
       WORKLOAD_IDENTITY_SIGNING_KEY: previousKey,
       APP_ORIGIN: previousOrigin,

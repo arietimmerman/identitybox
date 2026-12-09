@@ -103,3 +103,9 @@ Production hosts can set `TRANSFORM_MAX_CONCURRENT` to an integer from 1 to 8
 (default 8) on the runner supervisor. A small single-machine deployment uses 1
 to bound concurrent sandbox memory. Invalid values fail startup; per-tenant and
 execution isolation limits still apply. See [Scaleway deployment](deployment-scaleway.md).
+
+Customer scripts cannot make outbound requests to external, internal or host
+services. The supervisor always launches gVisor with `--network=none`; connector
+request/response scripts use this same isolation boundary. Connector network
+requests run separately through the public-destination transport described in
+[connector architecture](connector-architecture.md#external-network-boundary).
