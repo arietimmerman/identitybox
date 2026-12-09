@@ -78,6 +78,8 @@ npm run format:check -w @identitybox/api
 npm run format -w @identitybox/api
 ```
 
+API tests use cached TypeScript emission with four isolated processes; builds provide type checking. Root `npm test` disables database/live-runtime/scale checks for fast routine validation. Use root `npm run test:full` exceptionally for serial database tests and opt-in million-record coverage. Focused workspace tests continue to honor configured database URLs.
+
 Database tests require `TEST_ADMIN_DATABASE_URL` and `TEST_DATABASE_URL` pointing to disposable PostgreSQL. Without them those integration tests are explicitly skipped. `npm test` additionally runs the transform-runner and frontend tests; live gVisor cases require their separate runtime configuration. A build does not establish runtime health.
 
 Builds clean `dist/` before compilation so removed files cannot remain executable. API, worker and CLI entry-point paths remain stable. `.env` and default error-log paths are resolved from the workspace root independently of the launch directory. Baseline SQL is excluded from automatic formatting. See [schema and scale](../../docs/simplification-and-scale.md).

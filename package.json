@@ -16,7 +16,7 @@
     "tenant:create": "npm run tenant:create -w @identitybox/api --",
     "tenant:list": "npm run tenant:list -w @identitybox/api",
     "build": "npm run build --workspaces",
-    "test": "npm run test -w @identitybox/api && npm run test -w @identitybox/transform-runner && npm run test -w @identitybox/web && npm run test:hosting",
+    "test": "node scripts/test-suite.mjs",
     "transforms:build": "docker build -f apps/transform-runner/sandbox/Dockerfile -t identitybox-transform-sandbox:1 .",
     "transforms:up": "node scripts/transforms-up.mjs",
     "transforms:down": "docker compose -f compose.transforms.yaml down",
@@ -27,7 +27,8 @@
     "setup:agent": "node scripts/setup-agent.mjs",
     "dev:services": "concurrently -k -n api,web,worker \"npm run dev -w @identitybox/api\" \"npm run dev -w @identitybox/web\" \"npm run worker:dev -w @identitybox/api\"",
     "social:generate": "node scripts/social/generate.mjs",
-    "test:hosting": "node --test deploy/tenants/hosting.test.mjs"
+    "test:hosting": "node --test deploy/tenants/hosting.test.mjs",
+    "test:full": "node scripts/test-suite.mjs --full"
   },
   "devDependencies": {
     "concurrently": "^9.2.1",

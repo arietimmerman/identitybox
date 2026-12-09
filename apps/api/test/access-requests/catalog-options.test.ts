@@ -34,7 +34,7 @@ test('request catalog rejects malformed filters before opening a transaction', a
 
 test(
   'request catalog pages a million entitlements with workflow, tenant and literal-search boundaries',
-  { skip: !process.env.TEST_DATABASE_URL },
+  { skip: !process.env.TEST_DATABASE_URL || process.env.TEST_SCALE !== '1' },
   async () => {
     const source = new DataSource({ type: 'postgres', url: process.env.TEST_DATABASE_URL });
     await source.initialize();

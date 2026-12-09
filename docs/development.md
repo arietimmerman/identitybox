@@ -184,3 +184,20 @@ editors before starting normal sandbox work. Run `npm test` with disposable
 `TEST_ADMIN_DATABASE_URL` and `TEST_DATABASE_URL`; isolated JavaScript requires its
 separate gVisor runtime. Configuration changes retain normal RLS, auditing, version
 checks and durable queue behavior.
+
+## Fast routine validation
+
+Use `npm test` for routine commits, pushes and releases, targeting under one minute.
+It runs service-independent API, web, transform-runner and hosting tests and explicitly
+removes database, live gVisor and scale opt-ins from child environments. API tests
+use cached TypeScript emission and four isolated test processes; use `npm run build`
+when type checking is needed. Focused API commands still honor database environment
+variables, so relevant integration coverage can be run separately.
+
+Reserve `npm run test:full` for migrations, tenant isolation changes, broad regressions
+or an explicit extended check. It enables `TEST_SCALE=1` for the million-entitlement
+catalog test and serial API execution, honoring configured disposable PostgreSQL
+and gVisor prerequisites. Missing prerequisites still produce skips. Benchmarks in
+`apps/api/scripts/benchmark-*` remain manual; never run them for routine commits.
+The streaming backpressure unit test advertises a million-item source but consumes
+only its first 1,000 items and remains in quick coverage.

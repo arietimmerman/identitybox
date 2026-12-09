@@ -109,10 +109,13 @@ Management traffic uses `/api/v1`, authentication uses `/auth`, and MCP uses Str
 
 ```sh
 npm run build
-npm test
+npm test                 # routine service-independent checks; target <60 seconds
+npm run test:full        # exceptional database/live-runtime/scale validation
 npm run format:check -w @identitybox/api
 npm run format:check -w @identitybox/web
 ```
+
+The quick suite uses cached TypeScript emission; `npm run build` remains the type-checking gate. API test files retain process isolation and run with bounded concurrency. Quick runs explicitly skip database, live gVisor and scale checks even when their environment variables are set. Use focused workspace tests for the changed domain. Full validation runs database tests serially and enables million-record coverage; it is not required for every push.
 
 Database integration tests require both `TEST_ADMIN_DATABASE_URL` and `TEST_DATABASE_URL` pointing to a disposable database. Live isolation tests require `TEST_GVISOR=1` and a configured gVisor runtime. Without these prerequisites, relevant tests skip; a passing build or service-independent suite does not establish database isolation, browser behavior or live connector correctness.
 

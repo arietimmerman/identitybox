@@ -13,7 +13,8 @@ and the gVisor boundary.
 
 Keep changes focused and include relevant documentation. Customer-visible changes
 need an authored release note under `marketing/releases/`. Run the root build and
-appropriate tests; run the full root `npm test` suite before pushing. Report
+appropriate tests; run `npm test` before routine pushes (target: under one minute). Reserve
+`npm run test:full` for exceptional database/security/broad regression checks. Report
 missing PostgreSQL/gVisor prerequisites and skipped tests explicitly. Browser
 appearance and live integration checks are separate from unit tests.
 
