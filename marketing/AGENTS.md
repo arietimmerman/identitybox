@@ -80,3 +80,12 @@ not publish it. Domain configuration updates rebuild through the dev watcher.
 For production moves, align `APP_ORIGIN`, marketing `PUBLIC_ORIGIN` (or
 `MARKETING_DOMAIN` in Compose), DNS/TLS and OAuth provider callbacks separately;
 a local configuration edit does not authorize deployment. See README.md.
+
+## Website search
+
+The shared header searches `public/search-index.json`, generated in the Eleventy
+`eleventy.after` hook from rendered main content. Preserve API-independent search
+and direct generated-file result links. Release news is rendered into HTML from
+`content/updates.json`; rebuild after publishing notes. Keep the release JSON
+workflow rather than editing the generated feed. Validate search against a plain
+static file server with `node --test marketing/test-search.mjs`.

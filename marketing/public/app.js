@@ -36,33 +36,6 @@ document.addEventListener('keydown', event => {
   }
 });
 for(const link of document.querySelectorAll('nav a')){const url=new URL(link.href);if(url.origin===location.origin && (url.pathname===location.pathname || (url.pathname==='/integrations' && location.pathname.startsWith('/integrations/'))))link.setAttribute('aria-current','page')}
-if(document.querySelector('#updates')){
-fetch('/api/updates').then(r=>{if(!r.ok)throw Error();return r.json()}).then(items=>{const target=document.querySelector('#updates');for(const item of items){const card=document.createElement('article');const date=document.createElement('time');date.dateTime=item.date;date.textContent=new Date(item.date+'T12:00:00Z').toLocaleDateString('en',{year:'numeric',month:'long',day:'numeric'});const title=document.createElement('h3');title.textContent=item.title;const body=document.createElement('p');body.textContent=item.summary;const copy=document.createElement('div');copy.className='update-copy';const meta=document.createElement('div');meta.className='update-meta';const version=document.createElement('span');version.className='release-version';version.textContent='Release '+item.version;meta.append(version,date);copy.append(meta,title,body);card.className='update';card.id=item.id;card.append(copy);if (item.image && /^\/screenshots\/[a-z0-9-]+\.(png|webp)$/.test(item.image)) {
-  const figure = document.createElement('figure');
-  figure.className = 'product-shot';
-  const fullSize = document.createElement('a');
-  fullSize.className = 'shot-link';
-  fullSize.href = item.image;
-  fullSize.setAttribute('aria-label', 'View full-size screenshot of ' + item.title);
-  const image = document.createElement('img');
-  image.src = item.image;
-  image.alt = item.imageAlt || item.title;
-  image.loading = 'lazy';
-  image.width = 1440;
-  image.height = 1000;
-  fullSize.append(image);
-  const caption = document.createElement('figcaption');
-  if (item.imageCaption) caption.append(item.imageCaption);
-  const link = document.createElement('a');
-  link.href = item.image;
-  link.textContent = 'View full size';
-  caption.append(link);
-  figure.append(fullSize, caption);
-  card.append(figure);
-}
-target.append(card)}}).catch(()=>{document.querySelector('#updates').textContent='Updates are temporarily unavailable. Please try again later.'});
-
-}
 const form=document.querySelector('form');form?.addEventListener('submit',async e=>{e.preventDefault();const status=document.querySelector('#form-status'),button=form.querySelector('button');button.disabled=true;status.textContent='Sending…';try{const response=await fetch('/api/requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});if(!response.ok)throw Error();status.textContent='Thanks — your message has been received.';form.reset()}catch{status.textContent='We couldn’t confirm your message was sent. Please try again shortly.'}finally{button.disabled=false}});
 
 // Progressive enhancement: all connector links remain available without JavaScript.
@@ -183,4 +156,69 @@ if (demoChooser && typeof demoChooser.showModal === 'function') {
   for (const link of demoChooser.querySelectorAll('a')) {
     link.addEventListener('click', () => demoChooser.close());
   }
+}
+
+// Search the build-time index. Works on any HTTP static host, without an API.
+const siteSearch = document.querySelector('.site-search');
+if (siteSearch) {
+  const input = siteSearch.querySelector('input');
+  const panel = siteSearch.querySelector('.site-search-results');
+  const status = panel.querySelector('[role="status"]');
+  const list = panel.querySelector('ol');
+  let indexPromise;
+  let generation = 0;
+  const normalize = value => value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
+  function close() {
+    generation++;
+    panel.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
+  }
+  async function search() {
+    const request = ++generation;
+    const query = normalize(input.value.trim()).slice(0, 200);
+    if (!query) { close(); return; }
+    panel.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+    list.replaceChildren();
+    status.textContent = 'Searching…';
+    try {
+      indexPromise ||= fetch('/search-index.json').then(response => {
+        if (!response.ok) throw Error('Index unavailable');
+        return response.json();
+      }).catch(error => { indexPromise = null; throw error; });
+      const entries = await indexPromise;
+      if (request !== generation) return;
+      const terms = query.split(/\s+/);
+      const matches = entries.map(entry => {
+        const title = normalize(entry.title), text = normalize(entry.text);
+        return {...entry, score: terms.every(term => (title + ' ' + text).includes(term))
+          ? terms.reduce((score, term) => score + (title.includes(term) ? 10 : 1), 0) : 0};
+      }).filter(entry => entry.score).sort((a, b) => b.score - a.score || a.title.localeCompare(b.title));
+      status.textContent = matches.length ? `${matches.length} results${matches.length > 20 ? ' · Showing the first 20; add words to narrow your search' : ''}` : 'No results. Try a feature or integration name.';
+      for (const entry of matches.slice(0, 20)) {
+        const li = document.createElement('li'), link = document.createElement('a');
+        const title = document.createElement('strong'), excerpt = document.createElement('span');
+        link.href = entry.url;
+        title.textContent = entry.title;
+        const position = normalize(entry.text).indexOf(terms[0]);
+        const start = Math.max(0, position - 65);
+        excerpt.textContent = (start ? '…' : '') + entry.text.slice(start, start + 180) + '…';
+        link.append(title, excerpt); li.append(link); list.append(li);
+      }
+    } catch {
+      if (request === generation) status.textContent = 'Search could not load. Type again to retry.';
+    }
+  }
+  input.addEventListener('input', search);
+  input.addEventListener('focus', () => { if (input.value.trim()) search(); });
+  input.addEventListener('keydown', event => {
+    if (event.key === 'ArrowDown' && list.querySelector('a')) { event.preventDefault(); list.querySelector('a').focus(); }
+    if (event.key === 'Enter') { event.preventDefault(); search(); }
+  });
+  siteSearch.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { input.focus(); close(); }
+  });
+  panel.querySelector('button').addEventListener('click', () => { input.focus(); close(); });
+  document.addEventListener('click', event => { if (!siteSearch.contains(event.target)) close(); });
+  siteSearch.addEventListener('focusout', event => { if (!siteSearch.contains(event.relatedTarget)) close(); });
 }

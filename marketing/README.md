@@ -305,3 +305,29 @@ the repository root (requires root Playwright and Chromium). Commit the generate
 1200 × 630 PNGs in `marketing/public/social/` with the HTML.
 
 The website identifies Limosa Digital Identity Solutions as a trade name of a11n B.V. The contact page lists the company’s business details. The hosted evaluation terms live in `pages/terms.md` and are linked from the footer and demo entry points. The product displays the demo notice on the public hosted product origin.
+
+## Markdown content and static search
+
+Eleventy 3 builds the website from `pages/*.md` (YAML front matter and Markdown,
+with Nunjucks components for layouts). Edit these sources and `templates/`, then
+run `npm run build --prefix marketing`; do not edit generated HTML. Connector
+pages remain generated from product manifests and releases remain authored JSON
+in `releases/`, preserving their validated publishing workflow.
+
+Every build, including watch rebuilds, writes `public/search-index.json` from the
+rendered main content of every HTML page. The shared header searches this static
+index in the browser, with title ranking, all-word matching, excerpts and up to
+20 results. It needs JavaScript and HTTP hosting but no search API, database or
+external search service. Search result URLs point directly to generated HTML
+files, so they also work without clean-URL rewrite rules. Upload the index along
+with the HTML and existing public assets. Ordinary navigation still uses the
+existing clean URLs and hosting route configuration.
+
+Release news is rendered at build time instead of fetched from `/api/updates`.
+After running the release publisher, rebuild the site; the watcher also watches
+the generated feed. Contact submissions still require the inquiry backend.
+
+Run `node --test marketing/test-search.mjs` for browser checks against a plain
+static file server (requires the root Playwright dependency and Chromium).
+`npm test --prefix marketing` checks index coverage and clean reproducible builds
+alongside route and inquiry tests.

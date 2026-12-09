@@ -591,3 +591,20 @@ main .eyebrow { text-transform: uppercase; }
   cursor: pointer;
 }
 .showcase-notice button:focus-visible { outline-offset: -3px; }
+
+/* A full-width top search row keeps navigation and the public demo accessible. */
+header{flex-wrap:wrap}
+.site-search{flex:1 1 100%;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;border-top:1px solid var(--line);padding-top:16px}
+.site-search label{font-size:13px;font-weight:650}
+.site-search input{font:inherit;font-size:14px;padding:12px 14px;min-height:44px;background:#f8fafd}
+.site-search input::placeholder{color:#586b83;opacity:1}
+.site-search-results{position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 16px 40px #08234b26;padding:16px;max-height:65vh;overflow:auto;z-index:40}
+.site-search-results[hidden]{display:none}
+.site-search-status{font-size:13px;margin:0 0 12px;color:var(--muted)}
+.site-search-results ol{list-style:none;padding:0;margin:0}
+.site-search-results li+li{border-top:1px solid var(--line)}
+.site-search-results a{display:grid;gap:5px;padding:14px 10px;border-radius:4px}
+.site-search-results a:hover,.site-search-results a:focus-visible{background:#edf3fc}
+.site-search-results strong{font-size:15px}.site-search-results span{font-size:13px;color:var(--muted);line-height:1.6}
+.site-search-close{margin-top:12px;padding:10px 14px;background:#edf3fc;color:var(--ink);border:1px solid var(--line);border-radius:4px;cursor:pointer}
+@media(max-width:600px){.site-search{grid-template-columns:minmax(0,1fr);gap:8px}.site-search input{font-size:16px}.site-search-results{padding:12px}}

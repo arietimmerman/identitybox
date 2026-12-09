@@ -27,8 +27,22 @@ Calendar versions · Latest first
 
 </div>
 
-<div id="updates" aria-live="polite">
-
+<div id="updates">
+{% for item in updates %}
+<article class="update" id="{{ item.id | escape }}">
+<div class="update-copy">
+<div class="update-meta"><span class="release-version">Release {{ item.version | escape }}</span><time datetime="{{ item.date | escape }}">{{ item.date | escape }}</time></div>
+<h3>{{ item.title | escape }}</h3>
+<p>{{ item.summary | escape }}</p>
+</div>
+{% if item.image %}
+<figure class="product-shot">
+<a class="shot-link" href="{{ item.image | escape }}" aria-label="View full-size screenshot of {{ item.title | escape }}"><img src="{{ item.image | escape }}" alt="{{ item.imageAlt | default(item.title) | escape }}" loading="lazy" width="1440" height="1000"></a>
+<figcaption>{{ item.imageCaption | escape }} <a href="{{ item.image | escape }}">View full size</a></figcaption>
+</figure>
+{% endif %}
+</article>
+{% endfor %}
 </div>
 
 </section>

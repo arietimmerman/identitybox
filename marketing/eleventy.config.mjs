@@ -1,8 +1,13 @@
+import {readFileSync} from 'node:fs';
+import {writeSearchIndex} from './scripts/search-index.mjs';
 import {loadSiteConfig} from './scripts/site-config.mjs';
 import {connectors, connectorBrowser} from './scripts/connector-pages.mjs';
 
 export default function (config) {
   const site = loadSiteConfig();
+  config.on('eleventy.after', writeSearchIndex);
+  config.addGlobalData('updates', () => JSON.parse(readFileSync(new URL('./content/updates.json', import.meta.url), 'utf8')));
+  config.addWatchTarget('./content/updates.json');
   config.addGlobalData('site', site);
   config.addGlobalData('connectors', connectors);
   config.addGlobalData('mcpUrl', site.mcpUrl);

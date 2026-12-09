@@ -25,6 +25,12 @@ test('clean Eleventy build reproduces all committed pages and supports a differe
     await build(defaults.marketingOrigin);
     const files = await htmlFiles(output);
     assert.deepEqual(files, await htmlFiles(path.join(root, 'public')));
+    const index = JSON.parse(await readFile(path.join(output, 'search-index.json'), 'utf8'));
+    assert.equal(index.length, files.length);
+    assert.deepEqual(index.map(entry => entry.url).sort(), files.map(file => '/' + file).sort());
+    assert.ok(index.every(entry => entry.title && entry.text));
+    assert.ok(index.find(entry => entry.url === '/updates.html').text.includes('Release '));
+    assert.ok(index.find(entry => entry.url === '/integrations/workday.html').text.includes('Workday'));
     assert.ok(files.includes('contact.html') && files.includes('privacy.html') && files.includes('terms.html'));
     for (const file of files) {
       const html = await readFile(path.join(output, file), 'utf8');
