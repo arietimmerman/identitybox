@@ -19,3 +19,17 @@ cta: true
 <article><a class="feature-card" href="{{ item[0] }}"><span class="card-index">{{ item[1] }}</span><h2>{{ item[2] }}</h2><p>{{ item[3] }}</p><span class="card-link">Read more <span aria-hidden="true">↗</span></span></a></article>
 {% endfor %}
 </div></section>
+
+{% include "components/open-source.njk" %}
+
+<section id="issues">
+
+## Found a bug? Have an idea?
+
+[Open an issue on GitHub]({{ site.issuesUrl }}) for bugs and feature requests. Search existing issues first; someone may already have reported it. For a bug, include your version, the steps to reproduce it, what you expected and what happened. A small example with synthetic data helps us investigate.
+
+Keep credentials, personal information and customer data out of public reports. For a suspected security vulnerability, follow the [private reporting instructions in our security policy]({{ site.securityPolicyUrl }}).
+
+For help with your deployment or a support agreement, [contact us](/contact?intent=support).
+
+</section>

@@ -21,6 +21,10 @@ export function loadSiteConfig(env = process.env) {
   const marketingOrigin = origin(env.MARKETING_PUBLIC_ORIGIN || defaults.marketingOrigin, 'marketingOrigin');
   const productOrigin = origin(env.MARKETING_APP_ORIGIN || defaults.productOrigin, 'productOrigin');
   return {
+    repositoryUrl: defaults.repositoryUrl,
+    issuesUrl: `${defaults.repositoryUrl}/issues`,
+    securityPolicyUrl: `${defaults.repositoryUrl}/blob/main/SECURITY.md`,
+    licenseUrl: `${defaults.repositoryUrl}/blob/main/LICENSE.md`,
     marketingOrigin,
     productOrigin,
     productUrl: `${productOrigin}/`,

@@ -341,3 +341,7 @@ The header keeps search alongside the brand and demo action, with a full-width
 field on phones. Search results show page context and highlighted matching words.
 Ctrl+K (Command+K on macOS) focuses search; Up/Down moves between the field and
 results, Enter follows a focused result, and Escape closes the results.
+
+### Open source and issue reporting
+
+The shared navigation links directly to the repository configured in `site.config.json`. Home, platform, architecture, evaluation and resources explain the AGPL-licensed source and its practical benefits. Resources and contact direct bugs and feature requests to GitHub Issues; security concerns follow the repository security policy. Repository, issues, license and security-policy links use the shared site-config resolver.
