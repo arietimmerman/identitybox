@@ -28,10 +28,11 @@
 <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/style.css">
+{% if homePage %}<link rel="stylesheet" href="/home.css">{% endif %}
 <script src="/app.js" defer>
 </script>
 </head>
-<body>
+<body{% if homePage %} class="home-page"{% endif %}>
 <a class="skip" href="#main">Skip to content</a>
 <aside class="showcase-notice" aria-label="About this site" hidden>
   <span>This site and tool are nearly 100% AI-generated and show how to build and use identity governance tools with AI. <a href="/statement">Read more</a></span>

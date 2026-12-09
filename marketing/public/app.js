@@ -168,6 +168,20 @@ if (siteSearch) {
   let indexPromise;
   let generation = 0;
   const normalize = value => value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
+  const shortcut = siteSearch.querySelector('.search-shortcut');
+  if (shortcut && /Mac|iPhone|iPad/.test(navigator.platform)) shortcut.textContent = '⌘ K';
+  function highlight(target, value, terms) {
+    // Use text nodes so source content and queries never become executable HTML.
+    const escaped = terms.map(term => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    const pattern = new RegExp(escaped.join('|'), 'giu');
+    let position = 0;
+    for (const match of value.matchAll(pattern)) {
+      target.append(value.slice(position, match.index));
+      const mark = document.createElement('mark'); mark.textContent = match[0]; target.append(mark);
+      position = match.index + match[0].length;
+    }
+    target.append(value.slice(position));
+  }
   function close() {
     generation++;
     panel.hidden = true;
@@ -180,7 +194,7 @@ if (siteSearch) {
     panel.hidden = false;
     input.setAttribute('aria-expanded', 'true');
     list.replaceChildren();
-    status.textContent = 'Searching…';
+    status.textContent = 'Searching the website…';
     try {
       indexPromise ||= fetch('/search-index.json').then(response => {
         if (!response.ok) throw Error('Index unavailable');
@@ -188,22 +202,35 @@ if (siteSearch) {
       }).catch(error => { indexPromise = null; throw error; });
       const entries = await indexPromise;
       if (request !== generation) return;
-      const terms = query.split(/\s+/);
+      const terms = query.split(/\s+/).filter(Boolean);
       const matches = entries.map(entry => {
         const title = normalize(entry.title), text = normalize(entry.text);
         return {...entry, score: terms.every(term => (title + ' ' + text).includes(term))
           ? terms.reduce((score, term) => score + (title.includes(term) ? 10 : 1), 0) : 0};
       }).filter(entry => entry.score).sort((a, b) => b.score - a.score || a.title.localeCompare(b.title));
-      status.textContent = matches.length ? `${matches.length} results${matches.length > 20 ? ' · Showing the first 20; add words to narrow your search' : ''}` : 'No results. Try a feature or integration name.';
+      status.textContent = matches.length ? `${matches.length} ${matches.length === 1 ? 'result' : 'results'}${matches.length > 20 ? ' · Showing the first 20' : ''}` : 'No results. Try a feature or integration name.';
       for (const entry of matches.slice(0, 20)) {
         const li = document.createElement('li'), link = document.createElement('a');
-        const title = document.createElement('strong'), excerpt = document.createElement('span');
+        const path = document.createElement('small'), title = document.createElement('strong'), excerpt = document.createElement('span');
         link.href = entry.url;
-        title.textContent = entry.title;
+        path.className = 'search-result-path';
+        const slug = entry.url.replace(/^\/|\.html$/g, '');
+        const section = slug.startsWith('integrations/') ? 'Integrations' :
+          ['access-requests','access-reviews','joiner-mover-leaver','provisioning','reporting','segregation-of-duties','roles-and-lifecycle','identity-inventory'].includes(slug) ? 'Platform' : 'Website';
+        path.textContent = section + ' / ' + (slug === 'index' ? 'Home' : slug.split('/').pop().replaceAll('-', ' '));
+        highlight(title, entry.title, terms);
         const position = normalize(entry.text).indexOf(terms[0]);
         const start = Math.max(0, position - 65);
-        excerpt.textContent = (start ? '…' : '') + entry.text.slice(start, start + 180) + '…';
-        link.append(title, excerpt); li.append(link); list.append(li);
+        excerpt.className = 'search-result-excerpt';
+        highlight(excerpt, (start ? '…' : '') + entry.text.slice(start, start + 180) + (entry.text.length > start + 180 ? '…' : ''), terms);
+        const arrow = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        arrow.setAttribute('viewBox', '0 0 24 24'); arrow.setAttribute('width', '18'); arrow.setAttribute('height', '18');
+        arrow.setAttribute('class', 'search-result-arrow'); arrow.setAttribute('aria-hidden', 'true');
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        line.setAttribute('d', 'M5 12h14m-5-5 5 5-5 5'); line.setAttribute('fill', 'none');
+        line.setAttribute('stroke', 'currentColor'); line.setAttribute('stroke-width', '1.6');
+        line.setAttribute('stroke-linecap', 'round'); line.setAttribute('stroke-linejoin', 'round'); arrow.append(line);
+        link.append(path, title, excerpt, arrow); li.append(link); list.append(li);
       }
     } catch {
       if (request === generation) status.textContent = 'Search could not load. Type again to retry.';
@@ -212,11 +239,23 @@ if (siteSearch) {
   input.addEventListener('input', search);
   input.addEventListener('focus', () => { if (input.value.trim()) search(); });
   input.addEventListener('keydown', event => {
-    if (event.key === 'ArrowDown' && list.querySelector('a')) { event.preventDefault(); list.querySelector('a').focus(); }
     if (event.key === 'Enter') { event.preventDefault(); search(); }
   });
   siteSearch.addEventListener('keydown', event => {
-    if (event.key === 'Escape') { input.focus(); close(); }
+    if (event.key === 'Escape') { input.focus(); close(); return; }
+    const links = [...list.querySelectorAll('a')];
+    if (!panel.hidden && links.length && ['ArrowDown', 'ArrowUp'].includes(event.key)) {
+      event.preventDefault();
+      const current = links.indexOf(document.activeElement);
+      if (event.key === 'ArrowDown') links[(current + 1) % links.length].focus();
+      else if (current <= 0) input.focus();
+      else links[current - 1].focus();
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault(); input.focus(); input.select();
+    }
   });
   panel.querySelector('button').addEventListener('click', () => { input.focus(); close(); });
   document.addEventListener('click', event => { if (!siteSearch.contains(event.target)) close(); });

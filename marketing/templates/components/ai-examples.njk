@@ -1,16 +1,16 @@
-<div class="ai-examples"><article><span>01 / CONFIGURE</span>
+<div class="ai-examples"><article><span>{% if homePage %}Configure{% else %}01 / CONFIGURE{% endif %}</span>
 <h3>From intent to configuration.
 </h3>
 <blockquote>“Help me connect our HR source and map worker records to identities.”</blockquote>
 <p>Your assistant can discover the connector, gather settings, validate configuration and test the saved connection before importing.
 </p>
-<a class="textlink" href="/integrations">Explore the connectors →</a></article><article><span>02 / OPERATE</span>
+<a class="textlink" href="/integrations">Explore the connectors →</a></article><article><span>{% if homePage %}Operate{% else %}02 / OPERATE{% endif %}</span>
 <h3>Get governance work done.
 </h3>
 <blockquote>“Show my pending access reviews and the context for each decision.”</blockquote>
 <p>Your assistant can retrieve your assigned work and submit permitted decisions through the same governed operations as the workspace.
 </p>
-<a class="textlink" href="/features/access-reviews">Explore access reviews →</a></article><article><span>03 / INVESTIGATE</span>
+<a class="textlink" href="/features/access-reviews">Explore access reviews →</a></article><article><span>{% if homePage %}Investigate{% else %}03 / INVESTIGATE{% endif %}</span>
 <h3>Follow the evidence.
 </h3>
 <blockquote>“Find failed provisioning operations and help me understand what happened.”</blockquote>

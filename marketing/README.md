@@ -84,7 +84,7 @@ be used to inspect HTML separately; assets remain under `public/`.
 | Connector capability data, catalog, detail markup | `scripts/connector-pages.mjs` |
 | Connector page generation | `pages/connectors.11ty.js` |
 | Build configuration | `eleventy.config.mjs` |
-| Presentation and browser interactions | `public/style.css`, `public/app.js` |
+| Presentation and browser interactions | `public/style.css`, `public/home.css` (front page only), `public/app.js` |
 
 Each Markdown page starts with YAML front matter containing `title`, `description`,
 `permalink` (the output filename) and `route` (the canonical public path). Set
@@ -331,3 +331,13 @@ Run `node --test marketing/test-search.mjs` for browser checks against a plain
 static file server (requires the root Playwright dependency and Chromium).
 `npm test --prefix marketing` checks index coverage and clean reproducible builds
 alongside route and inquiry tests.
+
+### Front-page and search presentation
+
+`homePage: true` in the front-page Markdown loads `public/home.css` and omits
+repeated section labels from shared components. Keep front-page refinements in
+that stylesheet; shared navigation and search live in `public/style.css`.
+The header keeps search alongside the brand and demo action, with a full-width
+field on phones. Search results show page context and highlighted matching words.
+Ctrl+K (Command+K on macOS) focuses search; Up/Down moves between the field and
+results, Enter follows a focused result, and Escape closes the results.

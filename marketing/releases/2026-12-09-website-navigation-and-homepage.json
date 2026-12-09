@@ -1,0 +1,7 @@
+{
+  "id": "website-navigation-and-homepage",
+  "date": "2026-12-09",
+  "version": "2026.12.09.3",
+  "title": "A clearer starting point for exploring Identitybox",
+  "summary": "Explore Identitybox through a more focused front page and a compact header with search close at hand. Search results show page context and highlight matching words. Use Ctrl+K or Command+K to focus search, arrow keys to move through results, and Escape to close them. Website search still runs in your browser and requires JavaScript."
+}

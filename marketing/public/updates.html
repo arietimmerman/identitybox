@@ -28,6 +28,7 @@
 <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/style.css">
+
 <script src="/app.js" defer>
 </script>
 </head>
@@ -37,7 +38,26 @@
   <span>This site and tool are nearly 100% AI-generated and show how to build and use identity governance tools with AI. <a href="/statement">Read more</a></span>
   <button type="button" aria-label="Dismiss showcase notice">Dismiss</button>
 </aside>
-<header><a class="brand" href="/" aria-label="Limosa Identitybox home"><img src="/brand/limosa-bird.png" width="62" height="48" alt=""><span class="brand-wordmark"><span>Limosa</span><small>Identitybox</small></span></a>
+<header>
+<div class="header-top">
+<a class="brand" href="/" aria-label="Limosa Identitybox home"><img src="/brand/limosa-bird.png" width="62" height="48" alt=""><span class="brand-wordmark"><span>Limosa</span><small>Identitybox</small></span></a>
+<div class="site-search" role="search" aria-label="Search the website">
+<label class="visually-hidden" for="site-search-input">Search the website</label>
+<div class="site-search-field">
+<svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+<input id="site-search-input" type="search" placeholder="Search the website…" autocomplete="off" aria-controls="site-search-results" aria-expanded="false" aria-keyshortcuts="Control+k Meta+k">
+<kbd class="search-shortcut" aria-hidden="true">Ctrl K</kbd>
+</div>
+<div id="site-search-results" class="site-search-results" hidden>
+<div class="search-results-heading"><p class="site-search-status" role="status"></p><button type="button" class="site-search-close" aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<ol aria-label="Search results"></ol>
+<div class="search-results-footer"><span>Search across features, guides & releases</span><span><kbd>Esc</kbd> to close</span></div>
+</div>
+<noscript>Enable JavaScript to search this website.</noscript>
+</div>
+<div class="header-actions"><a class="product-link" href="https://identity.limosa.io/">Open Identitybox ↗</a>
+<a class="button demo-nav" data-demo-entry href="https://identity.limosa.io/9f1f5df3-0fbe-4193-9ead-045c3b5494f8/">Try public demo <span aria-hidden="true">↗</span></a></div>
+</div>
 <nav aria-label="Main navigation">
 <details class="nav-group"><summary>Platform</summary><div class="nav-panel">
 <a href="/platform">Platform overview</a><a href="/features/identity-inventory">Identity inventory</a><a href="/features/joiner-mover-leaver">Joiner–Mover–Leaver</a><a href="/features/access-requests">Access requests</a><a href="/features/access-reviews">Access reviews & certification</a><a href="/features/roles-and-lifecycle">Roles & policy</a><a href="/features/provisioning">Provisioning & fulfillment</a><a href="/features/segregation-of-duties">Segregation of duties</a><a href="/features/reporting">Reporting & audit evidence</a>
@@ -46,18 +66,9 @@
 <details class="nav-group"><summary>Resources</summary><div class="nav-panel">
 <a href="/resources">Resource library</a><a href="/workflows">Product walkthroughs</a><a href="/implementation">Implementation guide</a><a href="/architecture">Architecture</a><a href="/evaluation">Evaluation & pricing</a><a href="/updates">Product releases</a>
 </div></details>
-<a href="/security">Security</a><a class="product-link" href="https://identity.limosa.io/">Open Identitybox ↗</a>
-<a class="button demo-nav" data-demo-entry href="https://identity.limosa.io/9f1f5df3-0fbe-4193-9ead-045c3b5494f8/">Try public demo <span aria-hidden="true">↗</span></a>
+<a href="/security">Security</a>
+<a class="mobile-product-link" href="https://identity.limosa.io/">Open Identitybox ↗</a>
 </nav>
-<div class="site-search" role="search" aria-label="Search the website">
-<label for="site-search-input">Search the website</label>
-<input id="site-search-input" type="search" placeholder="Search features, integrations, releases…" autocomplete="off" aria-controls="site-search-results" aria-expanded="false">
-<div id="site-search-results" class="site-search-results" hidden>
-<p class="site-search-status" role="status"></p><ol></ol>
-<button type="button" class="site-search-close">Close search</button>
-</div>
-<noscript>Enable JavaScript to search this website.</noscript>
-</div>
 </header>
 
 <main id="main">
@@ -74,6 +85,13 @@ Calendar versions · Latest first
 </span>
 </div>
 <div id="updates">
+<article class="update" id="website-navigation-and-homepage">
+<div class="update-copy">
+<div class="update-meta"><span class="release-version">Release 2026.12.09.3</span><time datetime="2026-12-09">2026-12-09</time></div>
+<h3>A clearer starting point for exploring Identitybox</h3>
+<p>Explore Identitybox through a more focused front page and a compact header with search close at hand. Search results show page context and highlight matching words. Use Ctrl+K or Command+K to focus search, arrow keys to move through results, and Escape to close them. Website search still runs in your browser and requires JavaScript.</p>
+</div>
+</article>
 <article class="update" id="website-search">
 <div class="update-copy">
 <div class="update-meta"><span class="release-version">Release 2026.12.09.1</span><time datetime="2026-12-09">2026-12-09</time></div>

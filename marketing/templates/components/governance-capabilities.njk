@@ -7,6 +7,6 @@
 ["segregation-of-duties", "05", "Segregation of duties", "Check conflicting access at request time and evaluate existing access."],
 ["reporting", "06", "Reporting & audit evidence", "Search, save and export reports; investigate decisions and execution history."]
 ] %}
-<article><a class="capability-entry" href="/features/{{ item[0] }}"><span class="card-index">{{ item[1] }}</span><div><h3>{{ item[2] }}</h3><p>{{ item[3] }}</p></div><span aria-hidden="true">↗</span></a></article>
+<article><a class="capability-entry" href="/features/{{ item[0] }}">{% if not homePage %}<span class="card-index">{{ item[1] }}</span>{% endif %}<div><h3>{{ item[2] }}</h3><p>{{ item[3] }}</p></div><span aria-hidden="true">↗</span></a></article>
 {% endfor %}
 </div>

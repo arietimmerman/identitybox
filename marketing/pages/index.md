@@ -4,25 +4,27 @@ description: "Govern the identity lifecycle, access requests, certification and 
 permalink: "index.html"
 route: "/"
 cta: true
+homePage: true
 ---
 
 {% from "components/workflow.njk" import workflow %}
 {% from "components/screenshot.njk" import screenshot %}
 
 <section class="ai-home-hero enterprise-home-hero">
-<div>
+<div class="home-hero-copy">
 
-# Who has access?<br><em>Ask your own assistant.</em>
+# <span>Who has access?</span> <em>Ask your own assistant.</em>
 
 <p class="lede">Connect Limosa Identitybox to the AI assistant your team already uses. Ask why someone has access, compare the answer with your team’s policy, and prepare a review in the same conversation.</p>
-<div class="actions"><a class="button" data-demo-entry href="{{ site.demoUrl }}">Try public demo ↗</a><a class="textlink" href="/contact?intent=demo">Book a guided demo →</a></div>
+<div class="actions"><a class="button" data-demo-entry href="{{ site.demoUrl }}">Try public demo ↗</a><a class="textlink" href="/contact?intent=demo">Book a guided demo →</a>
+</div>
+
 <p class="demo-hero-note">Explore the populated demo without signing in. Create your own workspace to configure and try changes.</p>
 <p class="ai-hero-note"><a class="textlink" href="/ai#your-assistant">Why bring your own assistant? →</a></p></div>
 <figure class="ai-hero-art"><img src="/illustrations/badge-access-review.webp" width="1200" height="900" fetchpriority="high" alt="An employee badge branches toward a folder stamped with a checkmark and a locked ledger. A speech bubble with a sparkle sits above the fork."></figure>
 </section>
 <section class="access-example">
 <div>
-<p class="eyebrow">An access question, traced</p>
 <h2>Why can Maya open the finance workspace?</h2>
 <p>Start with the person. Follow the account to the assignment that grants access, then check what the application reports.</p>
 <a class="textlink" href="/features/identity-inventory">Explore the inventory →</a>
@@ -38,16 +40,15 @@ cta: true
 </section>
 <section class="home-directory">
 <div class="directory-intro">
-<p class="eyebrow">Platform capabilities</p>
 <h2>From the first account to the next review.</h2>
 <p>Explore the controls your team uses as people join, change roles and leave.</p>
 <a class="textlink" href="/features/roles-and-lifecycle">Explore roles and policy →</a>
 </div>
 {% include "components/governance-capabilities.njk" %}
 </section>
-<section class="tinted"><div class="feature-evidence"><div><p class="eyebrow">SEE THE WORK, STEP BY STEP</p>
+<section class="tinted home-proof"><div class="feature-evidence"><div>
 
-## A decision is the beginning.<br>Follow what happens next.
+## A decision is the beginning. Follow what happens next.
 
 Set who can request access and which roles they can request. Follow each request through approval, fulfillment and verification.
 
@@ -57,27 +58,38 @@ Set who can request access and which roles they can request. Follow each request
 {{ workflow([["Request", "A person asks for business access"], ["Approve", "Assigned reviewers decide"], ["Fulfill", "A connector or owner carries out the change"], ["Verify", "Target observations establish the result"]], "Access request to verified outcome") }}
 <p class="note">Conceptual workflow. Approval, successful execution and observed access are separate evidence.</p>
 <a class="textlink" href="/workflows#request">Follow the access request walkthrough →</a></section>
-<section class="ai-enterprise"><div><p class="eyebrow">ENTERPRISE CONNECTIONS</p>
+<section class="ai-enterprise"><div>
 
-## Workforce context.<br>Application reach.
+## Workforce context. Application reach.
 
 Bring HR sources, directories and business applications into governance. See the supported inventory and write operations for each connection.
 
-<a class="textlink" href="/integrations#connector-catalog">Explore the connector catalog →</a></div><div class="ai-enterprise-links">
-<a href="/integrations/entra">Microsoft Entra ID <span>↗</span></a><a href="/integrations/workday">Workday <span>↗</span></a><a href="/integrations/successfactors">SAP SuccessFactors <span>↗</span></a><a href="/integrations/salesforce">Salesforce <span>↗</span></a><a href="/integrations/servicenow">ServiceNow <span>↗</span></a><a href="/integrations/scim">SCIM & custom applications <span>↗</span></a></div></section>
+<a class="textlink" href="/integrations#connector-catalog">
+Explore the connector catalog →
+</a>
+</div>
+
+<div class="ai-enterprise-links">
+<a href="/integrations/entra">Microsoft Entra ID <span>↗</span></a><a href="/integrations/workday">Workday <span>↗</span></a><a href="/integrations/successfactors">SAP SuccessFactors <span>↗</span></a><a href="/integrations/salesforce">Salesforce <span>↗</span></a><a href="/integrations/servicenow">ServiceNow <span>↗</span></a><a href="/integrations/scim">SCIM & custom applications <span>↗</span></a>
+</div>
+</section>
 <section class="ai-home-intro"><div class="assistant-overview">
-<div><p class="eyebrow">BRING YOUR OWN ASSISTANT</p>
-<h2>Keep the tools your team already knows.</h2>
+<div><h2>Keep the tools your team already knows.</h2>
 <p>Keep the assistant and model your team uses. Connect Identitybox alongside your policy library and project tools to investigate access with the business context already at hand.</p>
-<a class="textlink" href="/ai#your-assistant">See how a reviewer uses these connections →</a></div>
+<a class="textlink" href="/ai#your-assistant">See how a reviewer uses these connections →</a>
+</div>
+
 {% include "components/assistant-connections.njk" %}
 </div>
 {% include "components/ai-examples.njk" %}
-<a class="textlink" href="/ai">Explore full AI support and client setup →</a></section>
+<a class="textlink" href="/ai">
+Explore full AI support and client setup →
+</a>
+</section>
 {% include "components/mcp-start.njk" %}
 {% include "components/ai-development.njk" %}
 <section class="evaluation-guides">
-<div><p class="eyebrow">Evaluating Identitybox</p><h2>Plan your pilot.</h2><p>Choose a source, a team and an access workflow to test together.</p></div>
+<div><h2>Plan your pilot.</h2><p>Choose a source, a team and an access workflow to test together.</p></div>
 <div class="guide-links">
 <a href="/security">Assess security and data handling <span aria-hidden="true">→</span></a>
 <a href="/implementation">Plan your implementation <span aria-hidden="true">→</span></a>

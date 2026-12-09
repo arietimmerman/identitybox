@@ -28,16 +28,36 @@
 <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/home.css">
 <script src="/app.js" defer>
 </script>
 </head>
-<body>
+<body class="home-page">
 <a class="skip" href="#main">Skip to content</a>
 <aside class="showcase-notice" aria-label="About this site" hidden>
   <span>This site and tool are nearly 100% AI-generated and show how to build and use identity governance tools with AI. <a href="/statement">Read more</a></span>
   <button type="button" aria-label="Dismiss showcase notice">Dismiss</button>
 </aside>
-<header><a class="brand" href="/" aria-label="Limosa Identitybox home"><img src="/brand/limosa-bird.png" width="62" height="48" alt=""><span class="brand-wordmark"><span>Limosa</span><small>Identitybox</small></span></a>
+<header>
+<div class="header-top">
+<a class="brand" href="/" aria-label="Limosa Identitybox home"><img src="/brand/limosa-bird.png" width="62" height="48" alt=""><span class="brand-wordmark"><span>Limosa</span><small>Identitybox</small></span></a>
+<div class="site-search" role="search" aria-label="Search the website">
+<label class="visually-hidden" for="site-search-input">Search the website</label>
+<div class="site-search-field">
+<svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+<input id="site-search-input" type="search" placeholder="Search the website…" autocomplete="off" aria-controls="site-search-results" aria-expanded="false" aria-keyshortcuts="Control+k Meta+k">
+<kbd class="search-shortcut" aria-hidden="true">Ctrl K</kbd>
+</div>
+<div id="site-search-results" class="site-search-results" hidden>
+<div class="search-results-heading"><p class="site-search-status" role="status"></p><button type="button" class="site-search-close" aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<ol aria-label="Search results"></ol>
+<div class="search-results-footer"><span>Search across features, guides & releases</span><span><kbd>Esc</kbd> to close</span></div>
+</div>
+<noscript>Enable JavaScript to search this website.</noscript>
+</div>
+<div class="header-actions"><a class="product-link" href="https://identity.limosa.io/">Open Identitybox ↗</a>
+<a class="button demo-nav" data-demo-entry href="https://identity.limosa.io/9f1f5df3-0fbe-4193-9ead-045c3b5494f8/">Try public demo <span aria-hidden="true">↗</span></a></div>
+</div>
 <nav aria-label="Main navigation">
 <details class="nav-group"><summary>Platform</summary><div class="nav-panel">
 <a href="/platform">Platform overview</a><a href="/features/identity-inventory">Identity inventory</a><a href="/features/joiner-mover-leaver">Joiner–Mover–Leaver</a><a href="/features/access-requests">Access requests</a><a href="/features/access-reviews">Access reviews & certification</a><a href="/features/roles-and-lifecycle">Roles & policy</a><a href="/features/provisioning">Provisioning & fulfillment</a><a href="/features/segregation-of-duties">Segregation of duties</a><a href="/features/reporting">Reporting & audit evidence</a>
@@ -46,33 +66,24 @@
 <details class="nav-group"><summary>Resources</summary><div class="nav-panel">
 <a href="/resources">Resource library</a><a href="/workflows">Product walkthroughs</a><a href="/implementation">Implementation guide</a><a href="/architecture">Architecture</a><a href="/evaluation">Evaluation & pricing</a><a href="/updates">Product releases</a>
 </div></details>
-<a href="/security">Security</a><a class="product-link" href="https://identity.limosa.io/">Open Identitybox ↗</a>
-<a class="button demo-nav" data-demo-entry href="https://identity.limosa.io/9f1f5df3-0fbe-4193-9ead-045c3b5494f8/">Try public demo <span aria-hidden="true">↗</span></a>
+<a href="/security">Security</a>
+<a class="mobile-product-link" href="https://identity.limosa.io/">Open Identitybox ↗</a>
 </nav>
-<div class="site-search" role="search" aria-label="Search the website">
-<label for="site-search-input">Search the website</label>
-<input id="site-search-input" type="search" placeholder="Search features, integrations, releases…" autocomplete="off" aria-controls="site-search-results" aria-expanded="false">
-<div id="site-search-results" class="site-search-results" hidden>
-<p class="site-search-status" role="status"></p><ol></ol>
-<button type="button" class="site-search-close">Close search</button>
-</div>
-<noscript>Enable JavaScript to search this website.</noscript>
-</div>
 </header>
 
 <main id="main">
 <section class="ai-home-hero enterprise-home-hero">
-<div>
-<h1>Who has access?<br><em>Ask your own assistant.</em></h1>
+<div class="home-hero-copy">
+<h1><span>Who has access?</span> <em>Ask your own assistant.</em></h1>
 <p class="lede">Connect Limosa Identitybox to the AI assistant your team already uses. Ask why someone has access, compare the answer with your team’s policy, and prepare a review in the same conversation.</p>
-<div class="actions"><a class="button" data-demo-entry href="https://identity.limosa.io/9f1f5df3-0fbe-4193-9ead-045c3b5494f8/">Try public demo ↗</a><a class="textlink" href="/contact?intent=demo">Book a guided demo →</a></div>
+<div class="actions"><a class="button" data-demo-entry href="https://identity.limosa.io/9f1f5df3-0fbe-4193-9ead-045c3b5494f8/">Try public demo ↗</a><a class="textlink" href="/contact?intent=demo">Book a guided demo →</a>
+</div>
 <p class="demo-hero-note">Explore the populated demo without signing in. Create your own workspace to configure and try changes.</p>
 <p class="ai-hero-note"><a class="textlink" href="/ai#your-assistant">Why bring your own assistant? →</a></p></div>
 <figure class="ai-hero-art"><img src="/illustrations/badge-access-review.webp" width="1200" height="900" fetchpriority="high" alt="An employee badge branches toward a folder stamped with a checkmark and a locked ledger. A speech bubble with a sparkle sits above the fork."></figure>
 </section>
 <section class="access-example">
 <div>
-<p class="eyebrow">An access question, traced</p>
 <h2>Why can Maya open the finance workspace?</h2>
 <p>Start with the person. Follow the account to the assignment that grants access, then check what the application reports.</p>
 <a class="textlink" href="/features/identity-inventory">Explore the inventory →</a>
@@ -88,22 +99,21 @@
 </section>
 <section class="home-directory">
 <div class="directory-intro">
-<p class="eyebrow">Platform capabilities</p>
 <h2>From the first account to the next review.</h2>
 <p>Explore the controls your team uses as people join, change roles and leave.</p>
 <a class="textlink" href="/features/roles-and-lifecycle">Explore roles and policy →</a>
 </div>
 <div class="governance-capabilities">
-<article><a class="capability-entry" href="/features/joiner-mover-leaver"><span class="card-index">01</span><div><h3>Joiner–Mover–Leaver</h3><p>Connect workforce changes to configured access and account policies.</p></div><span aria-hidden="true">↗</span></a></article>
-<article><a class="capability-entry" href="/features/access-requests"><span class="card-index">02</span><div><h3>Access requests</h3><p>Bring eligibility, approvals and fulfillment into a traceable process.</p></div><span aria-hidden="true">↗</span></a></article>
-<article><a class="capability-entry" href="/features/access-reviews"><span class="card-index">03</span><div><h3>Access certification</h3><p>Review a defined scope and follow revocation decisions through remediation.</p></div><span aria-hidden="true">↗</span></a></article>
-<article><a class="capability-entry" href="/features/provisioning"><span class="card-index">04</span><div><h3>Provisioning &amp; fulfillment</h3><p>Track supported connector operations, manual work and verification.</p></div><span aria-hidden="true">↗</span></a></article>
-<article><a class="capability-entry" href="/features/segregation-of-duties"><span class="card-index">05</span><div><h3>Segregation of duties</h3><p>Check conflicting access at request time and evaluate existing access.</p></div><span aria-hidden="true">↗</span></a></article>
-<article><a class="capability-entry" href="/features/reporting"><span class="card-index">06</span><div><h3>Reporting &amp; audit evidence</h3><p>Search, save and export reports; investigate decisions and execution history.</p></div><span aria-hidden="true">↗</span></a></article>
+<article><a class="capability-entry" href="/features/joiner-mover-leaver"><div><h3>Joiner–Mover–Leaver</h3><p>Connect workforce changes to configured access and account policies.</p></div><span aria-hidden="true">↗</span></a></article>
+<article><a class="capability-entry" href="/features/access-requests"><div><h3>Access requests</h3><p>Bring eligibility, approvals and fulfillment into a traceable process.</p></div><span aria-hidden="true">↗</span></a></article>
+<article><a class="capability-entry" href="/features/access-reviews"><div><h3>Access certification</h3><p>Review a defined scope and follow revocation decisions through remediation.</p></div><span aria-hidden="true">↗</span></a></article>
+<article><a class="capability-entry" href="/features/provisioning"><div><h3>Provisioning &amp; fulfillment</h3><p>Track supported connector operations, manual work and verification.</p></div><span aria-hidden="true">↗</span></a></article>
+<article><a class="capability-entry" href="/features/segregation-of-duties"><div><h3>Segregation of duties</h3><p>Check conflicting access at request time and evaluate existing access.</p></div><span aria-hidden="true">↗</span></a></article>
+<article><a class="capability-entry" href="/features/reporting"><div><h3>Reporting &amp; audit evidence</h3><p>Search, save and export reports; investigate decisions and execution history.</p></div><span aria-hidden="true">↗</span></a></article>
 </div>
 </section>
-<section class="tinted"><div class="feature-evidence"><div><p class="eyebrow">SEE THE WORK, STEP BY STEP</p>
-<h2>A decision is the beginning.<br>Follow what happens next.</h2>
+<section class="tinted home-proof"><div class="feature-evidence"><div>
+<h2>A decision is the beginning. Follow what happens next.</h2>
 <p>Set who can request access and which roles they can request. Follow each request through approval, fulfillment and verification.</p>
 </div>
 <figure class="product-shot">
@@ -121,16 +131,22 @@
 </div>
 <p class="note">Conceptual workflow. Approval, successful execution and observed access are separate evidence.</p>
 <a class="textlink" href="/workflows#request">Follow the access request walkthrough →</a></section>
-<section class="ai-enterprise"><div><p class="eyebrow">ENTERPRISE CONNECTIONS</p>
-<h2>Workforce context.<br>Application reach.</h2>
+<section class="ai-enterprise"><div>
+<h2>Workforce context. Application reach.</h2>
 <p>Bring HR sources, directories and business applications into governance. See the supported inventory and write operations for each connection.</p>
-<p><a class="textlink" href="/integrations#connector-catalog">Explore the connector catalog →</a></div><div class="ai-enterprise-links">
-<a href="/integrations/entra">Microsoft Entra ID <span>↗</span></a><a href="/integrations/workday">Workday <span>↗</span></a><a href="/integrations/successfactors">SAP SuccessFactors <span>↗</span></a><a href="/integrations/salesforce">Salesforce <span>↗</span></a><a href="/integrations/servicenow">ServiceNow <span>↗</span></a><a href="/integrations/scim">SCIM &amp; custom applications <span>↗</span></a></div></section></p>
+<a class="textlink" href="/integrations#connector-catalog">
+Explore the connector catalog →
+</a>
+</div>
+<div class="ai-enterprise-links">
+<a href="/integrations/entra">Microsoft Entra ID <span>↗</span></a><a href="/integrations/workday">Workday <span>↗</span></a><a href="/integrations/successfactors">SAP SuccessFactors <span>↗</span></a><a href="/integrations/salesforce">Salesforce <span>↗</span></a><a href="/integrations/servicenow">ServiceNow <span>↗</span></a><a href="/integrations/scim">SCIM & custom applications <span>↗</span></a>
+</div>
+</section>
 <section class="ai-home-intro"><div class="assistant-overview">
-<div><p class="eyebrow">BRING YOUR OWN ASSISTANT</p>
-<h2>Keep the tools your team already knows.</h2>
+<div><h2>Keep the tools your team already knows.</h2>
 <p>Keep the assistant and model your team uses. Connect Identitybox alongside your policy library and project tools to investigate access with the business context already at hand.</p>
-<a class="textlink" href="/ai#your-assistant">See how a reviewer uses these connections →</a></div>
+<a class="textlink" href="/ai#your-assistant">See how a reviewer uses these connections →</a>
+</div>
 <figure class="assistant-connections">
 <figcaption>What connects to your assistant?</figcaption>
 <div class="connection-pair">
@@ -147,19 +163,19 @@
 <p>Each connected source uses its own permissions. You choose which connections to authorize.</p>
 </figure>
 </div>
-<div class="ai-examples"><article><span>01 / CONFIGURE</span>
+<div class="ai-examples"><article><span>Configure</span>
 <h3>From intent to configuration.
 </h3>
 <blockquote>“Help me connect our HR source and map worker records to identities.”</blockquote>
 <p>Your assistant can discover the connector, gather settings, validate configuration and test the saved connection before importing.
 </p>
-<a class="textlink" href="/integrations">Explore the connectors →</a></article><article><span>02 / OPERATE</span>
+<a class="textlink" href="/integrations">Explore the connectors →</a></article><article><span>Operate</span>
 <h3>Get governance work done.
 </h3>
 <blockquote>“Show my pending access reviews and the context for each decision.”</blockquote>
 <p>Your assistant can retrieve your assigned work and submit permitted decisions through the same governed operations as the workspace.
 </p>
-<a class="textlink" href="/features/access-reviews">Explore access reviews →</a></article><article><span>03 / INVESTIGATE</span>
+<a class="textlink" href="/features/access-reviews">Explore access reviews →</a></article><article><span>Investigate</span>
 <h3>Follow the evidence.
 </h3>
 <blockquote>“Find failed provisioning operations and help me understand what happened.”</blockquote>
@@ -169,17 +185,18 @@
 </div>
 <p class="note">Illustrative requests, not a transcript or autonomous execution guarantee. Available actions follow the connected user’s permissions and the application’s configured capabilities.
 </p>
-<p><a class="textlink" href="/ai">Explore full AI support and client setup →</a></section></p>
+<a class="textlink" href="/ai">
+Explore full AI support and client setup →
+</a>
+</section>
 <section class="mcp-start" id="connect-assistant">
 <div>
-<p class="eyebrow">START WITH YOUR AI ASSISTANT</p>
 <h2>One URL.<br>Your first workspace.</h2>
 <p>Add Identitybox to your assistant, then sign in when prompted. No existing Identitybox account or workspace ID needed.</p>
 <p>Use an email magic link, or Google or GitHub when offered. Create or choose your own workspace and approve the connection. Your assistant can then help you configure the platform.</p>
 <a class="textlink" href="/ai#client-guides">Choose your assistant →</a>
 </div>
 <div class="mcp-connect-card">
-<p class="eyebrow">REMOTE MCP SERVER URL</p>
 <p>For demo and testing only. Use synthetic data and review the <a href="/terms">demo terms</a> before connecting.</p>
 <code>https://identity.limosa.io/mcp</code>
 <button type="button" class="button" data-copy-mcp="https://identity.limosa.io/mcp">Copy MCP URL</button>
@@ -194,8 +211,6 @@
 </figcaption>
 </figure>
 <div>
-<p class="eyebrow">AI IN HOW WE BUILD
-</p>
 <h2>Built with AI.<br>Improved continuously.
 </h2>
 <p class="ai-development-lede">AI is the main driver behind our fast development cycles.
@@ -208,7 +223,7 @@
 </div>
 </section>
 <section class="evaluation-guides">
-<div><p class="eyebrow">Evaluating Identitybox</p><h2>Plan your pilot.</h2><p>Choose a source, a team and an access workflow to test together.</p></div>
+<div><h2>Plan your pilot.</h2><p>Choose a source, a team and an access workflow to test together.</p></div>
 <div class="guide-links">
 <a href="/security">Assess security and data handling <span aria-hidden="true">→</span></a>
 <a href="/implementation">Plan your implementation <span aria-hidden="true">→</span></a>
@@ -217,7 +232,7 @@
 </section>
 
 
-<section class="cta"><div><p class="eyebrow">YOUR NEXT STEP</p><h2>See governance in practice.</h2><p>Explore the public demo or bring your applications and governance questions to a guided conversation.</p></div><div class="cta-actions"><a class="button light" data-demo-entry href="https://identity.limosa.io/9f1f5df3-0fbe-4193-9ead-045c3b5494f8/">Try public demo ↗</a><a class="textlink" href="/contact?intent=demo">Book a guided demo →</a></div></section>
+<section class="cta"><div><h2>See governance in practice.</h2><p>Explore the public demo or bring your applications and governance questions to a guided conversation.</p></div><div class="cta-actions"><a class="button light" data-demo-entry href="https://identity.limosa.io/9f1f5df3-0fbe-4193-9ead-045c3b5494f8/">Try public demo ↗</a><a class="textlink" href="/contact?intent=demo">Book a guided demo →</a></div></section>
 
 </main>
 <footer><div class="footer-top"><div><a class="brand" href="/"><img src="/brand/limosa-bird.png" width="62" height="48" alt=""><span class="brand-wordmark"><span>Limosa</span><small>Identitybox</small></span></a><p>Identity governance and administration.<br>Configured and operated with AI.</p></div>
