@@ -163,3 +163,5 @@ Read the architecture guide →
 <a class="textlink" href="/environments">Explore tenant forks and version pinning →</a>
 
 </section>
+
+{% include "components/open-source.njk" %}

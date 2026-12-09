@@ -1,6 +1,6 @@
 ---
 title: "Identity governance and administration, with AI"
-description: "Govern the identity lifecycle, access requests, certification and provisioning. Configure and operate Identitybox through the web workspace or your AI assistant."
+description: "Open source identity governance. Govern the identity lifecycle, access requests, certification and provisioning. Configure and operate Identitybox through the web workspace or your AI assistant."
 permalink: "index.html"
 route: "/"
 cta: true
@@ -19,6 +19,7 @@ homePage: true
 <div class="actions"><a class="button" data-demo-entry href="{{ site.demoUrl }}">Try public demo ↗</a><a class="textlink" href="/contact?intent=demo">Book a guided demo →</a>
 </div>
 
+<p class="demo-hero-note">Open source identity governance. <a class="textlink" href="{{ site.repositoryUrl }}">View the code on GitHub ↗</a></p>
 <p class="demo-hero-note">Explore the populated demo without signing in. Create your own workspace to configure and try changes.</p>
 <p class="ai-hero-note"><a class="textlink" href="/ai#your-assistant">Why bring your own assistant? →</a></p></div>
 <figure class="ai-hero-art"><img src="/illustrations/badge-access-review.webp" width="1200" height="900" fetchpriority="high" alt="An employee badge branches toward a folder stamped with a checkmark and a locked ledger. A speech bubble with a sparkle sits above the fork."></figure>
@@ -88,6 +89,7 @@ Explore full AI support and client setup →
 </section>
 {% include "components/mcp-start.njk" %}
 {% include "components/ai-development.njk" %}
+{% include "components/open-source.njk" %}
 <section class="evaluation-guides">
 <div><h2>Plan your pilot.</h2><p>Choose a source, a team and an access workflow to test together.</p></div>
 <div class="guide-links">
