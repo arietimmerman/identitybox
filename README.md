@@ -35,6 +35,14 @@ Browse a populated Identitybox tenant with fictional data, without signing in or
 
 *Dashboard with fictional demo records. See the [product guide](docs/product.md) for a walkthrough.*
 
+## Why Identitybox
+
+- **Real multi-tenancy:** each organization has its own data, configuration, authentication and audit boundary.
+- **Forkable tenants:** create independent sandboxes from an existing tenant instead of sharing a fixed set of test environments. Forks start with schedules and remote integrations disabled; copying is not anonymization. See [tenant forks](docs/tenant-forks.md).
+- **AI-native operation:** configure and operate Identitybox through your own assistant using [MCP](docs/mcp.md), within the connected user's permissions.
+- **API access:** automate supported governance and configuration operations through the [JSON management API](docs/api.md), with discoverable operations and schemas.
+- **Transformation scripts:** combine built-in attribute transforms with custom JavaScript for identity and provisioning mappings, executed in an isolated runtime with enforced limits. See [transforms](docs/transforms.md).
+
 ## What the product does
 
 - Connect applications through CSV, Microsoft Entra ID, SCIM and configurable web services; aggregate inventory and correlate accounts to identities.
