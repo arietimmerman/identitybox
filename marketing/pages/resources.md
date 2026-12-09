@@ -19,3 +19,5 @@ cta: true
 <article><a class="feature-card" href="{{ item[0] }}"><span class="card-index">{{ item[1] }}</span><h2>{{ item[2] }}</h2><p>{{ item[3] }}</p><span class="card-link">Read more <span aria-hidden="true">↗</span></span></a></article>
 {% endfor %}
 </div></section>
+
+{% include "components/site-directory.njk" %}

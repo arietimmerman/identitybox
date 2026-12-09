@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "npm run build && concurrently --kill-others --names pages,server \"npm run build:watch\" \"npm run dev:server\"",
     "start": "node server.mjs",
-    "test": "node --test test.mjs test-build.mjs",
+    "test": "node --test test.mjs test-build.mjs test-search-engine.mjs",
     "build": "node scripts/build-pages.mjs",
     "build:watch": "eleventy --config=eleventy.config.mjs --watch",
     "dev:server": "node --env-file-if-exists=.env --watch server.mjs"

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://limosa.io/search-index.schema.json",
+  "title": "Identitybox public website search index, version 1",
+  "description": "Public marketing pages only. Full main-content text; no application or tenant data.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "url",
+      "canonicalUrl",
+      "title",
+      "description",
+      "language",
+      "text"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "pattern": "^/[^?#]+\\.html$",
+        "description": "Generated HTML path; works without clean-URL rewrite rules."
+      },
+      "canonicalUrl": {
+        "type": "string",
+        "format": "uri",
+        "description": "Absolute canonical URL for discovery and citation."
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": {
+        "type": "string",
+        "minLength": 1
+      },
+      "language": {
+        "type": "string",
+        "const": "en"
+      },
+      "text": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Plain text from rendered main content, excluding shared navigation and scripts."
+      }
+    }
+  }
+}

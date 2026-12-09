@@ -1,0 +1,23 @@
+<section id="site-directory" class="ai-faq">
+<h2>Website index</h2>
+<p>Browse every public page, including product information, integration guides and releases. These links work without JavaScript.</p>
+<details>
+<summary>Product, guides and resources</summary>
+<ul>
+{% for item in collections.all | sort(attribute='data.title') %}{% if item.inputPath.endsWith('.md') %}
+<li><a class="textlink" href="{{ item.data.route }}">{{ item.data.title | escape }}</a> — {{ item.data.description | escape }}</li>
+{% endif %}{% endfor %}
+</ul>
+</details>
+<details>
+<summary>Integration guides</summary>
+<ul>
+{% for connector in connectors %}
+<li><a class="textlink" href="/integrations/{{ connector.id }}">{{ connector.label | escape }}</a> — {{ connector.description | escape }}</li>
+{% endfor %}
+</ul>
+</details>
+<h3>For automated readers</h3>
+<p>The <a class="textlink" href="/search-index.json">full-text JSON index</a> contains the public content used by website search. The <a class="textlink" href="/search-manifest.json">search manifest</a> documents its format and matching rules. Use the <a class="textlink" href="/search-index.schema.json">JSON Schema</a> to validate entries and the <a class="textlink" href="/site-search.mjs">shared matching module</a> to reproduce the website’s ranked results. All files are static; download the index and search it locally.</p>
+<p>For discovery, see the <a class="textlink" href="/llms.txt">website guide for agents</a> and <a class="textlink" href="/sitemap.xml">XML sitemap</a>. Search covers this public website; it does not expose workspace or tenant records.</p>
+</section>

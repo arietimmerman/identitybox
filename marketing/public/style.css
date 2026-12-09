@@ -669,3 +669,8 @@ header nav > a, header nav .nav-group > summary { min-height: 46px; display: fle
   header nav { column-gap: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .site-search input { transition: none; } }
+
+/* Inline discovery links must wrap naturally in prose and directory entries. */
+#site-directory p { max-width: 72ch; }
+#site-directory .textlink { display: inline; padding: 0; text-decoration: underline; text-underline-offset: .2em; }
+#site-directory li { font-size: 15px; line-height: 1.7; margin-block: 12px; }
