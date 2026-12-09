@@ -12,6 +12,14 @@
       },
       "options": {
         "cwd": "${workspaceFolder}"
+      },
+      "detail": "Start database, migrations, isolated runner, API, frontend, worker and marketing watcher.",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "runOptions": {
+        "instanceLimit": 1
       }
     },
     {
@@ -28,12 +36,22 @@
       },
       "options": {
         "cwd": "${workspaceFolder}"
-      }
+      },
+      "detail": "Stop this checkout\u2019s services, preserve database volumes, then start the complete environment."
     },
     {
       "label": "Identitybox: stop all",
       "type": "shell",
       "command": "npm run dev:stop",
+      "problemMatcher": [],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
+    },
+    {
+      "label": "Identitybox: inspect restart targets",
+      "type": "shell",
+      "command": "npm run dev:restart -- --dry-run",
       "problemMatcher": [],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -131,7 +149,6 @@
         "reveal": "silent"
       },
       "runOptions": {
-        "runOn": "folderOpen",
         "instanceLimit": 1
       },
       "options": {

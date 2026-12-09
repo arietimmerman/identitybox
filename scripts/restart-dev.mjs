@@ -40,8 +40,9 @@ function developmentProcesses() {
   const selected = new Set(processes.filter(p =>
     !protectedIds.has(p.pid) && (p.cwd === root || p.cwd.startsWith(root + sep)) &&
     /\/node(?:js)?$/.test(p.executable) && (
-      /^npm (?:run )?(?:dev|dev:all|worker:dev)(?:\s|$)/.test(p.args) ||
-      /(?:^|[ /])(?:vite|ts-node-dev|concurrently)(?:[ /]|$)/.test(p.args)
+      /^npm (?:run )?(?:dev|dev:all|dev:services|worker:dev)(?:\s|$)/.test(p.args) ||
+      /(?:^|[ /])(?:vite|ts-node-dev|concurrently|eleventy)(?:[ /]|$)/.test(p.args) ||
+      (p.cwd === resolve(root, 'marketing') && /(?:^| )server\.mjs(?: |$)/.test(p.args))
     )
   ).map(p => p.pid));
   // Include children before terminating supervisors, so detached watcher children
@@ -72,7 +73,7 @@ async function stop() {
   if (dryRun) {
     console.log('Process IDs:', local.map(p => p.pid).join(', ') || 'none');
     console.log('Containers:', containers.join(', ') || 'none');
-    console.log('Then stop Compose transform-runner and postgres; start runner, database, migrations, API, frontend and worker.');
+    console.log('Then stop Compose transform-runner and postgres; start runner, database, migrations, API, frontend, worker and marketing watcher.');
     return;
   }
   for (const p of local) {

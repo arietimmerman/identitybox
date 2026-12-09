@@ -21,7 +21,7 @@
     "transforms:up": "node scripts/transforms-up.mjs",
     "transforms:down": "docker compose -f compose.transforms.yaml down",
     "worker": "npm run worker -w @identitybox/api",
-    "dev:all": "npm run transforms:up && npm run dev",
+    "dev:all": "npm run transforms:up && npm run db:up && npm run migration:run && concurrently -k -n product,marketing \"npm run dev:services\" \"npm run dev --prefix marketing\"",
     "dev:restart": "node scripts/restart-dev.mjs",
     "dev:stop": "node scripts/restart-dev.mjs --stop",
     "setup:agent": "node scripts/setup-agent.mjs",

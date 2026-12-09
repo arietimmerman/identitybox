@@ -2,7 +2,9 @@
 
 For product orientation and quick start, see the [repository README](../README.md). For environments without Docker, see [cloud development](cloud-development.md).
 
-In VS Code, run **Tasks: Run Task → Identitybox: restart all** to stop running workspace services and restart the transform runner, PostgreSQL, migrations, API, frontend and worker. **Identitybox: start all** starts the same complete stack; **Identitybox: stop all** stops it. Database volumes are preserved. Restart/stop support Linux and WSL and require Docker access; they also stop the `identitybox-{api,web,worker}-dev` containers when mounted from this checkout. Workers have up to five minutes to finish active work. Use `npm run dev:restart -- --dry-run` to inspect the stop targets without changing services.
+In VS Code, use **Tasks: Run Build Task** (`Ctrl+Shift+B`) to run **Identitybox: start all** (`npm run dev:all`). For an existing or partial stack, run **Tasks: Run Task → Identitybox: restart all** to stop running workspace services and restart the transform runner, PostgreSQL, migrations, API, frontend, worker and marketing server/watcher. **Identitybox: start all** starts the same complete stack; **Identitybox: stop all** stops it. Database volumes are preserved. Restart/stop support Linux and WSL and require Docker access; they also stop the `identitybox-{api,web,worker}-dev` containers when mounted from this checkout. Workers have up to five minutes to finish active work. Use `npm run dev:restart -- --dry-run` to inspect the stop targets without changing services.
+
+The full-stack command includes marketing; do not also launch the standalone marketing task. Individual service tasks remain available for focused work. Compose honors `COMPOSE_FILE` in `.env`, including ignored local port overrides. If another project owns port 5432, bind Identitybox PostgreSQL to a free loopback port using a Compose `ports: !override` and update both database URLs without changing their roles. Preserve the existing volume and leave the other project running.
 
 Use Node 22 or later. Copy `.env.example` to `.env`, install with `npm ci`, then run `npm run dev`.
 

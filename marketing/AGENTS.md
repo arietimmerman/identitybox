@@ -52,9 +52,10 @@ when editing Markdown or templates. The watcher rebuilds generated HTML on saves
 The site is served at http://localhost:3090 with the real release feed and inquiry
 API. Browser refresh remains manual; `--watch` does not enable browser live reload.
 
-The VS Code task **Identitybox: marketing** starts this combined command on folder
-open (after VS Code allows automatic tasks). It can also be launched manually via
-Tasks: Run Task. Install root and marketing dependencies before running it. Keep
+The full-stack **Identitybox: start all** and **Identitybox: restart all** tasks
+include this combined command. **Tasks: Run Build Task** (`Ctrl+Shift+B`) starts
+the full environment. Use **Identitybox: marketing** via Tasks: Run Task only
+when running marketing separately; it no longer starts automatically on folder open. Install root and marketing dependencies before running it. Keep
 one instance per checkout; stop an existing standalone server before starting the
 combined command. When restoring development services, ensure this task/watcher
 is running too, including after a full workspace restart. Verify a source save
