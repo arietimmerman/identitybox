@@ -77,7 +77,9 @@ For customer JavaScript transforms and rules, install gVisor `runsc` and run `np
 
 Detailed tenant setup, VS Code tasks, production configuration and worker operations are in [development and operations](docs/development.md).
 
-## Codex Cloud and other hosted workspaces
+## AI agents and hosted workspaces
+
+AI coding agents should start with [AGENTS.md](AGENTS.md), then read the applicable instructions in the directories they change. It covers product boundaries, repository navigation, testing and safe handling of local changes. Tool-specific entry files point back to this shared guidance.
 
 Use Node 22 and set the environment setup command to:
 
@@ -87,7 +89,7 @@ npm run setup:agent
 
 Setup needs npm registry access. You can build and run service-independent tests without Docker, a database or external credentials. To run the application with an existing PostgreSQL service, configure `.env`, apply migrations, then run `npm run dev:services`; this command does not invoke Docker.
 
-Follow [cloud development](docs/cloud-development.md) for Codex environment settings, native PostgreSQL setup, browser previews, disposable test databases and the gVisor boundary. To use the application in a preview, start its API, database and worker as well.
+Follow [cloud development](docs/cloud-development.md) for hosted environment settings, native PostgreSQL setup, browser previews, disposable test databases and the gVisor boundary. To use the application in a preview, start its API, database and worker as well.
 
 ## Repository map
 
