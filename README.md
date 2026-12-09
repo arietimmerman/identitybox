@@ -13,6 +13,7 @@
 </p>
 
 <p align="center">
+  <a href="https://identity.limosa.io/9f1f5df3-0fbe-4193-9ead-045c3b5494f8/"><strong>Try the public demo</strong></a> ·
   <a href="https://limosa.io">Website</a> ·
   <a href="#quick-start-local-application">Quick start</a> ·
   <a href="docs/README.md">Documentation</a> ·
@@ -23,6 +24,10 @@
 Limosa Identitybox is an open-source identity governance and administration (IGA) application. It helps you see who has access across your applications, decide who should have it, and track whether approved changes actually happened.
 
 Connect an HR source, bring in application accounts and entitlements, and link them to people or other governed identities. Employees can request access, owners can approve it, and administrators can follow provisioning and access reviews in one place. Each organization has its own tenant, with searchable directories, configuration editors and an audit trail for access decisions.
+
+**[Try the public demo](https://identity.limosa.io/9f1f5df3-0fbe-4193-9ead-045c3b5494f8/)**
+
+Browse a populated Identitybox tenant with fictional data, without signing in or installing anything. The public demo is read-only.
 
 <p align="center">
   <img src="marketing/public/screenshots/dashboard.png" width="960" alt="Identitybox administration dashboard showing identity counts, application inventory and access governance progress with synthetic demo data">
