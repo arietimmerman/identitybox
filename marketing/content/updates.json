@@ -4,7 +4,7 @@
     "date": "2026-12-09",
     "version": "2026.12.09.5",
     "title": "External destinations for application connections",
-    "summary": "Application connectors now require public external destinations, including in development. Private-network and local connections are rejected; LDAP endpoint approval does not override this restriction. Existing private-network connections need an external endpoint. Custom scripts continue to run without network access."
+    "summary": "Application connectors now require public external destinations, in production. Local development allows local and private destinations for connector testing. Private-network and local connections are rejected; LDAP endpoint approval does not override this restriction. Existing private-network connections need an external endpoint. Custom scripts continue to run without network access."
   },
   {
     "id": "public-website-search-data",

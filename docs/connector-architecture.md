@@ -467,7 +467,7 @@ The [additional enterprise connector matrix](enterprise-connectors.md#additional
 
 ## External network boundary
 
-Customer connector destinations must be public external systems. HTTP connectors,
+In production, customer connector destinations must be public external systems. HTTP connectors,
 including OAuth token requests and pagination, use a dedicated HTTPS transport
 that refuses redirects and checks every DNS answer when opening a socket. Private,
 loopback, link-local/metadata, shared and reserved ranges are rejected, including
@@ -478,10 +478,10 @@ Keep these origins accurate, including behind NAT; operators must enforce networ
 egress rules for any additional public addresses or unusual routing that maps
 public destinations into internal services.
 
-`OIDC_ALLOW_LOCALHOST` does not relax connector policy, even in development.
-LDAP additionally requires operator endpoint approval, a DNS hostname, LDAPS and
-the same socket-level address checks. Approval cannot authorize private endpoints.
-Existing private-network connector configurations must move to external endpoints.
+`NODE_ENV=development` allows local, private and self destinations, including HTTP, for local connector testing. All other environments retain the strict policy. `OIDC_ALLOW_LOCALHOST` cannot relax production connector policy.
+LDAP requires LDAPS and operator endpoint approval. Production additionally
+requires a DNS hostname and the same socket-level address checks. In production, approval cannot authorize private endpoints.
+Production private-network connector configurations must move to external endpoints.
 Customer JavaScript has no networking API and runs in disposable gVisor containers
 with `--network=none`; it cannot connect to connectors, the runner host or internal
 services. The operator-configured API-to-runner control connection is separate

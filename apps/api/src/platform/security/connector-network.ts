@@ -8,9 +8,11 @@ import { Agent, fetch as httpFetch } from 'undici';
 
 const normalized = (address: string) => ipaddr.process(address).toNormalizedString();
 
-/** No development or operator allowlist exception for customer-controlled connections. */
+// Only the explicitly selected local development runtime relaxes destination policy.
+export const localConnectorNetwork = () => process.env.NODE_ENV === 'development';
 export function externalAddress(address: string): boolean {
   try {
+    if (localConnectorNetwork()) return !!ipaddr.process(address);
     const parsed = ipaddr.process(address);
     if (parsed.range() !== 'unicast') return false;
     return !Object.values(networkInterfaces())
@@ -27,6 +29,16 @@ export function externalUrl(value: string, protocol = 'https:'): URL {
     url = new URL(value);
   } catch {
     throw new BadRequestException('Enter a public external URL');
+  }
+  if (localConnectorNetwork()) {
+    if (
+      ![protocol, ...(protocol === 'https:' ? ['http:'] : [])].includes(url.protocol) ||
+      url.username ||
+      url.password ||
+      url.hash
+    )
+      throw new BadRequestException('Enter a valid connector URL');
+    return url;
   }
   const host = url.hostname.replace(/^\[|\]$/g, '');
   const ownHosts = [process.env.APP_ORIGIN, process.env.PUBLIC_ORIGIN]
@@ -52,6 +64,12 @@ export function externalUrl(value: string, protocol = 'https:'): URL {
 export const externalLookup: LookupFunction = (hostname, options, callback) => {
   void (async () => {
     const addresses = await lookup(hostname, { all: true });
+    if (localConnectorNetwork()) {
+      if (!addresses.length) throw new Error('Connection destination did not resolve');
+      if (options.all) callback(null, addresses);
+      else callback(null, addresses[0].address, addresses[0].family);
+      return;
+    }
     const ownAddresses = new Set<string>();
     for (const origin of [process.env.APP_ORIGIN, process.env.PUBLIC_ORIGIN]) {
       if (!origin) continue;

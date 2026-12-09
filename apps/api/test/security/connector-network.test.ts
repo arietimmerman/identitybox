@@ -19,9 +19,9 @@ const resolve = (hostname: string) =>
     ),
   );
 
-test('customer URLs reject private, metadata, mapped, alternate and local addresses even with OIDC development bypass', async () => {
+test('customer URLs reject private, metadata, mapped, alternate and local addresses in production even with OIDC localhost flag', async () => {
   const old = { ...process.env };
-  process.env.NODE_ENV = 'development';
+  process.env.NODE_ENV = 'production';
   process.env.OIDC_ALLOW_LOCALHOST = 'true';
   process.env.APP_ORIGIN = 'https://identitybox.example';
   try {
@@ -118,5 +118,35 @@ test('connector transports never default to unrestricted fetch', () => {
     if (!filename.endsWith('.ts')) continue;
     const source = readFileSync(resolvePath(directory, filename), 'utf8');
     assert.doesNotMatch(source, /(?:=|defaultTransport:)\s*fetch\b|\bfetch\s*\(/, filename);
+  }
+});
+
+test('local development allows HTTP, private addresses and self destinations without resolving the public origin', async () => {
+  const old = { ...process.env };
+  process.env.NODE_ENV = 'development';
+  process.env.APP_ORIGIN = 'https://identitybox.example';
+  mock.method(dns, 'lookup', async (hostname: string) => {
+    assert.equal(hostname, 'localhost');
+    return [{ address: '127.0.0.1', family: 4 }];
+  });
+  try {
+    for (const url of [
+      'http://localhost:5173',
+      'http://10.0.0.1',
+      'https://identitybox.example',
+      'https://[::1]',
+    ])
+      assert.equal(externalUrl(url).href, new URL(url).href);
+    assert.equal(externalAddress('127.0.0.1'), true);
+    assert.equal(externalUrl('ldaps://127.0.0.1', 'ldaps:').hostname, '127.0.0.1');
+    assert.deepEqual(await resolve('localhost'), [{ address: '127.0.0.1', family: 4 }]);
+    for (const mode of ['production', 'test', '']) {
+      process.env.NODE_ENV = mode;
+      assert.throws(() => externalUrl('http://localhost:5173'));
+      assert.equal(externalAddress('127.0.0.1'), false);
+    }
+  } finally {
+    process.env = old;
+    mock.restoreAll();
   }
 });
