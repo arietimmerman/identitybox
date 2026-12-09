@@ -126,3 +126,5 @@ Test supported connector operations, credential access, transforms and manual fu
 </div>
 
 </section>
+
+{% include "components/open-source.njk" %}

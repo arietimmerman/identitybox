@@ -386,3 +386,7 @@ contains marketing pages only, never private application or tenant data. Tests
 verify directory coverage without JavaScript, content types, browser/CLI ranking
 parity, deterministic rebuilds and custom-origin URLs. Indexing and visibility
 by external search services require separate live verification after deployment.
+
+### Open source and issue reporting
+
+The shared navigation links directly to the repository configured in `site.config.json`. Home, platform, architecture, evaluation and resources explain the AGPL-licensed source and its practical benefits. Resources and contact direct bugs and feature requests to GitHub Issues; security concerns follow the repository security policy. Repository, issues, license and security-policy links use the shared site-config resolver.

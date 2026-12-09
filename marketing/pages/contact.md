@@ -15,6 +15,8 @@ route: "/contact"
 
 Request a guided demo, discuss pricing and implementation, or ask a support question. Include your key applications and the outcome you want to evaluate.
 
+<p>Found a bug or have a feature request? <a class="textlink" href="{{ site.issuesUrl }}">Open an issue on GitHub ↗</a>. See <a class="textlink" href="/resources#issues">what to include in your report</a>. For security vulnerabilities, use the <a class="textlink" href="{{ site.securityPolicyUrl }}">private reporting instructions</a>.</p>
+
 <p class="muted">Sales inquiries request a conversation. A meeting is only confirmed once arranged with you.</p>
 
 </div>

@@ -34,3 +34,5 @@ cta: true
 - What hosting, security, data handling and support requirements need agreement?
 
 <p>For security questionnaires, contractual documents or deployment requirements, describe what your procurement team needs. Availability and scope will be confirmed in the conversation.</p><a class="textlink" href="/contact?intent=security">Discuss security and procurement →</a></section>
+
+{% include "components/open-source.njk" %}

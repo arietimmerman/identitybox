@@ -119,3 +119,13 @@ Your organization chooses the assistant provider, account settings and resources
 Request the security, privacy and contractual information your organization needs. Specify requirements for data location, subprocessors, processing terms, assessment evidence and support. Availability and scope of documents will be confirmed; this website does not claim an ISO or SOC certification.
 
 <div class="actions"><a class="button" href="/contact?intent=security">Discuss security requirements →</a><a class="textlink" href="/implementation">Review implementation responsibilities →</a></div></section>
+
+<section>
+
+## Review the code. Report security concerns privately.
+
+Identitybox is open source. Your security team can [inspect the implementation on GitHub]({{ site.repositoryUrl }}) as part of its assessment, including tenant boundaries and permission checks.
+
+Report ordinary bugs through [GitHub Issues]({{ site.issuesUrl }}). For suspected vulnerabilities, follow our [security policy]({{ site.securityPolicyUrl }}) to arrange private reporting. Keep exploit details and customer data out of public issues.
+
+</section>
