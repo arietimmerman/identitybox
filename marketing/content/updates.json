@@ -1,5 +1,12 @@
 [
   {
+    "id": "public-website-search-data",
+    "date": "2026-12-09",
+    "version": "2026.12.09.4",
+    "title": "Reuse website search from your own tools",
+    "summary": "Agents and other tools can download the public website’s full-text search index, with page descriptions and canonical links, and use the same matching code as the website. A static website directory, search manifest, JSON Schema and agent guide make the content easier to discover without running browser JavaScript. These files contain public website content only; they do not expose workspace or tenant records. Search engines choose whether and when to index public pages."
+  },
+  {
     "id": "website-navigation-and-homepage",
     "date": "2026-12-09",
     "version": "2026.12.09.3",

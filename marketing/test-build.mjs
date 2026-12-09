@@ -28,7 +28,17 @@ test('clean Eleventy build reproduces all committed pages and supports a differe
     const index = JSON.parse(await readFile(path.join(output, 'search-index.json'), 'utf8'));
     assert.equal(index.length, files.length);
     assert.deepEqual(index.map(entry => entry.url).sort(), files.map(file => '/' + file).sort());
-    assert.ok(index.every(entry => entry.title && entry.text));
+    assert.ok(index.every(entry => entry.title && entry.description && entry.text && entry.language === 'en'));
+    assert.equal(new Set(index.map(entry => entry.canonicalUrl)).size, files.length);
+    for (const artifact of ['search-index.json', 'search-manifest.json', 'search-index.schema.json', 'llms.txt']) {
+      assert.equal(await readFile(path.join(output, artifact), 'utf8'), await readFile(path.join(root, 'public', artifact), 'utf8'), `${artifact}: regenerate the committed artifact`);
+    }
+    const directory = await readFile(path.join(output, 'resources.html'), 'utf8');
+    const guide = await readFile(path.join(output, 'llms.txt'), 'utf8');
+    for (const entry of index) {
+      assert.ok(directory.includes(`href="${new URL(entry.canonicalUrl).pathname}"`), `directory missing ${entry.canonicalUrl}`);
+      assert.ok(guide.includes(entry.canonicalUrl), `agent guide missing ${entry.canonicalUrl}`);
+    }
     assert.ok(index.find(entry => entry.url === '/updates.html').text.includes('Release '));
     assert.ok(index.find(entry => entry.url === '/integrations/workday.html').text.includes('Workday'));
     assert.ok(files.includes('contact.html') && files.includes('privacy.html') && files.includes('terms.html'));
@@ -36,6 +46,8 @@ test('clean Eleventy build reproduces all committed pages and supports a differe
       const html = await readFile(path.join(output, file), 'utf8');
       assert.equal(html, await readFile(path.join(root, 'public', file), 'utf8'), `${file}: regenerate the committed HTML`);
       assert.doesNotMatch(html, /\{%|\{\{/, file);
+      assert.match(html, /rel="search" type="application\/json" href="\/search-manifest.json"/, file);
+      assert.match(html, /rel="help" type="text\/plain" href="\/llms.txt"/, file);
       if (file === 'statement.html') {
         assert.match(html, /href="\/statement.css"/);
         assert.doesNotMatch(html, /class="showcase-notice"|src="\/app.js"/);
@@ -49,6 +61,15 @@ test('clean Eleventy build reproduces all committed pages and supports a differe
       assert.match(html, /<footer>[\s\S]*© \d{4} a11n B\.V\.[\s\S]*href="\/contact#company-details"[\s\S]*<\/footer>/, file);
     }
     await build('https://marketing.example', 'https://identity.limosa.io');
+    const customIndex = JSON.parse(await readFile(path.join(output, 'search-index.json'), 'utf8'));
+    assert.ok(customIndex.every(entry => new URL(entry.canonicalUrl).origin === 'https://marketing.example'));
+    const manifest = JSON.parse(await readFile(path.join(output, 'search-manifest.json'), 'utf8'));
+    for (const key of ['index', 'schema', 'engine', 'directory', 'sitemap']) assert.equal(new URL(manifest[key]).origin, 'https://marketing.example', key);
+    assert.equal(manifest.pageCount, files.length);
+    const schema = JSON.parse(await readFile(path.join(output, 'search-index.schema.json'), 'utf8'));
+    assert.equal(schema.$id, 'https://marketing.example/search-index.schema.json');
+    const customGuide = await readFile(path.join(output, 'llms.txt'), 'utf8');
+    for (const entry of customIndex) assert.ok(customGuide.includes(entry.canonicalUrl));
     const sitemap = await readFile(path.join(output, 'sitemap.xml'), 'utf8');
     assert.equal((sitemap.match(/<loc>/g) || []).length, files.length);
     for (const file of files) {

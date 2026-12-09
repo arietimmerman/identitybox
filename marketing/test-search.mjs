@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {createServer as staticServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
+import {searchPages} from './public/site-search.mjs';
 
 // Deliberately use a plain file server: no marketing API or route rewrites.
 test('website search works on static hosting at desktop and mobile sizes', async () => {
@@ -12,7 +13,7 @@ test('website search works on static hosting at desktop and mobile sizes', async
       if (pathname.includes('..')) throw Error();
       const file = pathname === '/' ? '/index.html' : pathname;
       const data = await readFile(new URL('./public' + file, import.meta.url));
-      res.setHeader('Content-Type', file.endsWith('.js') ? 'text/javascript' : file.endsWith('.css') ? 'text/css' : file.endsWith('.json') ? 'application/json' : 'text/html');
+      res.setHeader('Content-Type', /\.m?js$/.test(file) ? 'text/javascript' : file.endsWith('.css') ? 'text/css' : file.endsWith('.json') ? 'application/json' : 'text/html');
       res.end(data);
     } catch { res.statusCode = 404; res.end(); }
   });
@@ -31,6 +32,8 @@ test('website search works on static hosting at desktop and mobile sizes', async
       await search.fill('Workday');
       await page.waitForFunction(() => document.querySelector('.site-search-status').textContent.includes('results'));
       assert.ok(await page.locator('.site-search-results a').count());
+      const entries = await (await fetch(origin + '/search-index.json')).json();
+      assert.deepEqual(await page.locator('.site-search-results a').evaluateAll(links => links.map(link => link.getAttribute('href'))), searchPages(entries, 'Workday').map(entry => entry.url));
       assert.ok(await page.locator('.site-search-results mark').count());
       const panel = await page.locator('.site-search-results').boundingBox();
       assert.ok(panel.x >= 0 && panel.x + panel.width <= width + 1, `search panel outside viewport at ${width}`);
@@ -65,6 +68,16 @@ test('website search works on static hosting at desktop and mobile sizes', async
     await page.unroute('**/search-index.json');
     await page.locator('#site-search-input').fill('role');
     await page.waitForFunction(() => document.querySelector('.site-search-results a'));
+    const crawler = await browser.newPage({javaScriptEnabled:false});
+    await crawler.goto(origin + '/resources.html');
+    const entries = await (await fetch(origin + '/search-index.json')).json();
+    const directoryLinks = await crawler.locator('#site-directory a').evaluateAll(links => links.map(link => link.getAttribute('href')));
+    for (const entry of entries) assert.ok(directoryLinks.includes(new URL(entry.canonicalUrl).pathname), entry.canonicalUrl);
+    await crawler.locator('#site-directory summary').first().click();
+    assert.equal(await crawler.locator('#site-directory details').first().evaluate(el => el.open), true);
+    const manifest = await (await fetch(origin + '/search-manifest.json')).json();
+    assert.equal(manifest.pageCount, entries.length);
+    assert.equal((await fetch(origin + '/llms.txt')).status, 200);
     assert.deepEqual(errors, []);
   } finally { await browser?.close(); await new Promise(resolve => server.close(resolve)); }
 });

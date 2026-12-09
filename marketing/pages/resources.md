@@ -33,3 +33,4 @@ Keep credentials, personal information and customer data out of public reports. 
 For help with your deployment or a support agreement, [contact us](/contact?intent=support).
 
 </section>
+{% include "components/site-directory.njk" %}

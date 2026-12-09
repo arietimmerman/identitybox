@@ -1,0 +1,96 @@
+# Limosa Identitybox
+
+> Public identity governance and administration product website. This guide and the linked search data are static build artifacts.
+
+## Discovery and search
+
+- [Crawlable website directory](https://limosa.io/resources#site-directory): every public page, with descriptions and ordinary HTML links.
+- [Sitemap](https://limosa.io/sitemap.xml): canonical page URLs.
+- [Search manifest](https://limosa.io/search-manifest.json): index locations, schema version and matching rules.
+- [Full-text search index](https://limosa.io/search-index.json): JSON array of title, description, main-content text, language, generated HTML path and absolute canonical URL.
+- [Index JSON Schema](https://limosa.io/search-index.schema.json): version 1 format.
+- [Matching module](https://limosa.io/site-search.mjs): dependency-free JavaScript ES module; searchPages(entries, query, {limit: 20}) returns the same ranked matches as the website UI.
+
+Fetch the index and search it locally; no browser, API key or query service is required. Prefer canonicalUrl when citing a page; url points to the generated HTML file for static hosts without rewrite rules. Read the linked page for full context and capability limits. The index contains public website content only, not tenant records or private application data.
+
+## Public pages
+
+- [Access requests](https://limosa.io/features/access-requests): Give people a way to request access, and give approvers the context to make informed decisions. Connect the request to its fulfillment without losing the distinction.
+- [Access reviews](https://limosa.io/features/access-reviews): Review access with a captured scope, clear responsibilities and the context to keep or revoke it. Follow removal decisions through remediation.
+- [AI-assisted identity governance](https://limosa.io/ai): Bring your own AI assistant to Limosa Identitybox. Use the tools and resources your team already knows, with workspace permissions and revocable access through MCP.
+- [Solution architecture](https://limosa.io/architecture): How Limosa Identitybox connects inventory, governance decisions, durable execution and tenant-scoped evidence.
+- [Identity governance in chat](https://limosa.io/chat-examples): Explore eight illustrated chats with Limosa Identitybox, from tracking access requests to measuring account correlation, assignment coverage and overdue reviews.
+- [Contact sales and support](https://limosa.io/contact): Talk about Limosa Identitybox or submit a support inquiry.
+- [Tenant forks and version pinning](https://limosa.io/environments): Create independent development, test and acceptance environments from a tenant snapshot. Pin production to a release line and choose when to upgrade.
+- [Evaluation, pricing & support](https://limosa.io/evaluation): Explore the public demo, plan a focused pilot and discuss pricing, deployment and support requirements with Identitybox.
+- [Identity inventory](https://limosa.io/features/identity-inventory): Bring people, application accounts and entitlements into a connected inventory. Resolve unmatched accounts and explore access with the context your team needs.
+- [Implementation guide](https://limosa.io/implementation): Plan a controlled identity governance pilot, from source data and correlation to verified provisioning and ongoing operation.
+- [Identity governance and administration, with AI](https://limosa.io/): Open source identity governance. Govern the identity lifecycle, access requests, certification and provisioning. Configure and operate Identitybox through the web workspace or your AI assistant.
+- [Enterprise integrations](https://limosa.io/integrations): Connect Microsoft Entra ID, Workday, SAP SuccessFactors and enterprise applications to identity governance.
+- [Adobe integration](https://limosa.io/integrations/adobe): Accounts and supported access inventory with Adobe via Provider administration API. Explore setup requirements and supported governance operations.
+- [Asana integration](https://limosa.io/integrations/asana): Accounts and supported access inventory with Asana via SCIM provisioning API. Explore setup requirements and supported governance operations.
+- [Atlassian Cloud integration](https://limosa.io/integrations/atlassian): Accounts and supported access inventory with Atlassian Cloud via SCIM provisioning API. Explore setup requirements and supported governance operations.
+- [AWS IAM integration](https://limosa.io/integrations/aws-iam): Accounts and supported access inventory with AWS IAM via Provider administration API. Explore setup requirements and supported governance operations.
+- [AWS IAM Identity Center integration](https://limosa.io/integrations/aws-identity-center): Accounts and supported access inventory with AWS IAM Identity Center via SCIM provisioning API. Explore setup requirements and supported governance operations.
+- [Azure DevOps integration](https://limosa.io/integrations/azure-devops): Organization users and groups with Azure DevOps via Azure DevOps Graph. Explore setup requirements and supported governance operations.
+- [BambooHR integration](https://limosa.io/integrations/bamboohr): Employee roster with BambooHR via Employee API. Explore setup requirements and supported governance operations.
+- [Bitwarden integration](https://limosa.io/integrations/bitwarden): Accounts and supported access inventory with Bitwarden via Provider administration API. Explore setup requirements and supported governance operations.
+- [Box integration](https://limosa.io/integrations/box): Accounts and supported access inventory with Box via Provider administration API. Explore setup requirements and supported governance operations.
+- [Delimited file (CSV) integration](https://limosa.io/integrations/csv): Mapped account and entitlement records with Delimited file (CSV) via Delimited file + optional API. Explore setup requirements and supported governance operations.
+- [Databricks integration](https://limosa.io/integrations/databricks): Accounts and supported access inventory with Databricks via SCIM provisioning API. Explore setup requirements and supported governance operations.
+- [Datadog integration](https://limosa.io/integrations/datadog): Accounts and supported access inventory with Datadog via SCIM provisioning API. Explore setup requirements and supported governance operations.
+- [DocuSign integration](https://limosa.io/integrations/docusign): Accounts and supported access inventory with DocuSign via SCIM provisioning API. Explore setup requirements and supported governance operations.
+- [Dropbox Business integration](https://limosa.io/integrations/dropbox-business): Accounts and supported access inventory with Dropbox Business via Provider administration API. Explore setup requirements and supported governance operations.
+- [Cisco Duo integration](https://limosa.io/integrations/duo): Accounts and supported access inventory with Cisco Duo via Provider administration API. Explore setup requirements and supported governance operations.
+- [Elasticsearch integration](https://limosa.io/integrations/elasticsearch): Accounts and supported access inventory with Elasticsearch via Provider administration API. Explore setup requirements and supported governance operations.
+- [Microsoft Entra ID integration](https://limosa.io/integrations/entra): Directory accounts and entitlements with Microsoft Entra ID via Microsoft Graph. Explore setup requirements and supported governance operations.
+- [Figma integration](https://limosa.io/integrations/figma): Accounts and supported access inventory with Figma via SCIM provisioning API. Explore setup requirements and supported governance operations.
+- [Freshservice integration](https://limosa.io/integrations/freshservice): Accounts and supported access inventory with Freshservice via Provider administration API. Explore setup requirements and supported governance operations.
+- [GitHub Enterprise Managed Users integration](https://limosa.io/integrations/github-enterprise): Accounts and supported access inventory with GitHub Enterprise Managed Users via SCIM provisioning API. Explore setup requirements and supported governance operations.
+- [GitLab integration](https://limosa.io/integrations/gitlab): Accounts and supported access inventory with GitLab via Provider administration API. Explore setup requirements and supported governance operations.
+- [Google Workspace integration](https://limosa.io/integrations/google-workspace): Accounts and supported access inventory with Google Workspace via Provider administration API. Explore setup requirements and supported governance operations.
+- [Grafana integration](https://limosa.io/integrations/grafana): Accounts and supported access inventory with Grafana via Provider administration API. Explore setup requirements and supported governance operations.
+- [Jamf Pro integration](https://limosa.io/integrations/jamf-pro): Accounts and supported access inventory with Jamf Pro via Provider administration API. Explore setup requirements and supported governance operations.
+- [JumpCloud integration](https://limosa.io/integrations/jumpcloud): Accounts and supported access inventory with JumpCloud via Provider administration API. Explore setup requirements and supported governance operations.
+- [Keeper integration](https://limosa.io/integrations/keeper): Accounts and supported access inventory with Keeper via SCIM provisioning API. Explore setup requirements and supported governance operations.
+- [LDAP / Active Directory integration](https://limosa.io/integrations/ldap): People, groups and direct memberships with LDAP / Active Directory via LDAPS. Explore setup requirements and supported governance operations.
+- [Lucid integration](https://limosa.io/integrations/lucid): Accounts and supported access inventory with Lucid via SCIM provisioning API. Explore setup requirements and supported governance operations.
+- [Cisco Meraki integration](https://limosa.io/integrations/meraki): Accounts and supported access inventory with Cisco Meraki via Provider administration API. Explore setup requirements and supported governance operations.
+- [Miro integration](https://limosa.io/integrations/miro): Accounts and supported access inventory with Miro via SCIM provisioning API. Explore setup requirements and supported governance operations.
+- [monday.com integration](https://limosa.io/integrations/monday): Accounts and supported access inventory with monday.com via SCIM provisioning API. Explore setup requirements and supported governance operations.
+- [MongoDB Atlas integration](https://limosa.io/integrations/mongodb-atlas): Accounts and supported access inventory with MongoDB Atlas via Provider administration API. Explore setup requirements and supported governance operations.
+- [New Relic integration](https://limosa.io/integrations/new-relic): Accounts and supported access inventory with New Relic via SCIM provisioning API. Explore setup requirements and supported governance operations.
+- [Notion integration](https://limosa.io/integrations/notion): Accounts and supported access inventory with Notion via SCIM provisioning API. Explore setup requirements and supported governance operations.
+- [Okta integration](https://limosa.io/integrations/okta): Accounts and supported access inventory with Okta via Provider administration API. Explore setup requirements and supported governance operations.
+- [OneLogin integration](https://limosa.io/integrations/onelogin): Accounts and supported access inventory with OneLogin via Provider administration API. Explore setup requirements and supported governance operations.
+- [PagerDuty integration](https://limosa.io/integrations/pagerduty): Accounts and supported access inventory with PagerDuty via Provider administration API. Explore setup requirements and supported governance operations.
+- [PingOne integration](https://limosa.io/integrations/pingone): Accounts and supported access inventory with PingOne via Provider administration API. Explore setup requirements and supported governance operations.
+- [Salesforce integration](https://limosa.io/integrations/salesforce): Accounts and supported access inventory with Salesforce via Provider administration API. Explore setup requirements and supported governance operations.
+- [SCIM 2.0 integration](https://limosa.io/integrations/scim): Accounts and groups with SCIM 2.0 via SCIM 2.0. Explore setup requirements and supported governance operations.
+- [ServiceNow integration](https://limosa.io/integrations/servicenow): Accounts and supported access inventory with ServiceNow via Provider administration API. Explore setup requirements and supported governance operations.
+- [Slack integration](https://limosa.io/integrations/slack): Accounts and supported access inventory with Slack via SCIM provisioning API. Explore setup requirements and supported governance operations.
+- [Smartsheet integration](https://limosa.io/integrations/smartsheet): Accounts and supported access inventory with Smartsheet via Provider administration API. Explore setup requirements and supported governance operations.
+- [Snowflake integration](https://limosa.io/integrations/snowflake): Accounts and supported access inventory with Snowflake via SCIM provisioning API. Explore setup requirements and supported governance operations.
+- [Splunk Enterprise integration](https://limosa.io/integrations/splunk): Accounts and supported access inventory with Splunk Enterprise via Provider administration API. Explore setup requirements and supported governance operations.
+- [SAP SuccessFactors integration](https://limosa.io/integrations/successfactors): User records with SAP SuccessFactors via OData v2. Explore setup requirements and supported governance operations.
+- [Tableau Cloud integration](https://limosa.io/integrations/tableau-cloud): Accounts and supported access inventory with Tableau Cloud via SCIM provisioning API. Explore setup requirements and supported governance operations.
+- [Cisco Webex integration](https://limosa.io/integrations/webex): Accounts and supported access inventory with Cisco Webex via Provider administration API. Explore setup requirements and supported governance operations.
+- [Web services integration](https://limosa.io/integrations/webservices): Mapped API resources with Web services via Configurable HTTP API. Explore setup requirements and supported governance operations.
+- [Workday integration](https://limosa.io/integrations/workday): Worker records with Workday via Workday custom report. Explore setup requirements and supported governance operations.
+- [Zendesk integration](https://limosa.io/integrations/zendesk): Accounts and supported access inventory with Zendesk via Provider administration API. Explore setup requirements and supported governance operations.
+- [Zoom integration](https://limosa.io/integrations/zoom): Accounts and supported access inventory with Zoom via Provider administration API. Explore setup requirements and supported governance operations.
+- [Joiner–Mover–Leaver](https://limosa.io/features/joiner-mover-leaver): Connect workforce changes to identity mappings, role evaluation and configured account lifecycle policies.
+- [MCP Apps in Limosa Identitybox](https://limosa.io/mcp-apps): See how Identitybox brings access reviews, approvals, dashboards and reports into chat through MCP Apps, with decisions tied to your workspace permissions.
+- [Identity governance platform](https://limosa.io/platform): Identity inventory, access requests, reviews and lifecycle governance in one workspace.
+- [Privacy notice](https://limosa.io/privacy): How a11n B.V. handles website inquiries, hosted demo accounts and requests about personal data.
+- [Provisioning & fulfillment](https://limosa.io/features/provisioning): Track automated provisioning, manual fulfillment and target verification independently from approvals.
+- [Reporting & audit evidence](https://limosa.io/features/reporting): Search, save and export governance reports, and connect access decisions to execution history and observations.
+- [Identity governance resources](https://limosa.io/resources): Explore Identitybox product walkthroughs, implementation guidance, architecture, security and release notes.
+- [Roles & lifecycle](https://limosa.io/features/roles-and-lifecycle): Bundle access into meaningful roles and connect identity changes to configured lifecycle policies. Keep intended assignments separate from what applications actually report.
+- [Security & control](https://limosa.io/security): Tenant boundaries, accountable access decisions and controlled credential references.
+- [Segregation of duties](https://limosa.io/features/segregation-of-duties): Check conflicting roles and entitlements in access requests and evaluate existing intended and observed access.
+- [Identity governance solutions](https://limosa.io/solutions): Practical governance for identity teams, application owners and audit stakeholders: lifecycle, controlled access and review evidence.
+- [AI is changing what access means](https://limosa.io/statement): Why we built Limosa Identitybox with AI, and what everyday AI use changes about digital identity, access and governance.
+- [Demo terms and conditions](https://limosa.io/terms): Who operates Limosa Identitybox, what you may test in the hosted demo and the limits on reliance and liability.
+- [Product releases](https://limosa.io/updates): Versioned Limosa Identitybox product improvements, explained for the people who use them.
+- [Product walkthroughs](https://limosa.io/workflows): Follow lifecycle changes, access requests and certification decisions through concrete governance scenarios.

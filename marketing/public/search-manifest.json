@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "name": "Limosa Identitybox public website search",
+  "scope": "Public marketing pages, integration guides and release news. No tenant or application API data.",
+  "index": "https://limosa.io/search-index.json",
+  "schema": "https://limosa.io/search-index.schema.json",
+  "engine": "https://limosa.io/site-search.mjs",
+  "directory": "https://limosa.io/resources#site-directory",
+  "sitemap": "https://limosa.io/sitemap.xml",
+  "pageCount": 79,
+  "language": "en",
+  "query": {
+    "execution": "Download the static index and match locally. There is no HTTP query endpoint.",
+    "maxLength": 200,
+    "normalization": "Trim, Unicode NFKD, remove combining marks, lowercase, truncate to 200 characters, trim again; split on whitespace.",
+    "matching": "Every query term must be a substring of the normalized title or text.",
+    "ranking": "Sum 10 per term found in the title, otherwise 1. Descending score, then English title order, then English URL order.",
+    "defaultLimit": 20,
+    "emptyQuery": "No results"
+  }
+}

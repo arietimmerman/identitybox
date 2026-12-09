@@ -167,7 +167,6 @@ if (siteSearch) {
   const list = panel.querySelector('ol');
   let indexPromise;
   let generation = 0;
-  const normalize = value => value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
   const shortcut = siteSearch.querySelector('.search-shortcut');
   if (shortcut && /Mac|iPhone|iPad/.test(navigator.platform)) shortcut.textContent = '⌘ K';
   function highlight(target, value, terms) {
@@ -189,25 +188,25 @@ if (siteSearch) {
   }
   async function search() {
     const request = ++generation;
-    const query = normalize(input.value.trim()).slice(0, 200);
+    const query = input.value.trim();
     if (!query) { close(); return; }
     panel.hidden = false;
     input.setAttribute('aria-expanded', 'true');
     list.replaceChildren();
     status.textContent = 'Searching the website…';
     try {
-      indexPromise ||= fetch('/search-index.json').then(response => {
-        if (!response.ok) throw Error('Index unavailable');
-        return response.json();
-      }).catch(error => { indexPromise = null; throw error; });
-      const entries = await indexPromise;
+      indexPromise ||= Promise.all([
+        fetch('/search-index.json').then(response => {
+          if (!response.ok) throw Error('Index unavailable');
+          return response.json();
+        }),
+        import('/site-search.mjs'),
+      ]).catch(error => { indexPromise = null; throw error; });
+      const [entries, engine] = await indexPromise;
       if (request !== generation) return;
-      const terms = query.split(/\s+/).filter(Boolean);
-      const matches = entries.map(entry => {
-        const title = normalize(entry.title), text = normalize(entry.text);
-        return {...entry, score: terms.every(term => (title + ' ' + text).includes(term))
-          ? terms.reduce((score, term) => score + (title.includes(term) ? 10 : 1), 0) : 0};
-      }).filter(entry => entry.score).sort((a, b) => b.score - a.score || a.title.localeCompare(b.title));
+      const normalize = engine.normalizeText;
+      const terms = engine.normalizeQuery(query).split(/\s+/).filter(Boolean);
+      const matches = engine.searchPages(entries, query, {limit: Infinity});
       status.textContent = matches.length ? `${matches.length} ${matches.length === 1 ? 'result' : 'results'}${matches.length > 20 ? ' · Showing the first 20' : ''}` : 'No results. Try a feature or integration name.';
       for (const entry of matches.slice(0, 20)) {
         const li = document.createElement('li'), link = document.createElement('a');

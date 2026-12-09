@@ -342,6 +342,51 @@ field on phones. Search results show page context and highlighted matching words
 Ctrl+K (Command+K on macOS) focuses search; Up/Down moves between the field and
 results, Enter follows a focused result, and Escape closes the results.
 
+### Crawlers and agents
+
+All public page content and release news are rendered HTML. The Resources page
+contains a build-time directory at `/resources#site-directory`, with ordinary
+links and descriptions for every page and integration guide. The footer links
+to this directory. The XML sitemap continues to list canonical page URLs, and
+`robots.txt` allows public content while excluding `/api/`.
+
+Every build also generates these public static discovery files:
+
+| Resource | Purpose |
+| --- | --- |
+| `/search-index.json` | Full-text JSON array; `url` is the generated HTML path, `canonicalUrl` is the absolute citation URL, plus `title`, `description`, `language` and `text` |
+| `/search-manifest.json` | Schema version, file locations, page count, scope and exact query/ranking rules |
+| `/search-index.schema.json` | JSON Schema for index version 1 |
+| `/llms.txt` | Optional agent-oriented guide and complete list of canonical page links |
+| `/site-search.mjs` | Dependency-free ES module used by the browser and reusable by agents |
+
+HTML head links advertise the search manifest and agent guide, including on the
+standalone statement page. `llms.txt` is an optional discovery convention; it is
+not a prerequisite for indexing or a promise of search-engine support. Ordinary
+HTML links, visible text, canonical metadata and the sitemap remain the crawler
+interface. See [Google's AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
+
+An agent can fetch the index once and search locally. Download the matching
+module and import `searchPages(entries, query, {limit: 20})`; results preserve all
+entry fields and add a numeric `score`. The UI uses this same function, with all
+matches counted before displaying the first 20. Matching trims and normalizes
+Unicode/case, truncates to 200 characters, requires every whitespace-separated
+term in the title or main text, and prioritizes title matches. Use `canonicalUrl`
+for citations and `url` for static hosts without clean-URL rewrite rules.
+
+From the repository, return those results as JSON without a browser:
+
+```sh
+node marketing/scripts/search-site.mjs "access reviews"
+```
+
+No HTTP query endpoint, dynamic search server or API key is needed. Publish these
+files together with the HTML, stylesheet and browser assets. The public index
+contains marketing pages only, never private application or tenant data. Tests
+verify directory coverage without JavaScript, content types, browser/CLI ranking
+parity, deterministic rebuilds and custom-origin URLs. Indexing and visibility
+by external search services require separate live verification after deployment.
+
 ### Open source and issue reporting
 
 The shared navigation links directly to the repository configured in `site.config.json`. Home, platform, architecture, evaluation and resources explain the AGPL-licensed source and its practical benefits. Resources and contact direct bugs and feature requests to GitHub Issues; security concerns follow the repository security policy. Repository, issues, license and security-policy links use the shared site-config resolver.
